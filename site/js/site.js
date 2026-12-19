@@ -221,6 +221,7 @@
     const ev = EVENTS[+b.dataset.signup];
     goForm(ev.k === 'jornada' ? 'jornada' : 'curso', ev.title);
   });
+  $$('[data-notify]').forEach(b => b.addEventListener('click', () => goForm('curso', '', 'Quiero recibir la guía «' + b.dataset.notify + '» cuando se publique.')));
   $('#inv-go').addEventListener('click', () => { const e = invEv; closeInv(); if (e) goForm(e.k === 'jornada' ? 'jornada' : 'curso', e.title); });
   fromHash();
 
@@ -270,7 +271,7 @@
     const tx = { web3: 'Web3', ia: 'la IA', q: 'la cuántica', all: 'tus tecnologías' }[t];
     const items = [];
     if (v.need === 'protect') items.push(lvl === 2 ? ['Informe de activos intangibles', ' y estrategia de protección para ' + tx + '.'] : ['Diagnóstico de tu cartera de PI', ': qué puedes proteger en ' + tx + ', cómo y en qué plazos.']);
-    if (v.need === 'comply') items.push({ web3: ['Encaje regulatorio', ': RGPD en blockchain, MiCA y eIDAS 2.0.'], ia: ['Hoja de ruta AI Act', ' y herramienta de evaluación ética (piloto 02).'], q: ['Preparación post-cuántica', ': inventario de sistemas cifrados y plan de migración.'], all: ['Hoja de ruta regulatoria', ' para Web3, IA y cuántica.'] }[t]);
+    if (v.need === 'comply') items.push({ web3: ['Encaje regulatorio', ': RGPD en blockchain, MiCA y eIDAS 2.0.'], ia: ['Hoja de ruta AI Act', ' y herramienta de evaluación ética (piloto 01).'], q: ['Preparación post-cuántica', ': inventario de sistemas cifrados y plan de migración.'], all: ['Hoja de ruta regulatoria', ' para Web3, IA y cuántica.'] }[t]);
     if (v.need === 'fund') items.push(['Informe sobre posibilidades de financiación', ' y contacto con inversores en las jornadas.']);
     const sem = EVENTS.find(e => e.k === 'seminario' && (t === 'all' ? e.t.length === 3 : e.t.length === 1 && e.t[0] === t)) || EVENTS.find(e => e.k === 'seminario' && e.t.includes(t));
     if (sem) items.push(['Seminario: ' + sem.title, ' (' + sem.when + ').']);
@@ -326,7 +327,7 @@
     { when: 'Enero 2027', title: 'Abiertas las solicitudes de asesoramiento', text: 'Empresas, startups e investigadores pueden pedir asesoramiento gratuito en propiedad intelectual, ética y regulación de Web3, IA y cuántica.', href: '#diagnostico', cta: 'Haz tu diagnóstico' },
     { when: 'Junio 2027', title: 'Curso de verano WAIQ en Harvard', text: 'Tres días en el Real Colegio Complutense de Harvard sobre Web3, IA y computación cuántica, desde las dimensiones técnica, legal y ética.', href: '#verano', cta: 'Ver el curso' },
     { when: 'Noviembre 2027', title: 'Presentación de los pilotos WAIQ', text: 'Identidad descentralizada DID/VC y evaluación ética para el AI Act, presentadas a empresas y publicadas en acceso abierto.', href: '#pilotos', cta: 'Ver pilotos' },
-    { when: 'Noviembre 2027', title: 'Primera guía de gobernanza: IA ética y evaluación de riesgos', text: 'Protocolo de auditoría para pymes, casos prácticos y lista de comprobación de conformidad con el AI Act, de descarga libre.', href: '#noticias', cta: 'Ver artículos' },
+    { when: 'Noviembre 2027', title: 'Primera guía de gobernanza: IA ética y evaluación de riesgos', text: 'Protocolo de auditoría para pymes, casos prácticos y lista de comprobación de conformidad con el AI Act, de descarga libre.', href: '#guias', cta: 'Ver guías' },
   ];
   const [lead, ...rest] = NEWS;
   $('#news').innerHTML = `<article class="news__lead spot reveal">

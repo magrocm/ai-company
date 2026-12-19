@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=11">
+<link rel="stylesheet" href="css/site.css?v=12">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -46,6 +46,7 @@
       <a href="#eventos">Eventos</a>
       <a href="#agenda">Agenda</a>
       <a href="#pilotos">Pilotos</a>
+      <a href="#guias">Guías</a>
       <a href="#red">Red</a>
     </nav>
     <div class="focus" data-track role="group" aria-label="Elige tu tecnología">
@@ -85,9 +86,15 @@
       </div>
 
       <div class="beat beat--hero is-on" data-win="0 0.16">
-        <p class="kicker kicker--live"><i aria-hidden="true"></i>Comunidad de Madrid<span class="kicker__x"> · Entidad de Enlace de la Innovación Tecnológica</span></p>
-        <h1 class="hero-h hero-h--x">Madrid lidera la <em class="hw-q">cuántica</em>, la <em class="hw-ia">IA</em> y la <em class="hw-w3">Web3</em>.</h1>
-        <p class="hero-sub">Territorio WAIQ es la plataforma que posiciona a la Comunidad de Madrid como referente en tecnologías cuánticas, inteligencia artificial y Web3. Conectamos empresas, centros de investigación e inversores, y les asesoramos en la estrategia para proteger y rentabilizar su innovación.</p>
+        <p class="kicker kicker--live kicker--node"><i aria-hidden="true"></i>Nodo de enlace para la</p>
+        <h1 class="hero-h hero-h--x hero-h--node">Gestión de tecnologías <span class="hw-waiq">WAIQ</span></h1>
+        <p class="hero-x">Innovación, ética, financiación y propiedad industrial</p>
+        <ul class="hero-pills" aria-label="Tecnologías WAIQ">
+          <li class="pill pill--w3"><a href="#tec-web3" data-pick="web3">Web3</a></li>
+          <li class="pill pill--ia"><a href="#tec-ia" data-pick="ia">Inteligencia artificial</a></li>
+          <li class="pill pill--q"><a href="#tec-q" data-pick="q">Cuántica</a></li>
+        </ul>
+        <p class="hero-tag">Posicionando a la Comunidad de Madrid como potencia en tecnologías WAIQ.</p>
         <ul class="hero-stats">
           <li><b>3</b><span>tecnologías estratégicas</span></li>
           <li><b>13</b><span>cursos y jornadas en 2027</span></li>
@@ -363,21 +370,76 @@
         <p>Desarrolladas con socios tecnológicos, validadas con organizaciones de la Comunidad de Madrid y presentadas en noviembre de 2027.</p>
       </div>
       <div class="pilots">
-        <article class="pilot reveal c-web3-hi" data-t="web3">
-          <svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke="#4CC3E6" stroke-width="1.5"><rect x="30" y="55" width="70" height="60" rx="8"/><rect x="165" y="55" width="70" height="60" rx="8"/><rect x="300" y="55" width="70" height="60" rx="8"/><path d="M100 85h65M235 85h65" stroke-dasharray="4 6"/></g><g fill="#4CC3E6"><circle cx="65" cy="85" r="6"/><circle cx="200" cy="85" r="6"/><circle cx="335" cy="85" r="6"/></g><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="65" y="140">Emisor</text><text x="200" y="140">Titular</text><text x="335" y="140">Verificador</text></g></svg>
-          <span class="pilot__k">Piloto 01 · Web3 · Noviembre 2027</span>
-          <h3>Identidad descentralizada DID/VC</h3>
-          <p>Sistema para emitir y verificar certificados digitales en blockchain. Anticopia, bajo control del titular y sin intermediarios.</p>
-          <ul><li>Estándar W3C DID y Verifiable Credentials</li><li>Código abierto (Apache 2.0) y documentación técnica</li><li>Validado con al menos dos organizaciones piloto</li><li>Vídeo demo de cinco minutos</li></ul>
-        </article>
         <article class="pilot reveal c-ia-hi" data-t="ia">
           <svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round"><path d="M60 150 A140 140 0 0 1 120 55" stroke="#4CC3E6"/><path d="M135 46 A140 140 0 0 1 265 46" stroke="#A190FF"/><path d="M280 55 A140 140 0 0 1 340 150" stroke="#FF6275"/></g><path d="M200 140 L250 70" stroke="#EEF1F6" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="140" r="8" fill="#EEF1F6"/><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="60" y="164">Mínimo</text><text x="200" y="12">Limitado · Alto</text><text x="340" y="164">Inaceptable</text></g></svg>
-          <span class="pilot__k">Piloto 02 · IA · Noviembre 2027</span>
+          <span class="pilot__k">Piloto 01 · IA · Noviembre 2027</span>
           <h3>Evaluación ética para el AI Act</h3>
           <p>Herramienta de autoevaluación para que tu empresa sepa en qué nivel de riesgo del AI Act está su sistema de IA, qué obligaciones tiene y qué madurez tiene su gobernanza de la IA.</p>
           <ul><li>Cuestionario de riesgo y protocolo de conformidad</li><li>Licencia abierta CC-BY, en PDF y web</li><li>Manual de implementación</li><li>Validada con al menos cuatro empresas</li></ul>
           <a class="btn btn--solid pilot__go" href="#piloto-ia">Haz la evaluación ahora <span aria-hidden="true">→</span></a>
           <p class="pilot__note">Versión preliminar disponible: 7 bloques, 15 minutos e informe en PDF.</p>
+        </article>
+        <article class="pilot reveal c-web3-hi" data-t="web3">
+          <svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke="#4CC3E6" stroke-width="1.5"><rect x="30" y="55" width="70" height="60" rx="8"/><rect x="165" y="55" width="70" height="60" rx="8"/><rect x="300" y="55" width="70" height="60" rx="8"/><path d="M100 85h65M235 85h65" stroke-dasharray="4 6"/></g><g fill="#4CC3E6"><circle cx="65" cy="85" r="6"/><circle cx="200" cy="85" r="6"/><circle cx="335" cy="85" r="6"/></g><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="65" y="140">Emisor</text><text x="200" y="140">Titular</text><text x="335" y="140">Verificador</text></g></svg>
+          <span class="pilot__k">Piloto 02 · Web3 / Blockchain · Noviembre 2027</span>
+          <h3>Identidad descentralizada</h3>
+          <p class="pilot__std">W3C DID + Verifiable Credentials</p>
+          <p>Sistema para emisión y verificación de certificados digitales en blockchain. Anticopia, bajo control del titular, sin intermediarios.</p>
+          <ol class="pilot__flow" aria-label="Cómo funciona">
+            <li><b>Emite</b><span>La entidad firma el certificado con su identificador descentralizado (DID).</span></li>
+            <li><b>Guarda</b><span>El titular lo conserva en su cartera digital: nadie más lo controla.</span></li>
+            <li><b>Verifica</b><span>Cualquiera comprueba la firma al instante, sin llamar a la entidad emisora.</span></li>
+          </ol>
+          <p class="pilot__sub">Entregables</p>
+          <ul class="pilot__ok"><li>Código fuente open-source (Apache 2.0)</li><li>Documentación técnica completa</li><li>Validado con ≥2 organizaciones piloto</li><li>Vídeo demo de 5 minutos</li></ul>
+          <a class="btn btn--solid pilot__go" href="#piloto-did">Prueba la demo: emite y verifica <span aria-hidden="true">→</span></a>
+          <p class="pilot__note">Demostración en tu navegador con firma criptográfica real; el registro en blockchain se simula.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--white" id="guias">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">LAB PONS Guías · 3 guías</span>
+        <h2>Guías tecnológicas para aplicar la regulación en tu empresa.</h2>
+        <p>Una guía práctica al año, de descarga libre: protocolos, casos reales y listas de comprobación listas para usar.</p>
+      </div>
+      <div class="guides">
+        <article class="guide guide--now reveal c-ia" data-t="ia">
+          <div class="guide__cover" aria-hidden="true">
+            <span class="guide__lab">LAB PONS</span>
+            <b>G1</b>
+            <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="60" cy="60" r="44" stroke-dasharray="2 5"/><path d="M60 16v88M16 60h88"/><path d="M60 60l26-26" stroke-width="3"/></g><circle cx="86" cy="34" r="6" fill="currentColor"/></svg>
+            <span class="guide__year">Año 1 · Nov 2027</span>
+          </div>
+          <div class="guide__body">
+            <p class="guide__k">Guía 1 · Inteligencia artificial · Noviembre 2027</p>
+            <h3>IA ética y evaluación de riesgos (AI Act)</h3>
+            <p>La primera guía de este año: cómo saber si tu sistema de IA cumple el Reglamento europeo y cómo auditarlo con medios propios.</p>
+            <ul class="guide__list">
+              <li><b>Protocolo de auditoría</b><span>para pymes, paso a paso</span></li>
+              <li><b>12 casos prácticos</b><span>de empresas que usan IA</span></li>
+              <li><b>Checklist de conformidad</b><span>con el AI Act</span></li>
+            </ul>
+            <div class="guide__act">
+              <button class="btn btn--solid" type="button" data-notify="IA ética y evaluación de riesgos (AI Act)">Avísame cuando se publique</button>
+              <a class="guide__link" href="#piloto-ia">Mientras tanto, haz la evaluación ética <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="guide guide--next reveal">
+          <span class="guide__n">G2</span>
+          <p class="guide__k">Guía 2 · Año 2</p>
+          <h3>Próxima guía tecnológica</h3>
+          <p>Tema por anunciar.</p>
+        </article>
+        <article class="guide guide--next reveal">
+          <span class="guide__n">G3</span>
+          <p class="guide__k">Guía 3 · Año 3</p>
+          <h3>Próxima guía tecnológica</h3>
+          <p>Tema por anunciar.</p>
         </article>
       </div>
     </div>
@@ -548,11 +610,51 @@
   </div>
 </dialog>
 
+<dialog class="did" id="did" aria-labelledby="did-t">
+  <div class="did__in">
+    <header class="did__top">
+      <p><small>Territorio WAIQ · Piloto 02 · Web3</small><b id="did-t">Identidad descentralizada: emite y verifica</b></p>
+      <button class="did__x" id="did-x" type="button" aria-label="Cerrar">✕</button>
+    </header>
+    <p class="did__intro">Prueba el flujo W3C DID + Verifiable Credentials. La firma es real (ECDSA P-256, en tu navegador); el registro en blockchain se simula. No se envía nada.</p>
+    <ol class="did__steps">
+      <li class="did__step" id="did-s1">
+        <p class="did__n">1 · Emisor</p>
+        <h4>Territorio WAIQ emite el certificado</h4>
+        <label>Nombre del titular<input id="did-name" type="text" value="Lucía Martín" maxlength="60" autocomplete="off"></label>
+        <label>Certificado<select id="did-course">
+          <option>Curso de verano en Harvard: Web3, AI and Quantum Computing</option>
+          <option>Seminario Web3, identidad y gobernanza</option>
+          <option>Seminario Inteligencia artificial: gobierno, riesgos y PI</option>
+          <option>Seminario ¿Cómo identificar y proteger los activos WAIQ?</option>
+        </select></label>
+        <button class="btn btn--solid" id="did-issue" type="button">Firmar y emitir</button>
+        <p class="did__id" id="did-issuer"></p>
+      </li>
+      <li class="did__step" id="did-s2" aria-disabled="true">
+        <p class="did__n">2 · Titular</p>
+        <h4>Lo guarda en su cartera</h4>
+        <div class="did__card" id="did-card"><p class="did__empty">Aún no hay certificado.</p></div>
+        <details class="did__raw"><summary>Ver la credencial (JSON)</summary><pre id="did-json"></pre></details>
+        <p class="did__ledger" id="did-ledger"></p>
+      </li>
+      <li class="did__step" id="did-s3" aria-disabled="true">
+        <p class="did__n">3 · Verificador</p>
+        <h4>Cualquiera lo comprueba</h4>
+        <div class="did__btns">
+          <button class="btn btn--solid" id="did-verify" type="button" disabled>Verificar</button>
+          <button class="btn btn--line" id="did-tamper" type="button" disabled>Intentar falsificarlo</button>
+        </div>
+        <p class="did__res" id="did-res" aria-live="polite"></p>
+      </li>
+    </ol>
+  </div>
+</dialog>
 <div class="aid" id="aid" data-webhook="" data-formato="json" data-campana="territorio-waiq" hidden role="dialog" aria-modal="true" aria-labelledby="aid-title">
   <header class="aid__top">
     <div class="aid__brand">
       <svg class="aid__logo" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="2"><ellipse cx="20" cy="20" rx="17" ry="7" stroke="#4CC3E6"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="#A190FF" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="#FF6275" transform="rotate(-60 20 20)"/></g><circle cx="20" cy="20" r="3" fill="#EEF1F6"/></svg>
-      <span><small>Territorio WAIQ · Piloto 02 · IA</small><b>Evaluación ética para el AI Act</b></span>
+      <span><small>Territorio WAIQ · Piloto 01 · IA</small><b>Evaluación ética para el AI Act</b></span>
     </div>
     <button class="aid__x" id="aid-x" type="button"><span>Volver a la web</span> <span aria-hidden="true">✕</span></button>
   </header>
@@ -563,7 +665,7 @@
     <section class="aid-hero" id="portada">
       <div class="aid-hero__in">
         <div>
-          <span class="label">Piloto 02 · Autodiagnóstico de IA</span>
+          <span class="label">Piloto 01 · Autodiagnóstico de IA</span>
           <h2 id="aid-title">¿Usa tu empresa la IA con las garantías que ya exige Europa?</h2>
           <p>Las empresas y los centros de investigación de la Comunidad de Madrid ya usan la IA para atender a clientes, programar, analizar datos o crear contenidos. El Reglamento europeo de IA (AI Act) fija obligaciones según el riesgo de cada sistema, y los clientes empiezan a preguntar cómo se usa la IA en lo que reciben.</p>
           <p>Esta herramienta responde a dos preguntas: <b>dónde queda tu sistema de IA en el Reglamento</b> y <b>qué madurez tiene tu organización para usar la IA con control</b>. No hace falta conocimiento técnico ni jurídico: cada pregunta se explica con ejemplos y, si dudas, puedes marcar «No estoy seguro».</p>
@@ -821,7 +923,8 @@
   <div class="aid-toast" id="aid-toast" role="status"></div>
 </div>
 
-<script src="js/site.js?v=11" defer></script>
+<script src="js/site.js?v=12" defer></script>
+<script src="js/did.js?v=1" defer></script>
 <script src="js/aid.js?v=9" defer></script>
 <script type="module" src="js/hero3d.js?v=10"></script>
 </body>
