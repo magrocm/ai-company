@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=11">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -223,8 +223,8 @@
       </div>
       <div class="also reveal">
         <p class="also__h"><b>Y además, en 2027</b><span>Actividades abiertas del programa</span></p>
-        <a class="also__i" href="#eventos"><b>7</b><span>Cursos y seminarios<small>Incluye la Escuela de Verano de julio</small></span></a>
-        <a class="also__i" href="#eventos"><b>6</b><span>Jornadas<small>Por sectores y Encuentro Internacional</small></span></a>
+        <a class="also__i" href="#formacion"><b>7</b><span>Cursos y seminarios<small>Incluye el curso de verano en Harvard</small></span></a>
+        <a class="also__i" href="#jornadas"><b>6</b><span>Jornadas<small>Por sectores y Encuentro Internacional</small></span></a>
         <a class="also__i" href="#pilotos"><b>2</b><span>Pilotos demostrativos<small>Presentados en noviembre</small></span></a>
       </div>
     </div>
@@ -278,20 +278,69 @@
   <section class="sec" id="eventos">
     <div class="wrap">
       <div class="sec__head reveal">
-        <span class="label">Eventos 2027</span>
-        <h2>Jornadas y formación: dónde y cuándo.</h2>
-        <p>Seminarios, Escuela de Verano y jornadas sectoriales, en Madrid y en formato híbrido. Cada actividad tiene su invitación: ábrela, compártela con tu equipo o reserva tu plaza. Calendario provisional.</p>
+        <span class="label">Formación y jornadas 2027</span>
+        <h2>Aprende con nosotros y encuéntranos en Madrid.</h2>
+        <p>Tres formatos distintos: el curso de verano en Harvard, los seminarios de formación y las jornadas sectoriales. Cada actividad tiene su invitación: ábrela, compártela con tu equipo o reserva tu plaza. Calendario provisional.</p>
       </div>
-      <div class="agenda-tools">
-        <div class="track track--light track--fit" data-track role="group" aria-label="Filtrar por tipo" id="types">
-          <button type="button" data-k="all" aria-pressed="true">Todo</button>
-          <button type="button" data-k="seminario" aria-pressed="false">Formación</button>
-          <button type="button" data-k="jornada" aria-pressed="false">Jornadas</button>
+      <nav class="ev-jump" aria-label="Tipos de actividad">
+        <a class="ev-jump__i ev-jump__i--sum" href="#verano"><b>Curso de verano</b><span>Harvard · junio</span></a>
+        <a class="ev-jump__i ev-jump__i--crs" href="#formacion"><b>Formación</b><span id="train-count">Seminarios</span></a>
+        <a class="ev-jump__i ev-jump__i--tkt" href="#jornadas"><b>Jornadas</b><span id="days-count">Encuentros</span></a>
+      </nav>
+
+      <article class="sum reveal" id="verano" aria-labelledby="sum-t">
+        <div class="sum__main">
+          <p class="sum__kick"><span>Curso de verano 2027</span> Desde 2023 · Real Colegio Complutense at Harvard University</p>
+          <h3 id="sum-t">Web3, AI and Quantum Computing <small>Challenges and opportunities for innovators, legal professionals and other curious minds</small></h3>
+          <p class="sum__lead">Tres días en Cambridge (Boston) para entender el impacto de la Web3, la inteligencia artificial y la computación cuántica desde tres dimensiones: técnica, legal y ética. Con profesores expertos en cada materia y el método del caso.</p>
+          <dl class="sum__facts">
+            <div><dt>Cuándo</dt><dd>Junio de 2027<small>Fechas por confirmar</small></dd></div>
+            <div><dt>Dónde</dt><dd>RCC at Harvard University<small>Cambridge, Massachusetts (EE. UU.)</small></dd></div>
+            <div><dt>Duración</dt><dd>3 días · 21 horas<small>Presencial en el campus</small></dd></div>
+            <div><dt>Diploma</dt><dd>Asistencia al 80 %<small>y participación activa</small></dd></div>
+          </dl>
+          <div class="sum__act">
+            <button class="btn btn--light" type="button" data-signup="">Preinscribirme</button>
+            <button class="btn btn--ghost-l" type="button" data-inv="">Ver invitación</button>
+            <a class="sum__ext" href="https://www.ponsescueladenegocios.com/especializada/web3-ai-quantum-computing/" target="_blank" rel="noopener">Programa en PONS Escuela de Negocios <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="sum__fine">Precio de la edición 2026: 5.000 €. No incluye viajes, alojamiento ni comidas. Información: <a href="mailto:escueladenegocios@pons.es">escueladenegocios@pons.es</a></p>
         </div>
-        <span class="count" id="count" aria-live="polite"></span>
+        <div class="sum__side">
+          <p class="sum__h">Programa</p>
+          <ol class="sum__days">
+            <li class="c-q-hi"><b>Día 1</b><span>Computación cuántica</span></li>
+            <li class="c-web3-hi"><b>Día 2</b><span>Web3 e IA: ética</span></li>
+            <li class="c-ia-hi"><b>Día 3</b><span>Ecosistemas de innovación</span></li>
+          </ol>
+          <p class="sum__who">Para innovadores, emprendedores, abogados, responsables de políticas públicas y cualquier mente curiosa. Clases, debate y casos reales; recibes la documentación del curso.</p>
+          <details class="sum__fac">
+            <summary>Profesorado de la edición 2026 <span>22 ponentes</span></summary>
+            <ul><li>Thomas Hardjono</li><li>Carlos Kuchkovsky</li><li>Luis Ignacio Vicente del Olmo</li><li>Francisco Castro</li><li>Pedro Lopes</li><li>José Luis Amat Reinoso</li><li>Esperanza Cuenca</li><li>José Luis Núñez Díaz</li><li>Gabriel López</li><li>Carmen Santo</li><li>Boja Peropadre</li><li>Ricardo Vidal</li><li>Raquel Puente</li><li>Leigh Hafrey</li><li>Ricard Martínez</li><li>Jorge Cortell</li><li>Kat Morse</li><li>Mathieu Nouzareth</li><li>Jeffrey Saviano</li><li>Ariadna Font Llitjós</li><li>Sebastián Rodríguez Cabrera</li><li>Michael Scarpati</li></ul>
+          </details>
+        </div>
+      </article>
+
+      <div class="ev-block ev-block--crs" id="formacion">
+        <div class="ev-block__head">
+          <p class="ev-block__k">Formación</p>
+          <h3>Seminarios con certificado de asistencia.</h3>
+          <p>Sesiones de expertos en propiedad industrial y regulación, en Madrid y en formato híbrido.</p>
+        </div>
+        <div class="crs-list" id="train-list"></div>
+        <p class="empty" id="train-empty" hidden>No hay seminarios de esta tecnología. Prueba con otra.</p>
       </div>
-      <div class="agenda agenda--cards" id="events"></div>
-      <noscript><p class="empty">Activa JavaScript para ver todos los eventos.</p></noscript>
+
+      <div class="ev-block ev-block--tkt" id="jornadas">
+        <div class="ev-block__head">
+          <p class="ev-block__k">Jornadas</p>
+          <h3>Encuentros por sectores: tu entrada al ecosistema.</h3>
+          <p>Mesas de expertos, casos de éxito y networking con empresas, centros de investigación e inversores.</p>
+        </div>
+        <div class="tkt-list" id="days-list"></div>
+        <p class="empty" id="days-empty" hidden>No hay jornadas de esta tecnología. Prueba con otra.</p>
+      </div>
+      <noscript><p class="empty">Activa JavaScript para ver todos los seminarios y jornadas.</p></noscript>
     </div>
   </section>
 
@@ -772,7 +821,7 @@
   <div class="aid-toast" id="aid-toast" role="status"></div>
 </div>
 
-<script src="js/site.js?v=10" defer></script>
+<script src="js/site.js?v=11" defer></script>
 <script src="js/aid.js?v=9" defer></script>
 <script type="module" src="js/hero3d.js?v=10"></script>
 </body>
