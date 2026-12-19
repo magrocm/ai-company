@@ -253,7 +253,7 @@ function start() {
   const tags = [...document.querySelectorAll('.tag')];
   const v3 = new THREE.Vector3();
   function placeTags(p) {
-    const on = !W.reduce && p > 0.34 && p < 0.68;
+    const on = !W.reduce && p > 0.41 && p < 0.68;
     tags.forEach((el, i) => {
       el.classList.toggle('is-on', on);
       if (!on) return;
