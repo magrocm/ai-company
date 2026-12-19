@@ -19,7 +19,7 @@
     { k: 'seminario', t: ['web3'], when: 'Junio 2027', where: 'Híbrido', title: 'Web3, identidad y gobernanza', desc: 'DAOs, identidad descentralizada DID/VC, RGPD en blockchain y MiCA.' },
     { k: 'jornada', t: ['q', 'ia'], when: 'Junio 2027', where: 'Madrid', title: 'Jornada: sector industrial y manufacturero', desc: 'Innovación, patentes y cuántica en la industria madrileña.' },
     { k: 'seminario', t: ['q'], when: 'Julio 2027', where: 'Híbrido', title: '¿Cómo identificar y proteger los activos WAIQ?', desc: 'Patentes cuánticas, secretos empresariales y licencias.' },
-    { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Julio 2027', where: 'Presencial · Madrid', title: 'Escuela de Verano WAIQ', desc: 'Casos prácticos de IA ética, Web3 y cuántica, laboratorio cuántico en la nube y mentoría con expertos.' },
+    { k: 'seminario', summer: true, t: ['web3', 'ia', 'q'], when: 'Junio 2027', where: 'RCC at Harvard University · Cambridge (EE. UU.)', title: 'Curso de verano en Harvard: Web3, AI and Quantum Computing', desc: 'Tres días en el Real Colegio Complutense de Harvard sobre los retos técnicos, legales y éticos de la Web3, la IA y la computación cuántica, con el método del caso.', prog: ['Día 1 · Computación cuántica', 'Día 2 · Web3 e IA: ética', 'Día 3 · Ecosistemas de innovación', 'Diploma con asistencia al 80 % de las clases'] },
     { k: 'jornada', t: ['web3', 'ia'], when: 'Julio 2027', where: 'Madrid', title: 'Jornada: servicios y consultoría', desc: 'La PI como activo de negocio para despachos, consultoras y servicios profesionales.' },
     { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Septiembre 2027', where: 'Híbrido', title: 'Convergencia industria-academia', desc: 'Casos reales, modelos de colaboración y Horizonte Europa.' },
     { k: 'jornada', t: ['ia', 'q'], when: 'Septiembre 2027', where: 'Madrid', title: 'Jornada: salud y biotecnología', desc: 'Protección de desarrollos biotecnológicos y tecnologías aplicadas a la salud.' },
@@ -61,24 +61,37 @@
   if (document.fonts) document.fonts.ready.then(syncTracks);
 
   /* ── Agenda ──────────────────────────────────────── */
-  let kind = 'all';
-  const evBox = $('#events');
+  const evBox = $('#eventos');
   const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   EVENTS.forEach(e => { e.id = slug(e.title); });
   const tone = e => e.t.length === 1 ? e.t[0] : 'all';
   const monOf = w => w.replace(/\s*\d{4}$/, '').split('–').map(x => x.trim().slice(0, 3).toUpperCase()).join('–');
+  const yrOf = e => (e.when.match(/\d{4}/) || [''])[0];
   const tagsOf = e => e.t.length === 3 ? `<span class="t c-all">Web3 · IA · Cuántica</span>` : e.t.map(t => `<span class="t c-${t}">${TECH[t]}</span>`).join('');
-  const orb = e => `<svg class="evc__art" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke-width="1.4"><ellipse class="o-web3${e.t.includes('web3') ? '' : ' is-dim'}" rx="52" ry="18"/><ellipse class="o-ia${e.t.includes('ia') ? '' : ' is-dim'}" rx="52" ry="18" transform="rotate(60)"/><ellipse class="o-q${e.t.includes('q') ? '' : ' is-dim'}" rx="52" ry="18" transform="rotate(-60)"/></g><circle r="6" class="o-core"/></svg>`;
-  evBox.innerHTML = EVENTS.map((e, i) => {
-    if (e.k !== 'seminario' && e.k !== 'jornada') return '';
-    const yr = (e.when.match(/\d{4}/) || [''])[0];
-    return `<article class="evc tone-${tone(e)}" id="ev-${e.id}" data-k="${e.k}" data-t="${e.t.join(' ')}">
-      <div class="evc__top">${orb(e)}<span class="evc__kind">${KIND[e.k]}</span><p class="evc__date"><b>${esc(monOf(e.when))}</b><span>${esc(yr)}</span></p></div>
-      <div class="evc__body"><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p>
-        <p class="evc__where">${esc(e.where)}</p><div class="ev__meta">${tagsOf(e)}</div></div>
-      <div class="evc__act"><button class="btn btn--solid btn--sm" type="button" data-inv="${i}">Ver invitación</button><button class="btn btn--line btn--sm" type="button" data-signup="${i}">Inscribirme</button></div>
+  const acts = (i, cls) => `<div class="${cls}"><button class="btn btn--solid btn--sm" type="button" data-inv="${i}">Ver invitación</button><button class="btn btn--line btn--sm" type="button" data-signup="${i}">Inscribirme</button></div>`;
+  const sumIdx = EVENTS.findIndex(e => e.summer);
+  $$('#verano [data-inv]').forEach(b => { b.dataset.inv = sumIdx; });
+  $$('#verano [data-signup]').forEach(b => { b.dataset.signup = sumIdx; });
+  let nTrain = 0;
+  /* Formación: a numbered catalogue */
+  $('#train-list').innerHTML = EVENTS.map((e, i) => {
+    if (e.k !== 'seminario' || e.summer) return '';
+    nTrain++;
+    return `<article class="evc crs tone-${tone(e)}" id="ev-${e.id}" data-k="seminario" data-t="${e.t.join(' ')}">
+      <span class="crs__n" aria-hidden="true">${String(nTrain).padStart(2, '0')}</span>
+      <p class="crs__when"><b>${esc(e.when.replace(/\s*\d{4}$/, ''))}</b><span>${esc(yrOf(e))}</span></p>
+      <div class="crs__body"><p class="crs__k">Seminario · ${esc(e.where)}</p><h4>${esc(e.title)}</h4><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}</div></div>
+      ${acts(i, 'crs__act')}
     </article>`;
-  }).join('') + '<p class="empty" id="ev-empty" hidden>No hay actividades con este filtro. Prueba con otra tecnología o tipo.</p>';
+  }).join('');
+  /* Jornadas: event tickets */
+  $('#days-list').innerHTML = EVENTS.map((e, i) => {
+    if (e.k !== 'jornada') return '';
+    return `<article class="evc tkt tone-${tone(e)}" id="ev-${e.id}" data-k="jornada" data-t="${e.t.join(' ')}">
+      <div class="tkt__stub"><span>Jornada</span><b>${esc(monOf(e.when))}</b><small>${esc(yrOf(e))}</small></div>
+      <div class="tkt__main"><p class="tkt__k">${esc(e.where)}</p><h4>${esc(e.title)}</h4><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}</div>${acts(i, 'tkt__act')}</div>
+    </article>`;
+  }).join('');
 
   /* Invitations: one per event, linkable as #invitacion/<slug> */
   const PROG = {
@@ -93,13 +106,13 @@
     const card = $('#inv-card');
     card.className = 'inv__card tone-' + tone(e);
     $$('.inv__art ellipse', card).forEach(el => { const t = el.getAttribute('class').split(' ')[0].replace('o-', ''); el.classList.toggle('is-dim', !e.t.includes(t)); });
-    $('#inv-k').textContent = e.k === 'jornada' ? 'Te invitamos a la jornada' : 'Te invitamos al seminario';
+    $('#inv-k').textContent = e.summer ? 'Te invitamos al curso de verano' : e.k === 'jornada' ? 'Te invitamos a la jornada' : 'Te invitamos al seminario';
     $('#inv-t').textContent = e.title;
     $('#inv-d').textContent = e.desc;
-    $('#inv-when').innerHTML = `${esc(e.when)}<small>Día y hora por confirmar</small>`;
+    $('#inv-when').innerHTML = `${esc(e.when)}<small>${e.summer ? 'Fechas por confirmar · 3 días, 21 horas' : 'Día y hora por confirmar'}</small>`;
     $('#inv-where').textContent = e.where;
     $('#inv-tech').innerHTML = `<span class="ev__meta">${tagsOf(e)}</span>`;
-    $('#inv-prog').innerHTML = PROG[e.k].map(x => `<li>${esc(x)}</li>`).join('');
+    $('#inv-prog').innerHTML = (e.prog || PROG[e.k]).map(x => `<li>${esc(x)}</li>`).join('');
     $('#inv-ok').textContent = '';
     if (push) history.replaceState(null, '', '#invitacion/' + e.id);
     if (inv.showModal && !inv.open) inv.showModal();
@@ -128,19 +141,15 @@
 
   const applyAgenda = () => {
     const f = root.dataset.focus;
-    let n = 0;
-    $$('.evc', evBox).forEach(el => {
-      const ok = (kind === 'all' || el.dataset.k === kind) && (f === 'all' || el.dataset.t.split(' ').includes(f));
-      el.hidden = !ok; if (ok) n++;
-    });
-    $('#ev-empty').hidden = n > 0;
-    $('#count').textContent = `${n} ${n === 1 ? 'actividad' : 'actividades'}${f !== 'all' ? ' de ' + TECH[f] : ''}`;
+    const count = (list, empty, out, one, many) => {
+      let n = 0;
+      $$('.evc', $(list)).forEach(el => { const ok = f === 'all' || el.dataset.t.split(' ').includes(f); el.hidden = !ok; if (ok) n++; });
+      $(empty).hidden = n > 0;
+      $(out).textContent = `${n} ${n === 1 ? one : many}${f !== 'all' ? ' de ' + TECH[f] : ''}`;
+    };
+    count('#train-list', '#train-empty', '#train-count', 'seminario', 'seminarios');
+    count('#days-list', '#days-empty', '#days-count', 'jornada', 'jornadas');
   };
-  $$('#types button').forEach(b => b.addEventListener('click', () => {
-    kind = b.dataset.k;
-    $$('#types button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    applyAgenda();
-  }));
 
   /* ── Articles ────────────────────────────────────── */
   const readBox = $('#reads');
@@ -265,7 +274,7 @@
     if (v.need === 'fund') items.push(['Informe sobre posibilidades de financiación', ' y contacto con inversores en las jornadas.']);
     const sem = EVENTS.find(e => e.k === 'seminario' && (t === 'all' ? e.t.length === 3 : e.t.length === 1 && e.t[0] === t)) || EVENTS.find(e => e.k === 'seminario' && e.t.includes(t));
     if (sem) items.push(['Seminario: ' + sem.title, ' (' + sem.when + ').']);
-    if (v.need === 'learn' || v.stage === 'idea') items.push(['Escuela de Verano WAIQ', ', julio de 2027, presencial en Madrid.']);
+    if (v.need === 'learn' || v.stage === 'idea') items.push(['Curso de verano en Harvard', ', junio de 2027, en el Real Colegio Complutense (Cambridge, EE. UU.).']);
     if (v.who === 'inv') items.push(['Transferencia universidad-empresa', ' y comité de enlace con la industria.']);
     if (t !== 'q' && (v.need === 'comply' || v.need === 'protect')) items.push([t === 'web3' ? 'Piloto de identidad DID/VC' : 'Piloto de evaluación ética para el AI Act', ', noviembre de 2027.']);
     const who = { startup: 'Startup', pyme: 'Pyme', empresa: 'Empresa en crecimiento', inv: 'Investigador o universidad' }[v.who];
@@ -315,7 +324,7 @@
   const NEWS = [
     { when: 'Enero 2027', where: 'Fundación PONS · Madrid y en línea', title: 'Presentación oficial de Madrid Territorio WAIQ', text: 'Arranca el programa. Presentamos los servicios gratuitos de asesoramiento, el calendario de seminarios y jornadas de 2027, los dos pilotos y la red de entidades colaboradoras.', tag: 'Fecha por confirmar', act: 'Presentación oficial de Madrid Territorio WAIQ' },
     { when: 'Enero 2027', title: 'Abiertas las solicitudes de asesoramiento', text: 'Empresas, startups e investigadores pueden pedir asesoramiento gratuito en propiedad intelectual, ética y regulación de Web3, IA y cuántica.', href: '#diagnostico', cta: 'Haz tu diagnóstico' },
-    { when: 'Julio 2027', title: 'Escuela de Verano WAIQ', text: 'Una semana de casos prácticos de IA ética, Web3 y cuántica, con laboratorio cuántico en la nube. Presencial en Madrid.', href: '#eventos', cta: 'Ver eventos' },
+    { when: 'Junio 2027', title: 'Curso de verano WAIQ en Harvard', text: 'Tres días en el Real Colegio Complutense de Harvard sobre Web3, IA y computación cuántica, desde las dimensiones técnica, legal y ética.', href: '#verano', cta: 'Ver el curso' },
     { when: 'Noviembre 2027', title: 'Presentación de los pilotos WAIQ', text: 'Identidad descentralizada DID/VC y evaluación ética para el AI Act, presentadas a empresas y publicadas en acceso abierto.', href: '#pilotos', cta: 'Ver pilotos' },
     { when: 'Noviembre 2027', title: 'Primera guía de gobernanza: IA ética y evaluación de riesgos', text: 'Protocolo de auditoría para pymes, casos prácticos y lista de comprobación de conformidad con el AI Act, de descarga libre.', href: '#noticias', cta: 'Ver artículos' },
   ];
