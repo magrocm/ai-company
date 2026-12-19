@@ -93,8 +93,8 @@ p { margin: 0; text-wrap: pretty; }
 .focus button:hover { opacity: 1; }
 .dock { display: none; }
 
-@media (max-width: 1280px) { .nav { display: none; } .menu-btn { display: inline-flex; align-items: center; } .bar .focus { display: none; } .bar .btn--solid { display: none; } }
-@media (max-width: 1280px) {
+@media (max-width: 1360px) { .nav { display: none; } .menu-btn { display: inline-flex; align-items: center; } .bar .focus { display: none; } .bar .btn--solid { display: none; } }
+@media (max-width: 1360px) {
   .nav.is-open { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); color: var(--ink); padding: 8px var(--gutter) 20px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
   .nav.is-open a { padding: 14px 0; border-bottom: 1px solid var(--line); opacity: 1; font-size: 17px; }
   .dock { display: flex; position: fixed; z-index: 49; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(14,18,24,.86); color: var(--on-dark); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0,0,0,.3); max-width: calc(100vw - 24px); }
@@ -335,7 +335,7 @@ dialog::backdrop { background: rgba(7,10,16,.6); backdrop-filter: blur(4px); }
 .funding img { height: 64px; width: auto; }
 .funding p { flex: 1 1 320px; font-size: 13.5px; }
 .legal { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13.5px; }
-@media (max-width: 1280px) { .foot { padding-bottom: calc(110px + env(safe-area-inset-bottom)); } }
+@media (max-width: 1360px) { .foot { padding-bottom: calc(110px + env(safe-area-inset-bottom)); } }
 
 /* Reduced motion: no long sticky travel, static composition */
 @media (prefers-reduced-motion: reduce) {
@@ -370,7 +370,7 @@ dialog::backdrop { background: rgba(7,10,16,.6); backdrop-filter: blur(4px); }
 .tag.is-row i { display: block; margin: 0 auto 6px; }
 .tag.is-row small { display: none; }
 
-@media (max-width: 1280px) {
+@media (max-width: 1360px) {
   html { scroll-padding-top: 124px; }
   .bar__in { height: auto; min-height: 62px; gap: 0 12px; flex-wrap: wrap; }
   .brand svg { width: 34px; height: 34px; }
@@ -1044,3 +1044,78 @@ html.aid-open, html.aid-open body { overflow: hidden; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .pilot__note { font-size: 13.5px; color: var(--on-dark-soft); margin-top: 10px; }
+
+/* ── Header: nothing shrinks or overlaps; wider bar on desktop ── */
+@media (min-width: 1361px) {
+  .bar .bar__in { max-width: 1480px; padding-inline: clamp(20px, 2.2vw, 40px); gap: 22px; height: 84px; }
+  .bar__in > *, .nav a, .focus button { flex: none; white-space: nowrap; }
+  .nav { gap: 18px; }
+  html { scroll-padding-top: 96px; }
+}
+/* Brand: larger mark and name so the logo reads at a glance */
+.brand { gap: 13px; }
+.brand svg { width: 54px; height: 54px; filter: drop-shadow(0 0 10px rgba(120,174,234,.35)); }
+.bar.is-light .brand svg { filter: none; }
+.brand__m { font-size: 11.5px; }
+.brand__n { font-size: 20px; letter-spacing: .005em; }
+.brand__p { font-size: 13px; opacity: .85; font-weight: 600; }
+@media (max-width: 1360px) {
+  .brand svg { width: 42px; height: 42px; }
+  .brand__n { font-size: 17px; }
+  .brand__m { font-size: 10px; }
+  .brand__p { font-size: 12px; }
+}
+
+/* Co-funding logos on the opening: bigger, so the Comunidad de Madrid mark is legible */
+.beat--hero .cofin { gap: 22px; padding: 14px 24px 14px 20px; }
+.beat--hero .cofin img { height: 76px; }
+.beat--hero .cofin .cofin__fe { height: 34px; }
+@media (max-height: 860px) and (min-width: 761px) {
+  .beat--hero .cofin img { height: 66px; }
+  .beat--hero .cofin .cofin__fe { height: 30px; }
+  .beat--hero .hero-sub { -webkit-line-clamp: 2; }
+  .beat--hero .hero-stats { margin-top: 18px; }
+}
+@media (max-width: 600px) {
+  .beat--hero .cofin { gap: 12px; padding: 10px 14px; }
+  .beat--hero .cofin img { height: 52px; }
+  .beat--hero .cofin .cofin__fe { height: 22px; }
+}
+
+/* ── Technology picture at the top of “Tecnologías” ── */
+.techviz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 clamp(48px, 6vw, 80px); padding: clamp(14px, 1.6vw, 20px); border-radius: 22px;
+  background: radial-gradient(70% 90% at 50% 0%, rgba(36,90,148,.35), transparent 70%), var(--night); color: var(--on-dark); box-shadow: 0 30px 60px -34px rgba(7,10,16,.7); }
+.techviz__i { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 18px 12px 22px; border-radius: 16px; text-decoration: none; color: inherit;
+  background: rgba(255,255,255,.02); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); transition: background-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease); }
+.techviz__i:hover, .techviz__i:focus-visible { background: color-mix(in oklab, var(--c) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 60%, transparent); transform: translateY(-2px); }
+.techviz svg { width: 100%; max-width: 300px; height: auto; overflow: visible; filter: drop-shadow(0 0 8px color-mix(in oklab, var(--c) 70%, transparent)); }
+.techviz .tv-ghost { fill: none; stroke: var(--c); stroke-opacity: .22; stroke-width: 1.2; }
+.techviz .tv-dot { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 7; }
+.techviz .tv-node { fill: #fff; stroke: var(--c); stroke-width: 2; }
+.techviz .tv-big { fill: var(--c); stroke: #fff; }
+.techviz b { font: 700 clamp(17px, 1.7vw, 22px)/1.15 var(--f-display); letter-spacing: -.01em; margin-top: 6px; }
+.techviz b i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: .12em; background: var(--c); }
+.techviz small { font-size: 13.5px; color: var(--on-dark-soft); line-height: 1.4; }
+:root:not([data-focus="all"]) .techviz__i { opacity: .45; }
+:root[data-focus="web3"] .techviz__i[data-pick="web3"], :root[data-focus="ia"] .techviz__i[data-pick="ia"], :root[data-focus="q"] .techviz__i[data-pick="q"] { opacity: 1; background: color-mix(in oklab, var(--c) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 60%, transparent); }
+@media (max-width: 760px) {
+  .techviz { gap: 6px; padding: 8px; border-radius: 16px; }
+  .techviz__i { padding: 10px 4px 12px; gap: 2px; }
+  .techviz b { font-size: 13.5px; }
+  .techviz b i { display: block; margin: 0 auto 4px; }
+  .techviz small { display: none; }
+}
+.nav { gap: 16px; }
+/* The bar keeps its own dark backing over the opening, so light cards scrolling under it never hide the menu */
+.bar:not(.is-light) { background: linear-gradient(180deg, rgba(7,10,16,.92), rgba(7,10,16,.72)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+/* Short desktop screens: the opening fits under the bar */
+@media (max-height: 780px) and (min-width: 761px) {
+  .hero-h--x { font-size: min(5.4vw, 8.4vh); }
+  .beat--hero .hero-stats b { font-size: 26px; }
+  .beat--hero .hero-stats { padding-block: 10px; }
+  .beat--hero .hero-cta { margin-top: 16px; }
+  .beat--hero .cofin { margin-top: 14px; padding-block: 10px; }
+  .beat--hero .cofin img { height: 58px; }
+  .beat--hero .cofin .cofin__fe { height: 26px; }
+  .beat--hero { top: calc(50% + 40px); }
+}
