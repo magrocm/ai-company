@@ -2117,6 +2117,5 @@ a.ev-vid:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .hm-leg { display: flex; justify-content: center; gap: 28px; margin: 34px 0 0; font-size: 14px; font-weight: 500; color: rgba(238,241,246,.86); }
 .hm-leg span { display: inline-flex; align-items: center; gap: 10px; }
 .hm-leg span::before { content: ""; width: 30px; height: 2px; border-radius: 2px; background: var(--lc); box-shadow: 0 0 8px var(--lc); }
-.hm-leg__ia { --lc: #FF3B4F; } .hm-leg__w3 { --lc: #3D63FF; } .hm-leg__q { --lc: #38D3E0; }
-.tags .c-web3-hi { --c: #3D63FF; } .tags .c-ia-hi { --c: #FF3B4F; } .tags .c-q-hi { --c: #38D3E0; }
+.hm-leg__ia { --lc: var(--ia-hi); } .hm-leg__w3 { --lc: var(--web3-hi); } .hm-leg__q { --lc: var(--q-hi); }
 @media (max-width: 760px) { .hm-leg { display: none; } }
