@@ -44,6 +44,10 @@ JS_FIX = {
     "ia: 'IA'": "ia: 'AI'",
     "'Encuentro Internacional WAIQ-Madrid": "'WAIQ-Madrid International Meeting",
 }
+LANG_ES_HEAD = "<script>(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')localStorage.setItem('waiq-lang',q);if(localStorage.getItem('waiq-lang')==='en')location.replace('en/'+location.hash);}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang-to]');if(a)try{localStorage.setItem('waiq-lang',a.getAttribute('data-lang-to'));}catch(x){}});})();</script>"
+LANG_EN_HEAD = "<base href=\"../\">\n<script>(function(){try{localStorage.setItem('waiq-lang','en');}catch(e){}history.replaceState(null,'',location.pathname.replace(/en\\/(index\\.html)?$/,'')+location.hash);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang-to]');if(a)try{localStorage.setItem('waiq-lang',a.getAttribute('data-lang-to'));}catch(x){}});})();</script>"
+LANG_ES_SWITCH = '<span class="lang__on" lang="es" aria-current="true">ES</span><a data-lang-switch data-lang-to="en" href="en/" hreflang="en" lang="en">EN</a>'
+LANG_EN_SWITCH = '<a data-lang-switch data-lang-to="es" href="./" hreflang="es" lang="es">ES</a><span class="lang__on" lang="en" aria-current="true">EN</span>'
 ATTRS = ('alt', 'aria-label', 'title', 'placeholder', 'content', 'data-long', 'data-join', 'data-mailto-subject', 'data-notify')
 RAW = ('script', 'style', 'svg')
 
@@ -217,16 +221,16 @@ def run(build):
     # Text inside decorative SVGs (not extracted)
     for a, b in SVG_TEXT.items():
         en_html = en_html.replace('>%s</text>' % a, '>%s</text>' % b)
-    en_html = re.sub(r'((?:src|href|content)=")(?!https?:|#|mailto:|data:|\.\./)(assets/|css/|js/|favicon|version-manana)', r'\1../\2', en_html)
-    en_html = re.sub(r'src="\.\./js/(events|site|did|aid|hero3d)\.js', r'src="js/\1.js', en_html)
-    en_html = en_html.replace('https://magrocm.github.io/ai-company/"', 'https://magrocm.github.io/ai-company/en/"')
-    en_html = en_html.replace('<span class="lang__on" lang="es" aria-current="true">ES</span><a data-lang-switch href="en/" hreflang="en" lang="en">EN</a>',
-                              '<a data-lang-switch href="../" hreflang="es" lang="es">ES</a><span class="lang__on" lang="en" aria-current="true">EN</span>')
+    # One address for both languages: the English page is served from site/en/ but, before
+    # anything else loads, it moves the address bar back to the site root (history.replaceState).
+    # From then on relative URLs resolve against the root, so paths stay as in the Spanish page.
+    en_html = en_html.replace(LANG_ES_HEAD, LANG_EN_HEAD)
+    en_html = re.sub(r'src="js/(events|site|did|aid|hero3d)\.js', r'src="en/js/\1.js', en_html)
+    en_html = en_html.replace(LANG_ES_SWITCH, LANG_EN_SWITCH)
     os.makedirs(os.path.join(SITE, 'en', 'js'), exist_ok=True)
     with open(os.path.join(SITE, 'en', 'index.html'), 'w', encoding='utf-8') as f:
         f.write(en_html)
     for name, src in js.items():
-        src = re.sub(r"(['\"`])(assets/)", r'\1../\2', src)
         src = src.replace("toLocaleString('es-ES')", "toLocaleString('en-GB')")
         # Month names in data strings ('Junio 2027') and template pieces with ${...}
         src = re.sub(r"(['\"`])(%s)( \d{4}['\"`])" % '|'.join(MONTHS), lambda m: m[1] + MONTHS[m[2]] + m[3], src)
