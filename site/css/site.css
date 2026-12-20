@@ -1535,3 +1535,36 @@ html.aid-open, html.aid-open body { overflow: hidden; }
   .rmap__list a { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.06); color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 600; line-height: 1.2; height: 100%; }
   .rmap__list b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--ag); font-size: 12.5px; }
 }
+
+/* ══ Ecosystem map ══ */
+.rmap { grid-template-columns: 1fr; }
+.rmap__txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; align-items: end; }
+.rmap__txt .rmap__k, .rmap__txt h3, .rmap__txt > p:not(.rmap__k) { grid-column: 1; }
+.rmap__txt h3 { margin: 6px 0 4px; }
+.rmap__txt > p:not(.rmap__k) { margin: 0; max-width: 62ch; }
+.rmap__txt .btn { grid-column: 2; grid-row: 2 / span 2; align-self: end; }
+.rmap__fig { margin: 8px 0 0; }
+.rmap__fig figcaption { text-align: center; font-size: 13px; color: var(--on-dark-soft); margin-top: 6px; }
+.em { display: block; width: 100%; height: auto; overflow: visible; }
+.em--tall { display: none; }
+.em__orbit { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 1; }
+.em__orbit--2 { stroke-dasharray: 2 8; }
+.em__l1 { fill: none; stroke-width: 2; opacity: .55; stroke-dasharray: 4 6; }
+.em__l2 { fill: none; stroke-width: 1.4; opacity: .55; }
+.em__halo { fill: url(#em-g); }
+.em__core { fill: #0E1A30; stroke: rgba(120,174,234,.65); stroke-width: 2; }
+.em__h1 { fill: #fff; font: 700 16px var(--f-display); }
+.em__h2 { fill: var(--on-dark-soft); font: 600 10px var(--f-text); letter-spacing: .18em; }
+.em__cl { fill: #fff; font: 700 12px var(--f-display); }
+.em__cn { fill: var(--on-dark-soft); font: 600 11.5px var(--f-text); }
+.em__ml { fill: #fff; font: 700 15px var(--f-display); }
+.em__n { fill: #EEF1F6; font: 600 13.5px var(--f-text); }
+.em__s { fill: var(--on-dark-soft); font: 400 11px var(--f-text); }
+.em__c { cursor: pointer; }
+.em__c:hover circle:first-child, .em__c:focus-visible circle:first-child { fill-opacity: .4; }
+@media (prefers-reduced-motion: no-preference) {
+  .em__l1 { animation: em-flow 18s linear infinite; }
+  @keyframes em-flow { to { stroke-dashoffset: -200; } }
+}
+@media (max-width: 760px) { .rmap__txt { grid-template-columns: 1fr; } .rmap__txt .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 12px; } }
+@media (max-width: 600px) { .em--wide { display: none; } .em--tall { display: block; } }
