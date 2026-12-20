@@ -30,9 +30,9 @@
   --ease: cubic-bezier(.23, 1, .32, 1);
   --r: 14px;
 }
-:root[data-focus="web3"] :is(#tecnologias, #eventos) { --acc: var(--web3); --acc-hi: var(--web3-hi); }
-:root[data-focus="ia"] :is(#tecnologias, #eventos) { --acc: var(--ia);   --acc-hi: var(--ia-hi); }
-:root[data-focus="q"] :is(#tecnologias, #eventos) { --acc: var(--q);    --acc-hi: var(--q-hi); }
+:root[data-focus="web3"] :is(#tecnologias, #servicios, #eventos) { --acc: var(--web3); --acc-hi: var(--web3-hi); }
+:root[data-focus="ia"] :is(#tecnologias, #servicios, #eventos) { --acc: var(--ia);   --acc-hi: var(--ia-hi); }
+:root[data-focus="q"] :is(#tecnologias, #servicios, #eventos) { --acc: var(--q);    --acc-hi: var(--q-hi); }
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
@@ -1918,3 +1918,5 @@ html.aid-open, html.aid-open body { overflow: hidden; }
 @media (max-width: 600px) { .yrs-bar--tech .focus { display: flex; flex: 1 1 auto; } .yrs-bar--tech .focus button { flex: 1 1 0; justify-content: center; padding: 0 6px; } }
 #tecnologias .yrs-bar--tech { margin: 0 0 24px; }
 @media (max-width: 600px) { .yrs-bar--tech { flex-wrap: wrap; gap: 8px; } .yrs-bar--tech > span { flex: 1 1 100%; } .yrs-bar--tech .focus { flex: 1 1 100%; } .yrs-bar--tech .focus button { gap: 5px; font-size: 13px; } }
+#servicios .yrs-bar--tech { margin: 0 0 24px; }
+.line__list[hidden] { display: none; }
