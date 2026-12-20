@@ -88,7 +88,7 @@ function start() {
     uTime: { value: 0 }, uSplit: { value: 0 }, uPx: { value: 1 }, uSize: { value: small ? 34 : 30 },
     uFocus: { value: new THREE.Vector4(1, 1, 1, 1) }, uFormScale: { value: 1 }, uCoreA: { value: 1 },
     uOff: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] },
-    uCol: { value: [new THREE.Color('#3D63FF'), new THREE.Color('#FF3B4F'), new THREE.Color('#38D3E0'), new THREE.Color('#FFE3C2')] }
+    uCol: { value: [new THREE.Color('#3FB8DE'), new THREE.Color('#8F7BFF'), new THREE.Color('#F0435A'), new THREE.Color('#FFE3C2')] }
   };
 
   const mat = new THREE.ShaderMaterial({
@@ -107,7 +107,7 @@ function start() {
           float spd = 0.05 + float(r) * 0.012;
           float a = 6.28318 * aT + uTime * spd;
           orbit = vec3(cos(a), sin(a) * cos(TILT), sin(a) * sin(TILT));
-          orbit = rotZ(orbit, r == 2 ? 0.0 : (r == 1 ? -1.0472 : 1.0472));
+          orbit = rotZ(orbit, r == 0 ? 0.0 : (r == 2 ? -1.0472 : 1.0472));
           orbit += aJit * 0.010;
           float head = fract(aT + uTime * (0.09 + 0.02 * float(r)) * -1.0 + float(r) * 0.33);
           float d = min(head, 1.0 - head);
