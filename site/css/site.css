@@ -1802,3 +1802,43 @@ html.aid-open, html.aid-open body { overflow: hidden; }
 .also__h .yrs-bar { margin-top: 10px; }
 .also__h .yrs button { min-height: 36px; font-size: 14px; padding: 0 12px; }
 .also__h .yrs { grid-auto-columns: minmax(70px, 1fr); justify-self: start; }
+
+/* ══ PONS IP: promoter ══ */
+.cofin--pro { flex-wrap: wrap; row-gap: 10px; }
+.cofin__pro { display: inline-flex; align-items: center; gap: 12px; }
+.cofin__pro a { display: block; }
+.beat--hero .cofin .cofin__pons, .cofin .cofin__pons { height: 26px; width: auto; }
+.cofin__sep { width: 1px; align-self: stretch; background: #D5D9E0; }
+@media (max-width: 760px) {
+  .cofin--pro { gap: 8px 12px; }
+  .cofin--pro .cofin__sep { flex-basis: 100%; width: 100%; height: 1px; align-self: auto; }
+  .beat--hero .cofin .cofin__pons { height: 20px; }
+  .beat--hero .cofin--pro img:not(.cofin__pons) { height: 42px; }
+  .beat--hero .cofin--pro .cofin__fe { height: 18px; }
+}
+.eco__pons { width: 92px; height: auto; margin-top: 6px; filter: brightness(0) invert(1); opacity: .85; }
+.lc--featured { grid-column: span 2; }
+.lc--featured > a { grid-template-columns: 220px 1fr; grid-template-rows: 1fr auto; background: linear-gradient(135deg, #F2F8F8, #fff); border-color: #167784; box-shadow: 0 0 0 1px #167784 inset; }
+.lc--featured .lc__logo { grid-row: span 2; border-bottom: 0; border-right: 1px solid var(--line); }
+.lc--featured .lc__logo img { max-height: 40px; }
+.lc__badge { justify-self: start; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #167784; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+.lc--featured .lc__t b { font-size: 18px; }
+.lc--featured .lc__go { color: #167784; }
+@media (max-width: 640px) { .lc--featured { grid-column: auto; } .lc--featured > a { grid-template-columns: 1fr; grid-template-rows: 110px auto auto; } .lc--featured .lc__logo { grid-row: auto; border-right: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 760px) and (max-height: 760px) {
+  .hero-goal { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .beat--hero .cofin--pro { padding: 7px 12px; gap: 6px 10px; margin-top: 10px; }
+  .beat--hero .cofin--pro img:not(.cofin__pons) { height: 34px; }
+  .beat--hero .cofin--pro .cofin__fe { height: 15px; }
+  .beat--hero .cofin .cofin__pons { height: 17px; }
+  .beat--hero .cofin__t { font-size: 9px; }
+  .hero-pills { margin-top: 10px; }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .hero-goal { -webkit-line-clamp: 2; }
+  .hero-h--node { font-size: clamp(1.8rem, 8.6vw, 2.2rem); }
+  .kicker--node { margin-bottom: 0; }
+}
+.cofin--pro .cofin__sep { flex-basis: 100%; width: 100%; height: 1px; align-self: auto; }
+.cofin--pro { row-gap: 10px; }
+.lc__badge { width: fit-content; }

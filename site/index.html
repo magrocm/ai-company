@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=22">
+<link rel="stylesheet" href="css/site.css?v=23">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -99,7 +99,9 @@
           <a class="btn btn--solid btn--lift" href="#diagnostico">Haz tu diagnóstico gratuito</a>
           <a class="btn btn--ghost-l" href="#red">Únete al territorio WAIQ</a>
         </div>
-        <div class="cofin" role="group" aria-label="Proyecto cofinanciado">
+        <div class="cofin cofin--pro" role="group" aria-label="Un proyecto de PONS IP, cofinanciado">
+          <span class="cofin__pro"><span class="cofin__t">Un proyecto de</span><a href="https://www.ponsip.com" target="_blank" rel="noopener"><img class="cofin__pons" src="assets/partners/pons-ip.svg" width="478" height="72" alt="PONS IP"></a></span>
+          <i class="cofin__sep" aria-hidden="true"></i>
           <span class="cofin__t">Proyecto cofinanciado por</span>
           <img src="assets/logos/comunidad-madrid.webp" width="268" height="360" alt="Comunidad de Madrid">
           <img src="assets/logos/ue-cofinanciado.webp" width="360" height="358" alt="Cofinanciado por la Unión Europea">
@@ -612,14 +614,14 @@
       <div class="eco reveal">
         <div class="eco__stage">
           <svg class="eco__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="38" ry="40" class="eco__orbit"/><line x1="50" y1="50" x2="50.0" y2="10.0" stroke="#3B7DD8"/><line x1="50" y1="50" x2="79.7" y2="25.1" stroke="#7B61F0"/><line x1="50" y1="50" x2="87.0" y2="58.9" stroke="#D9344F"/><line x1="50" y1="50" x2="66.5" y2="86.0" stroke="#1E9CC2"/><line x1="50" y1="50" x2="33.5" y2="86.0" stroke="#2F9E6A"/><line x1="50" y1="50" x2="13.0" y2="58.9" stroke="#DB7A2C"/><line x1="50" y1="50" x2="20.3" y2="25.1" stroke="#B8892A"/></svg>
-          <div class="eco__hub"><span class="eco__pulse" aria-hidden="true"></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><b>Territorio WAIQ</b><small>Nodo de enlace</small></div>
+          <div class="eco__hub"><span class="eco__pulse" aria-hidden="true"></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><b>Territorio WAIQ</b><small>Nodo de enlace</small><img class="eco__pons" src="assets/partners/pons-ip.svg" alt="by PONS IP"></div>
           <button class="eco__n" type="button" data-agent="uni" style="--x:50.0%;--y:10.0%;--ag:#3B7DD8" aria-haspopup="dialog">
             <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span>
             <b>Universidades y CSIC</b><small>2 entidades · Ver</small>
           </button>
           <button class="eco__n" type="button" data-agent="emp" style="--x:79.7%;--y:25.1%;--ag:#7B61F0" aria-haspopup="dialog">
             <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
-            <b>Empresas y startups</b><small>2 entidades · Ver</small>
+            <b>Empresas y startups</b><small>3 entidades · Ver</small>
           </button>
           <button class="eco__n" type="button" data-agent="adm" style="--x:87.0%;--y:58.9%;--ag:#D9344F" aria-haspopup="dialog">
             <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6"/></svg></span>
@@ -848,7 +850,7 @@
     </header>
     <p class="agd__role">Deep tech, IA, Web3, cuántica y otros sectores tecnológicos. Integran tecnologías, participan en los pilotos y presentan proyectos en jornadas y en el curso de verano.</p>
     <p class="agd__h">2 entidades en la red</p>
-    <ul class="agd__logos"><li class="lc"><a href="https://www.astimobilerobotics.com" target="_blank" rel="noopener"><span class="lc__logo"><span class="lc__wm"><i>AT</i><span>ASTI Technologies</span></span></span><span class="lc__t"><b>ASTI Technologies</b><small>Robótica móvil e industria 4.0</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><div><span class="lc__logo"><span class="lc__wm"><i>BT</i><span>Bluzec Technologies</span></span></span><span class="lc__t"><b>Bluzec Technologies</b><small>Socio tecnológico</small></span></div></li><li class="lc lc--join"><button type="button" data-join="Empresas tecnológicas y startups"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a empresas de cualquier sector tecnológico.</small></span></button></li></ul>
+    <ul class="agd__logos"><li class="lc lc--featured"><a href="https://www.ponsip.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/pons-ip.svg" alt="Logotipo de PONS IP" loading="lazy"></span><span class="lc__t"><span class="lc__badge">Promotor de Territorio WAIQ</span><b>PONS IP</b><small>Consultora global de propiedad industrial e intelectual: protege, gestiona y defiende marcas, patentes y desarrollos tecnológicos en más de 180 países.</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.astimobilerobotics.com" target="_blank" rel="noopener"><span class="lc__logo"><span class="lc__wm"><i>AT</i><span>ASTI Technologies</span></span></span><span class="lc__t"><b>ASTI Technologies</b><small>Robótica móvil e industria 4.0</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><div><span class="lc__logo"><span class="lc__wm"><i>BT</i><span>Bluzec Technologies</span></span></span><span class="lc__t"><b>Bluzec Technologies</b><small>Socio tecnológico</small></span></div></li><li class="lc lc--join"><button type="button" data-join="Empresas tecnológicas y startups"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a empresas de cualquier sector tecnológico.</small></span></button></li></ul>
   </div>
 </dialog>
 <dialog class="agd" id="agd-adm" aria-labelledby="agd-adm-t" style="--ag:#D9344F">
