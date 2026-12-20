@@ -70,33 +70,12 @@ window.WAIQ_EVENTS = [
     prog: [['Día 1', 'Computación cuántica'], ['Día 2', 'Web3 e IA: ética'], ['Día 3', 'Ecosistemas de innovación']],
     price: 'Precio de la edición 2026: 5.000 € (no incluye viajes, alojamiento ni comidas)' },
 
-  { k: 'seminario', t: ['web3'], when: 'Junio 2027', where: 'Híbrido · Madrid y en línea', look: 'chain', fmt: 'Seminario de 3,5 h · híbrido',
-    title: 'Web3, identidad y gobernanza', desc: 'DAOs, identidad descentralizada DID/VC, RGPD en blockchain y MiCA.',
-    intro: 'DAOs, identidad descentralizada y criptoactivos: qué cambia con MiCA y eIDAS 2.0 y cómo encaja el RGPD en una cadena de bloques que no olvida. Con demostración del piloto de identidad DID/VC.',
-    who: ['Startups blockchain y fintech', 'Entidades que emiten títulos o certificados', 'Asesores legales y de cumplimiento'],
-    take: ['Guía de encaje del RGPD en proyectos blockchain', 'Claves de MiCA para emisores y proveedores', 'Demo del piloto de identidad descentralizada'],
-    prog: [['10:00', 'Web3 hoy: tokens, contratos inteligentes y DAOs'], ['10:45', 'Identidad DID/VC y la cartera europea eIDAS 2.0'], ['11:45', 'RGPD en blockchain: datos en cadena y derecho al olvido'], ['12:30', 'MiCA y DeFi: obligaciones y oportunidades'], ['13:15', 'Demo del piloto y certificado']] },
-
   { k: 'seminario', t: ['q'], when: 'Julio 2027', where: 'Híbrido · Madrid y en línea', look: 'wave', fmt: 'Seminario-taller de 3,5 h · híbrido',
     title: '¿Cómo identificar y proteger los activos WAIQ?', desc: 'Patentes cuánticas, secretos empresariales y licencias.',
     intro: 'Cómo identificar lo que vale en un proyecto cuántico —algoritmos, hardware, software y datos— y elegir entre patente, secreto empresarial o licencia. Termina con un taller sobre tu propio proyecto.',
     who: ['Empresas y grupos de investigación en cuántica', 'Oficinas de transferencia', 'Inversores tecnológicos'],
     take: ['Método para inventariar activos intangibles', 'Criterios: patente o secreto empresarial', 'Modelos de cláusulas de licencia'],
     prog: [['10:00', 'Panorama de patentes cuánticas en Europa'], ['10:45', '¿Se puede patentar un algoritmo cuántico?'], ['11:45', 'Secretos empresariales en software cuántico'], ['12:30', 'Licencias y colaboración universidad–empresa'], ['13:15', 'Taller: inventario de activos de tu proyecto']] },
-
-  { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Septiembre 2027', where: 'Híbrido · Madrid y en línea', look: 'bridge', fmt: 'Seminario de 3,5 h · híbrido',
-    title: 'Convergencia industria-academia', desc: 'Casos reales, modelos de colaboración y Horizonte Europa.',
-    intro: 'Del laboratorio al mercado: casos reales de colaboración entre universidades, centros y empresas en tecnologías WAIQ, cómo acordar la titularidad de los resultados y cómo financiarlos con Horizonte Europa.',
-    who: ['Investigadores y OTRI', 'Empresas que buscan socios de I+D', 'Gestores de proyectos europeos'],
-    take: ['Modelos de acuerdo de colaboración y titularidad', 'Claves para una propuesta de Horizonte Europa', 'Contactos con grupos de investigación de Madrid'],
-    prog: [['10:00', 'Casos reales de transferencia en Madrid'], ['10:45', 'Titularidad de resultados y acuerdos de consorcio'], ['11:45', 'Horizonte Europa: convocatorias para Web3, IA y cuántica'], ['12:30', 'Mesa: universidad y empresa, cara a cara'], ['13:15', 'Networking y certificado']] },
-
-  { k: 'seminario', t: ['ia'], when: 'Noviembre 2027', where: 'Híbrido · Madrid y en línea', look: 'prism', fmt: 'Seminario de 3,5 h · híbrido',
-    title: 'Ética por diseño e IA responsable', desc: 'Auditorías, sesgo y certificación conforme al AI Act.',
-    intro: 'La ética no se añade al final. Auditorías de sesgo, explicabilidad y supervisión humana desde el diseño, y el camino hacia la certificación ISO/IEC 42001 y la conformidad con el AI Act.',
-    who: ['Equipos de producto y datos', 'Responsables de calidad y certificación', 'Pymes que compran soluciones de IA'],
-    take: ['Protocolo de auditoría de sesgo', 'Lista de comprobación de explicabilidad', 'Itinerario hacia ISO/IEC 42001 y el AI Act'],
-    prog: [['10:00', 'IA confiable en la práctica'], ['10:45', 'Detectar y medir sesgos: herramientas y métricas'], ['11:45', 'Explicabilidad y supervisión humana'], ['12:30', 'Certificación: ISO/IEC 42001 y AI Act'], ['13:15', 'Taller con la herramienta de evaluación ética (piloto 01)']] },
 
   { k: 'jornada', pilots: true, t: ['web3', 'ia'], when: 'Noviembre 2027', where: 'Madrid', look: 'neural', fmt: 'Jornada de presentación · 3 h',
     title: 'Presentación de los pilotos WAIQ', desc: 'Evaluación ética para el AI Act e identidad descentralizada DID/VC, presentadas a empresas.',
