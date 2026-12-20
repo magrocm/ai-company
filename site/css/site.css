@@ -1568,3 +1568,71 @@ html.aid-open, html.aid-open body { overflow: hidden; }
 }
 @media (max-width: 760px) { .rmap__txt { grid-template-columns: 1fr; } .rmap__txt .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 12px; } }
 @media (max-width: 600px) { .em--wide { display: none; } .em--tall { display: block; } }
+
+/* ══ Red de enlace v3: agent map + panels with logos ══ */
+.eco { position: relative; border-radius: 28px; padding: clamp(18px, 3vw, 36px); overflow: hidden; color: var(--on-dark);
+  background: radial-gradient(55% 60% at 50% 50%, rgba(43,108,176,.38), transparent 70%), radial-gradient(40% 50% at 10% 100%, rgba(176,14,40,.16), transparent 70%), radial-gradient(40% 50% at 95% 0%, rgba(90,63,208,.22), transparent 70%), var(--night); }
+.eco::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.2px); background-size: 22px 22px; mask-image: radial-gradient(70% 70% at 50% 50%, #000, transparent); pointer-events: none; }
+.eco__stage { position: relative; aspect-ratio: 16 / 9; min-height: 520px; }
+.eco__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.eco__lines line { stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-dasharray: 3 7; opacity: .75; }
+.eco__orbit { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 1; vector-effect: non-scaling-stroke; }
+@media (prefers-reduced-motion: no-preference) { .eco__lines line { animation: eco-flow 14s linear infinite; } @keyframes eco-flow { to { stroke-dashoffset: -120; } } }
+.eco__hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 190px; height: 190px; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center;
+  background: radial-gradient(circle at 50% 35%, #183660, #0A1222 70%); box-shadow: 0 0 0 1px rgba(120,174,234,.5), 0 0 0 14px rgba(120,174,234,.06), 0 0 60px rgba(76,139,217,.45); }
+.eco__hub svg { width: 64px; height: 64px; }
+.eco__hub b { font: 800 18px/1.1 var(--f-display); }
+.eco__hub small { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark-soft); }
+.eco__pulse { position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(120,174,234,.35); }
+@media (prefers-reduced-motion: no-preference) { .eco__pulse { animation: eco-pulse 3.2s ease-out infinite; } @keyframes eco-pulse { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.35); opacity: 0; } } }
+.eco__n { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 200px; display: grid; justify-items: center; gap: 6px; padding: 16px 14px 14px; border-radius: 18px; text-align: center; cursor: pointer; color: #fff;
+  border: 1px solid color-mix(in oklab, var(--ag) 55%, transparent); background: linear-gradient(180deg, color-mix(in oklab, var(--ag) 22%, #0B1220), #0B1220 85%);
+  box-shadow: 0 18px 40px -22px var(--ag); transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.eco__n:hover, .eco__n:focus-visible { transform: translate(-50%, -50%) translateY(-4px) scale(1.03); box-shadow: 0 24px 50px -18px var(--ag), 0 0 0 3px color-mix(in oklab, var(--ag) 35%, transparent); border-color: var(--ag); }
+.eco__ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--ag); color: #fff; box-shadow: 0 8px 20px -8px var(--ag); }
+.eco__ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.eco__n b { font: 700 15px/1.2 var(--f-display); }
+.eco__n small { font-size: 12.5px; color: color-mix(in oklab, var(--ag) 55%, #fff); font-weight: 600; }
+.eco__foot { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--line-dark); }
+.eco__foot p { color: var(--on-dark-soft); font-size: 15px; }
+@media (max-width: 1100px) { .eco__n { width: 172px; padding: 12px 10px; } .eco__n b { font-size: 14px; } .eco__hub { width: 160px; height: 160px; } .eco__stage { min-height: 500px; } }
+@media (max-width: 820px) {
+  .eco__stage { aspect-ratio: auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .eco__lines { display: none; }
+  .eco__hub { position: relative; left: auto; top: auto; transform: none; grid-column: 1 / -1; justify-self: center; width: 150px; height: 150px; margin: 18px 0 16px; }
+  .eco__hub svg { width: 48px; height: 48px; }
+  .eco__n { position: relative; left: auto; top: auto; transform: none; width: auto; }
+  .eco__n:hover, .eco__n:focus-visible { transform: translateY(-2px); }
+  .eco__n:last-child { grid-column: 1 / -1; }
+}
+
+/* Agent panel */
+.agd { width: min(860px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); padding: 0; border: 0; border-radius: 26px; background: var(--white); color: var(--ink); overflow: auto; box-shadow: 0 50px 100px -30px rgba(0,0,0,.6); }
+.agd::backdrop { background: rgba(7,10,16,.72); backdrop-filter: blur(6px); }
+.agd__in { display: grid; gap: 16px; padding: 0 0 clamp(22px, 3vw, 34px); }
+.agd__head { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: clamp(22px, 3vw, 34px); color: #fff;
+  background: radial-gradient(80% 120% at 0% 0%, color-mix(in oklab, var(--ag) 70%, transparent), transparent 70%), linear-gradient(135deg, color-mix(in oklab, var(--ag) 45%, #0B1220), #0B1220); }
+.agd__ic { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: var(--ag); box-shadow: 0 10px 26px -10px var(--ag); }
+.agd__ic svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.agd__k { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: rgba(255,255,255,.75); }
+.agd h3 { margin: 4px 0 0; font-size: clamp(1.35rem, 2.6vw, 1.9rem); letter-spacing: -.02em; }
+.agd__x { align-self: start; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; cursor: pointer; font-size: 16px; }
+.agd__role, .agd__h, .agd__logos { margin-inline: clamp(22px, 3vw, 34px); }
+.agd__role { font-size: 16px; color: var(--ink-soft); line-height: 1.55; }
+.agd__h { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ag); margin-top: 4px; }
+.agd__logos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.lc > a, .lc > div, .lc > button { display: grid; grid-template-rows: 120px auto auto; height: 100%; width: 100%; text-align: left; border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit; font: inherit;
+  background: #fff; border: 1px solid var(--line); transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s; }
+.lc > a:hover { transform: translateY(-3px); border-color: var(--ag); box-shadow: 0 20px 36px -24px var(--ag); }
+.lc__logo { display: grid; place-items: center; padding: 18px; background: linear-gradient(180deg, #FBFBFD, #F1F3F7); border-bottom: 1px solid var(--line); }
+.lc__logo img { max-width: 78%; max-height: 72px; object-fit: contain; }
+.lc__wm { display: flex; align-items: center; gap: 10px; max-width: 100%; }
+.lc__wm i { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font: 800 16px var(--f-display); font-style: normal; color: #fff; background: linear-gradient(135deg, var(--ag), color-mix(in oklab, var(--ag) 55%, #000)); }
+.lc__wm span { font: 800 15px/1.15 var(--f-display); letter-spacing: -.01em; color: #1B2230; }
+.lc__t { display: grid; gap: 2px; padding: 14px 16px 4px; }
+.lc__t b { font-size: 15px; line-height: 1.25; }
+.lc__t small { font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
+.lc__go { padding: 6px 16px 14px; font-size: 13px; font-weight: 700; color: var(--ag); }
+.lc--join > button { cursor: pointer; border: 2px dashed color-mix(in oklab, var(--ag) 45%, var(--line)); background: color-mix(in oklab, var(--ag) 4%, #fff); grid-template-rows: 120px auto; }
+.lc--join > button:hover { border-color: var(--ag); }
+.lc__plus { display: grid; place-items: center; font: 300 54px/1 var(--f-display); color: var(--ag); }

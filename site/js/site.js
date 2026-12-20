@@ -247,6 +247,7 @@
     const ev = EVENTS[+b.dataset.signup];
     goForm(ev.k === 'seminario' ? 'curso' : 'jornada', ev.title);
   });
+  $$('[data-join]').forEach(b => b.addEventListener('click', () => { const d = b.closest('dialog'); if (d) d.close(); }));
   $$('[data-join]').forEach(b => b.addEventListener('click', () => goForm('asesoramiento', '', 'Quiero que mi entidad forme parte de la red de enlace Territorio WAIQ' + (b.dataset.join ? ', en la categoría «' + b.dataset.join + '»' : '') + '.\nEntidad: ')));
   $$('[data-notify]').forEach(b => b.addEventListener('click', () => goForm('curso', '', 'Quiero recibir la guía «' + b.dataset.notify + '» cuando se publique.')));
   $('#inv-go').addEventListener('click', () => { const e = invEv; closeInv(); if (e) goForm(e.k === 'seminario' ? 'curso' : 'jornada', e.title); });
@@ -367,39 +368,20 @@
 
   $('#news-go').addEventListener('click', () => goForm('jornada', lead.act));
 
-  /* ── Map of the ecosystem ────────────────────────── */
-  const PLACES = [
-    { k: 'sede', t: 'all', xy: [342.4, 373.4], name: 'Sedes WAIQ', where: 'Madrid', d: 'Fundación PONS (Glorieta de Rubén Darío 4) y calle Serrano 138.' },
-    { k: 'red', t: 'all', xy: [357.4, 388.4], name: 'Colaboradores en Madrid capital', where: 'Madrid', d: 'Colegio de Ingenieros Industriales de Madrid, Cámara de Comercio de Madrid y Madrid Foro Empresarial.' },
-    { k: 'cluster', t: 'web3', xy: [342.1, 290.8], name: 'Clúster Blockchain', where: 'Tres Cantos', d: 'Clúster digital de la Comunidad de Madrid.' },
-    { k: 'cluster', t: 'ia', xy: [320.4, 431.9], name: 'Clúster de Inteligencia Artificial', where: 'Leganés', d: 'Clúster digital de la Comunidad de Madrid.' },
-    { k: 'cluster', t: 'all', xy: [276.9, 346.3], name: 'Clúster IoT', where: 'Las Rozas', d: 'Clúster digital de la Comunidad de Madrid.' },
-    { k: 'cluster', t: 'all', xy: [436.9, 366.0], name: 'Clúster de Transformación Digital', where: 'Torrejón de Ardoz', d: 'Clúster digital de la Comunidad de Madrid.' },
-  ];
-  const SVGNS = 'http://www.w3.org/2000/svg';
-  const pinBox = $('.map__pins'), placeBox = $('#places');
-  const LABELS = [['Madrid', 370.4, 381.4], ['Tres Cantos', 356.1, 294.8], ['Leganés', 334.4, 435.9], ['Las Rozas', 262.9, 350.3], ['Torrejón', 450.9, 370.0]];
-  LABELS.forEach(([t, x, y]) => { const el = document.createElementNS(SVGNS, 'text'); el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('class', 'map__lbl'); el.textContent = t; if (t === 'Las Rozas') el.setAttribute('text-anchor', 'end'); pinBox.appendChild(el); });
-  PLACES.forEach((pl, i) => {
-    const g = document.createElementNS(SVGNS, 'g');
-    g.setAttribute('class', `pin c-${pl.t}-hi`); g.setAttribute('transform', `translate(${pl.xy[0]} ${pl.xy[1]})`);
-    g.dataset.i = i; g.dataset.k = pl.k;
-    g.innerHTML = '<circle class="pin__ring" r="9"/><circle class="pin__ring pin__ring--2" r="9"/><circle class="pin__dot" r="5"/>';
-    pinBox.appendChild(g);
-  });
-  placeBox.innerHTML = PLACES.map((pl, i) => `<li><button type="button" class="place-btn c-${pl.t}-hi" data-i="${i}" data-k="${pl.k}"><i></i><span><b>${esc(pl.name)}</b><small>${esc(pl.where)} · ${esc(pl.d)}</small></span></button></li>`).join('');
-  const selectPlace = i => {
-    $$('.pin').forEach(p => p.classList.toggle('is-on', p.dataset.i === String(i)));
-    $$('.place-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.i === String(i))));
+  /* ── Red de enlace: each agent opens its own panel with the member entities ── */
+  const openAgent = (k, push) => {
+    const d = $('#agd-' + k); if (!d) return;
+    if (d.showModal && !d.open) d.showModal();
+    if (push) history.replaceState(null, '', '#red-' + k);
   };
-  selectPlace(0);
-  placeBox.addEventListener('click', e => { const b = e.target.closest('.place-btn'); if (b) selectPlace(b.dataset.i); });
-  pinBox.addEventListener('click', e => { const g = e.target.closest('.pin'); if (g) selectPlace(g.dataset.i); });
-  $$('#map-kinds button').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.k;
-    $$('#map-kinds button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $$('.pin, .place-btn').forEach(el => el.classList.toggle('is-dim', k !== 'all' && el.dataset.k !== k));
-  }));
+  $$('[data-agent]').forEach(b => b.addEventListener('click', () => openAgent(b.dataset.agent, true)));
+  $$('.agd').forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => { if (location.hash.indexOf('#red-') === 0) history.replaceState(null, '', location.pathname + location.search + '#red'); });
+  });
+  $$('.agd [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+  const agentFromHash = () => { const m = location.hash.match(/^#red-(\w+)$/); if (m) openAgent(m[1], false); };
+  window.addEventListener('hashchange', agentFromHash); agentFromHash();
 
   /* ── Effects: scroll progress, card spotlight, count-up ── */
   const prog = $('#progress');
