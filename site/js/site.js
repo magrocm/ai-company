@@ -85,12 +85,14 @@
       ${acts(i, 'jor__act')}
     </article>`;
   }).join('');
-  /* Encuentros sectoriales: event tickets */
+  /* Encuentros sectoriales: photo cards, one picture per sector */
+  const SECTOR_PHOTO = { 'Tecnológico y startups': 'tecnologico', 'Industrial y manufacturero': 'industrial', 'Servicios y consultoría': 'servicios', 'Salud y biotecnología': 'salud', 'Regulación': 'regulacion', 'Financiación': 'financiacion', 'Comercialización': 'comercializacion', 'Transferencia': 'transferencia' };
   $('#days-list').innerHTML = EVENTS.map((e, i) => {
     if (e.k !== 'sector') return '';
-    return `<article class="evc tkt tone-${tone(e)}" id="ev-${e.id}" data-k="sector" data-t="${e.t.join(' ')}" data-y="${yrOf(e)}">
-      <div class="tkt__stub"><span>Sector</span><b>${esc(monOf(e.when))}</b><small>${esc(yrOf(e))}</small></div>
-      <div class="tkt__main"><p class="tkt__k">${esc(e.sector)} · ${esc(e.where)}</p><h4>${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(e.title.replace('Encuentro sectorial: ', '')))}</h4><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}</div>${acts(i, 'tkt__act')}</div>
+    const ph = SECTOR_PHOTO[e.sector];
+    return `<article class="evc sct tone-${tone(e)}" id="ev-${e.id}" data-k="sector" data-t="${e.t.join(' ')}" data-y="${yrOf(e)}">
+      <div class="sct__ph">${ph ? `<img src="assets/sectors/${ph}.jpg" alt="" loading="lazy" width="800" height="500">` : ''}<span class="sct__date"><b>${esc(monOf(e.when))}</b>${esc(yrOf(e))}</span><h4 class="sct__name">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(e.title.replace('Encuentro sectorial: ', '')))}</h4></div>
+      <div class="sct__main"><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}<span class="sct__where">${esc(e.where)}</span></div>${acts(i, 'sct__act')}</div>
     </article>`;
   }).join('');
 
@@ -172,7 +174,7 @@
       let n = 0;
       $$('.evc', $(list)).forEach(el => { const ok = el.dataset.y === yr && (f === 'all' || el.dataset.t.split(' ').includes(f)); el.hidden = !ok; if (ok) n++; });
       $(empty).hidden = n > 0;
-      $(out).textContent = `${n} ${n === 1 ? one : many}${f !== 'all' ? ' de ' + TECH[f] : ''}`;
+      const o = $(out); if (o) o.textContent = `${n} ${n === 1 ? one : many}${f !== 'all' ? ' de ' + TECH[f] : ''}`;
     };
     count('#train-list', '#train-empty', '#train-count', 'seminario', 'seminarios');
     count('#days-list', '#days-empty', '#days-count', 'encuentro', 'encuentros');
@@ -204,7 +206,7 @@
   const setFocus = (f, opts = {}) => {
     if (!TECH[f]) f = 'all';
     root.dataset.focus = f;
-    $$('.focus button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    $$('.focus button, .tpick button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
     $$('.tech').forEach(t => t.classList.toggle('is-sel', t.dataset.t === f));
     $$('.line__list[data-t]').forEach(l => { l.hidden = l.dataset.t !== f; });
     applyAgenda(); applyReads(); syncTracks();
@@ -212,7 +214,7 @@
     try { localStorage.setItem('waiq-focus', f); } catch (e) {}
     window.dispatchEvent(new CustomEvent('waiq:focus', { detail: f }));
   };
-  $$('.focus button').forEach(b => b.addEventListener('click', () => setFocus(b.dataset.f)));
+  $$('.focus button, .tpick button').forEach(b => b.addEventListener('click', () => setFocus(b.dataset.f)));
   $$('[data-pick]').forEach(b => b.addEventListener('click', () => {
     setFocus(b.dataset.pick);
     if (b.dataset.go) $('#' + b.dataset.go).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
