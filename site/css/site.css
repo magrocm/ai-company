@@ -1648,3 +1648,4 @@ html.aid-open, html.aid-open body { overflow: hidden; }
 #join-form { scroll-margin-top: 8px; }
 .nav .nav__cta { display: none; }
 @media (max-width: 1360px) { .nav.is-open .nav__cta { display: block; font-weight: 700; color: var(--cta); } }
+.lc--person .lc__wm i { width: 64px; height: 64px; border-radius: 50%; font-size: 20px; }
