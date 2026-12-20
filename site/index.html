@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="css/site.css?v=22">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -223,10 +223,17 @@
         </article>
       </div>
       <div class="also reveal">
-        <p class="also__h"><b>Y además, en 2027 y 2028</b><span>Actividades abiertas del programa</span></p>
-        <a class="also__i" href="#formacion"><b>8</b><span>Cursos de formación<small>6 seminarios y 2 cursos de verano en Harvard</small></span></a>
-        <a class="also__i" href="#sectoriales"><b>8</b><span>Encuentros sectoriales<small>y 5 jornadas, con 2 encuentros internacionales</small></span></a>
-        <a class="also__i" href="#pilotos"><b>2</b><span>Pilotos demostrativos<small>Presentados en 2027 y validados en 2028</small></span></a>
+        <div class="also__h"><b>Y además, en <span data-yr-label>2027</span></b><span>Actividades abiertas del programa</span>
+        <div class="yrs-bar"><span class="sr">Año</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div></div>
+        <a class="also__i" data-y="2027" href="#formacion"><b>4</b><span>Cursos de formación<small>3 seminarios y el curso de verano en Harvard</small></span></a>
+        <a class="also__i" data-y="2027" href="#sectoriales"><b>4</b><span>Encuentros sectoriales<small>y 3 jornadas, con el Encuentro Internacional</small></span></a>
+        <a class="also__i" data-y="2027" href="#pilotos"><b>2</b><span>Pilotos demostrativos<small>Presentados en noviembre</small></span></a>
+        <a class="also__i" data-y="2028" href="#formacion" hidden><b>4</b><span>Cursos de formación<small>3 seminarios y el curso de verano en Harvard</small></span></a>
+        <a class="also__i" data-y="2028" href="#sectoriales" hidden><b>4</b><span>Encuentros sectoriales<small>y 2 jornadas: Encuentro Internacional y clausura</small></span></a>
+        <a class="also__i" data-y="2028" href="#guias" hidden><b>2</b><span>Guías tecnológicas<small>Web3 responsable y tecnologías cuánticas</small></span></a>
       </div>
     </div>
   </section>
@@ -401,43 +408,47 @@
         <h2>Dos herramientas que podrás usar gratis en tu empresa.</h2>
         <p>Desarrolladas con socios tecnológicos y presentadas en noviembre de 2027; en 2028 se validan con organizaciones de la Comunidad de Madrid y se publican en abierto.</p>
       </div>
-      <div class="pilots">
-        <article class="pilot reveal c-ia-hi" data-t="ia">
-          <svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round"><path d="M60 150 A140 140 0 0 1 120 55" stroke="#4CC3E6"/><path d="M135 46 A140 140 0 0 1 265 46" stroke="#A190FF"/><path d="M280 55 A140 140 0 0 1 340 150" stroke="#FF6275"/></g><path d="M200 140 L250 70" stroke="#EEF1F6" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="140" r="8" fill="#EEF1F6"/><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="60" y="164">Mínimo</text><text x="200" y="12">Limitado · Alto</text><text x="340" y="164">Inaceptable</text></g></svg>
-          <span class="pilot__k">Piloto 01 · IA · Noviembre 2027</span>
-          <h3>Evaluación ética para el AI Act</h3>
-          <p>Herramienta de autoevaluación para que tu empresa sepa en qué nivel de riesgo del AI Act está su sistema de IA, qué obligaciones tiene y qué madurez tiene su gobernanza de la IA.</p>
-          <ul><li>Cuestionario de riesgo y protocolo de conformidad</li><li>Licencia abierta CC-BY, en PDF y web</li><li>Manual de implementación</li><li>Validada con al menos cuatro empresas</li></ul>
-          <a class="btn btn--solid pilot__go" href="#piloto-ia">Haz la evaluación ahora <span aria-hidden="true">→</span></a>
-          <p class="pilot__note">Versión preliminar disponible: 7 bloques, 15 minutos e informe en PDF.</p>
+      <div class="yrs-bar"><span>Hoja de ruta</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
+      <div class="pilots pilots--v2">
+        <article class="pv reveal c-ia-hi" data-t="ia">
+          <header class="pv__head">
+            <div class="pv__art" aria-hidden="true"><svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round"><path d="M60 150 A140 140 0 0 1 120 55" stroke="#4CC3E6"/><path d="M135 46 A140 140 0 0 1 265 46" stroke="#A190FF"/><path d="M280 55 A140 140 0 0 1 340 150" stroke="#FF6275"/></g><path d="M200 140 L250 70" stroke="#EEF1F6" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="140" r="8" fill="#EEF1F6"/><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="60" y="164">Mínimo</text><text x="200" y="12">Limitado · Alto</text><text x="340" y="164">Inaceptable</text></g></svg></div>
+            <span class="pv__n" aria-hidden="true">01</span>
+            <p class="pv__k">Piloto 01 · Inteligencia artificial</p>
+            <h3>Evaluación ética para el AI Act</h3>
+            <p class="pv__std">Autodiagnóstico de riesgo y gobernanza de la IA</p>
+          </header>
+          <div class="pv__body">
+            <p>Herramienta de autoevaluación para que tu empresa sepa en qué nivel de riesgo del AI Act está su sistema de IA, qué obligaciones tiene y qué madurez tiene su gobernanza de la IA.</p>
+            <ul class="pv__stats"><li><b>7</b><span>bloques</span></li><li><b>15'</b><span>minutos</span></li><li><b>PDF</b><span>informe al instante</span></li></ul>
+            <div class="pv__road"><p class="pv__h">Hoja de ruta <span data-yr-label>2027</span></p><ol><li class="ph ph--done" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Cuestionario y protocolo de conformidad</b><small>Diseño con expertos en ética y regulación</small></div></li><li class="ph ph--live" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Versión preliminar en la web</b><small>Disponible: 7 bloques, 15 minutos e informe en PDF</small></div></li><li class="ph ph--next" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Presentación a empresas</b><small>Noviembre de 2027</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Validación con ≥4 empresas</b><small>Pruebas reales en organizaciones de Madrid</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Manual de implementación</b><small>Guía para integrarla en el gobierno de la IA</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Publicación en abierto</b><small>Licencia CC-BY, en PDF y web</small></div></li></ol></div>
+          </div>
+          <footer class="pv__foot">
+            <a class="btn btn--solid pv__go" href="#piloto-ia">Haz la evaluación ahora <span aria-hidden="true">→</span></a>
+            <p>Gratis · Tus respuestas se quedan en tu navegador</p>
+          </footer>
         </article>
-        <article class="pilot reveal c-web3-hi" data-t="web3">
-          <svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke="#4CC3E6" stroke-width="1.5"><rect x="30" y="55" width="70" height="60" rx="8"/><rect x="165" y="55" width="70" height="60" rx="8"/><rect x="300" y="55" width="70" height="60" rx="8"/><path d="M100 85h65M235 85h65" stroke-dasharray="4 6"/></g><g fill="#4CC3E6"><circle cx="65" cy="85" r="6"/><circle cx="200" cy="85" r="6"/><circle cx="335" cy="85" r="6"/></g><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="65" y="140">Emisor</text><text x="200" y="140">Titular</text><text x="335" y="140">Verificador</text></g></svg>
-          <span class="pilot__k">Piloto 02 · Web3 / Blockchain · Noviembre 2027</span>
-          <h3>Identidad descentralizada</h3>
-          <p class="pilot__std">W3C DID + Verifiable Credentials</p>
-          <p>Sistema para emisión y verificación de certificados digitales en blockchain. Anticopia, bajo control del titular, sin intermediarios.</p>
-          <ol class="pilot__flow" aria-label="Cómo funciona">
-            <li><b>Emite</b><span>La entidad firma el certificado con su identificador descentralizado (DID).</span></li>
-            <li><b>Guarda</b><span>El titular lo conserva en su cartera digital: nadie más lo controla.</span></li>
-            <li><b>Verifica</b><span>Cualquiera comprueba la firma al instante, sin llamar a la entidad emisora.</span></li>
-          </ol>
-          <p class="pilot__sub">Entregables</p>
-          <ul class="pilot__ok"><li>Código fuente open-source (Apache 2.0)</li><li>Documentación técnica completa</li><li>Validado con ≥2 organizaciones piloto</li><li>Vídeo demo de 5 minutos</li></ul>
-          <a class="btn btn--solid pilot__go" href="#piloto-did">Prueba la demo: emite y verifica <span aria-hidden="true">→</span></a>
-          <p class="pilot__note">Demostración en tu navegador con firma criptográfica real; el registro en blockchain se simula.</p>
+        <article class="pv reveal c-web3-hi" data-t="web3">
+          <header class="pv__head">
+            <div class="pv__art" aria-hidden="true"><svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke="#4CC3E6" stroke-width="1.5"><rect x="30" y="55" width="70" height="60" rx="8"/><rect x="165" y="55" width="70" height="60" rx="8"/><rect x="300" y="55" width="70" height="60" rx="8"/><path d="M100 85h65M235 85h65" stroke-dasharray="4 6"/></g><g fill="#4CC3E6"><circle cx="65" cy="85" r="6"/><circle cx="200" cy="85" r="6"/><circle cx="335" cy="85" r="6"/></g><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="65" y="140">Emisor</text><text x="200" y="140">Titular</text><text x="335" y="140">Verificador</text></g></svg></div>
+            <span class="pv__n" aria-hidden="true">02</span>
+            <p class="pv__k">Piloto 02 · Web3 / Blockchain</p>
+            <h3>Identidad descentralizada</h3>
+            <p class="pv__std">W3C DID + Verifiable Credentials</p>
+          </header>
+          <div class="pv__body">
+            <p>Sistema para emisión y verificación de certificados digitales en blockchain. Anticopia, bajo control del titular, sin intermediarios.</p>
+            <ol class="pv__flow" aria-label="Cómo funciona"><li><b>Emite</b><span>La entidad firma con su DID</span></li><li><b>Guarda</b><span>El titular lo controla</span></li><li><b>Verifica</b><span>Cualquiera, al instante</span></li></ol>
+            <div class="pv__road"><p class="pv__h">Hoja de ruta <span data-yr-label>2027</span></p><ol><li class="ph ph--done" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Arquitectura W3C DID + VC</b><small>Emisión y verificación de credenciales</small></div></li><li class="ph ph--live" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Demo en el navegador</b><small>Disponible: firma criptográfica real</small></div></li><li class="ph ph--next" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Presentación a empresas</b><small>Noviembre de 2027</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Validación con ≥2 organizaciones</b><small>Certificados reales emitidos y verificados</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Código abierto y documentación</b><small>Apache 2.0 y documentación técnica completa</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Vídeo demo de 5 minutos</b><small>Para difundir el piloto</small></div></li></ol></div>
+          </div>
+          <footer class="pv__foot">
+            <a class="btn btn--solid pv__go" href="#piloto-did">Prueba la demo: emite y verifica <span aria-hidden="true">→</span></a>
+            <p>Firma criptográfica real · el registro en blockchain se simula</p>
+          </footer>
         </article>
-      </div>
-      <div class="road reveal" aria-label="Hoja de ruta de los pilotos 2027–2028">
-        <p class="road__k">Hoja de ruta 2027–2028</p>
-        <div class="road__grid">
-          <div class="road__col"><p class="road__y">2027 · Desarrollo y presentación</p>
-            <ul><li><b>Piloto 01 · IA</b><span>Versión preliminar de la evaluación ética, disponible en la web. Presentación en noviembre.</span></li>
-            <li><b>Piloto 02 · Web3</b><span>Desarrollo del sistema DID/VC y demo en el navegador. Presentación en noviembre.</span></li></ul></div>
-          <div class="road__col"><p class="road__y">2028 · Despliegue y validación</p>
-            <ul><li><b>Piloto 01 · IA</b><span>Validación con al menos cuatro empresas, manual de implementación y licencia abierta CC-BY.</span></li>
-            <li><b>Piloto 02 · Web3</b><span>Validación con al menos dos organizaciones, código abierto (Apache 2.0), documentación técnica y vídeo demo.</span></li></ul></div>
-        </div>
       </div>
     </div>
   </section>
@@ -631,20 +642,42 @@
             <b>Asociaciones y fundaciones</b><small>7 entidades · Ver</small>
           </button>
         </div>
-        <div class="eco__foot"><p>Pulsa un agente para ver las entidades que forman parte de la red.</p><button class="btn btn--solid" type="button" data-join="">Inscribe tu entidad en la red</button></div>
+        <div class="eco__why">
+          <p class="eco__wk">Por qué formar parte de la red</p>
+          <h3>Juntos posicionamos a España en cuántica, IA y Web3.</h3>
+          <ul>
+            <li><i aria-hidden="true">01</i><b>Posicionar al país</b><span>Contribuye a que Madrid y España sean referentes en tecnologías cuánticas, inteligencia artificial y Web3.</span></li>
+            <li><i aria-hidden="true">02</i><b>Foros y encuentros</b><span>Participa en el Encuentro Internacional, los encuentros sectoriales y los foros con hubs europeos y globales.</span></li>
+            <li><i aria-hidden="true">03</i><b>Seminarios y jornadas</b><span>Accede a la formación, las jornadas y el curso de verano, y aporta ponentes y casos.</span></li>
+            <li><i aria-hidden="true">04</i><b>Propuestas y proyectos</b><span>Súmate a propuestas conjuntas, pilotos y convocatorias de financiación con otras entidades de la red.</span></li>
+          </ul>
+          <div class="eco__foot"><p>Pulsa un agente del mapa para ver las entidades que ya forman parte de la red.</p><button class="btn btn--solid" type="button" data-join="">Inscribe tu entidad en la red</button></div>
+        </div>
+
       </div>
     </div>
   </section>
 
   <section class="sec sec--band" id="cifras" aria-labelledby="cifras-t">
     <div class="wrap">
-      <p class="band__head reveal"><span class="label" id="cifras-t">Programa 2027–2028</span><span>Lo que haremos este año, sin coste para ti.</span></p>
-      <div class="goals reveal">
-        <div class="goal"><b data-n="6">6</b><span>seminarios de formación</span></div>
-        <div class="goal"><b data-n="2">2</b><span>cursos de verano en Harvard</span></div>
-        <div class="goal"><b data-n="8">8</b><span>encuentros sectoriales</span></div>
-        <div class="goal"><b data-n="2">2</b><span>encuentros internacionales</span></div>
-        <div class="goal"><b data-n="2">2</b><span>pilotos y 3 guías</span></div>
+      <p class="band__head reveal"><span class="label" id="cifras-t">Programa <span data-yr-label>2027</span></span><span>Lo que haremos este año, sin coste para ti.</span></p>
+      <div class="yrs-bar"><span>Año</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
+      <div class="goals reveal" data-y="2027">
+        <div class="goal"><b>3</b><span>jornadas</span></div>
+        <div class="goal"><b>3</b><span>seminarios de formación</span></div>
+        <div class="goal"><b>1</b><span>curso de verano en Harvard</span></div>
+        <div class="goal"><b>4</b><span>encuentros sectoriales</span></div>
+        <div class="goal"><b>2</b><span>pilotos y la guía 1</span></div>
+      </div>
+      <div class="goals reveal" data-y="2028" hidden>
+        <div class="goal"><b>2</b><span>jornadas</span></div>
+        <div class="goal"><b>3</b><span>seminarios de formación</span></div>
+        <div class="goal"><b>1</b><span>curso de verano en Harvard</span></div>
+        <div class="goal"><b>4</b><span>encuentros sectoriales</span></div>
+        <div class="goal"><b>2</b><span>guías y pilotos validados</span></div>
       </div>
     </div>
   </section>
@@ -667,6 +700,10 @@
         <h2>Lo que está pasando en WAIQ.</h2>
         <p>Noticias del programa: presentaciones, convocatorias, pilotos y publicaciones.</p>
       </div>
+      <div class="yrs-bar"><span>Año</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
       <div class="news" id="news"></div>
     </div>
   </section>
@@ -871,7 +908,7 @@
     </header>
     <p class="agd__role">Amplifican el alcance entre empresas y profesionales: canal de difusión de guías, seminarios y jornadas en el tejido empresarial madrileño.</p>
     <p class="agd__h">7 entidades en la red</p>
-    <ul class="agd__logos"><li class="lc"><a href="https://www.coiim.es" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/coiim.svg" alt="Logotipo de Colegio Oficial de Ingenieros Industriales de Madrid" loading="lazy"></span><span class="lc__t"><b>Colegio Oficial de Ingenieros Industriales de Madrid</b><small>Colegio profesional</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundacionpons.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-pons.png" alt="Logotipo de Fundación PONS" loading="lazy"></span><span class="lc__t"><b>Fundación PONS</b><small>Sede de Territorio WAIQ</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundaciontelefonica.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-telefonica.svg" alt="Logotipo de Fundación Telefónica" loading="lazy"></span><span class="lc__t"><b>Fundación Telefónica</b><small>Fundación</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundacionbankinter.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-bankinter.png" alt="Logotipo de Fundación Bankinter" loading="lazy"></span><span class="lc__t"><b>Fundación Bankinter</b><small>Fundación de la Innovación Bankinter</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.camaramadrid.es" target="_blank" rel="noopener"><span class="lc__logo"><span class="lc__wm"><i>CC</i><span>Cámara de Comercio de Madrid</span></span></span><span class="lc__t"><b>Cámara de Comercio de Madrid</b><small>Institución</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://madridforoempresarial.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#102D8B"><img src="assets/partners/madrid-foro.png" alt="Logotipo de Madrid Foro Empresarial" loading="lazy"></span><span class="lc__t"><b>Madrid Foro Empresarial</b><small>Asociación empresarial</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.digitales.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#26254C"><img src="assets/partners/digitales.png" alt="Logotipo de DigitalES" loading="lazy"></span><span class="lc__t"><b>DigitalES</b><small>Asociación Española para la Digitalización · DigitalES Quantum</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Asociaciones, instituciones y fundaciones"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a colegios profesionales, asociaciones y fundaciones.</small></span></button></li></ul>
+    <ul class="agd__logos"><li class="lc"><a href="https://www.fundacionpons.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-pons.png" alt="Logotipo de Fundación PONS" loading="lazy"></span><span class="lc__t"><b>Fundación PONS</b><small>Sede de Territorio WAIQ</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.coiim.es" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/coiim.svg" alt="Logotipo de Colegio Oficial de Ingenieros Industriales de Madrid" loading="lazy"></span><span class="lc__t"><b>Colegio Oficial de Ingenieros Industriales de Madrid</b><small>Colegio profesional</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundaciontelefonica.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-telefonica.svg" alt="Logotipo de Fundación Telefónica" loading="lazy"></span><span class="lc__t"><b>Fundación Telefónica</b><small>Fundación</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundacionbankinter.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-bankinter.png" alt="Logotipo de Fundación Bankinter" loading="lazy"></span><span class="lc__t"><b>Fundación Bankinter</b><small>Fundación de la Innovación Bankinter</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.camaramadrid.es" target="_blank" rel="noopener"><span class="lc__logo"><span class="lc__wm"><i>CC</i><span>Cámara de Comercio de Madrid</span></span></span><span class="lc__t"><b>Cámara de Comercio de Madrid</b><small>Institución</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://madridforoempresarial.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#102D8B"><img src="assets/partners/madrid-foro.png" alt="Logotipo de Madrid Foro Empresarial" loading="lazy"></span><span class="lc__t"><b>Madrid Foro Empresarial</b><small>Asociación empresarial</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.digitales.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#26254C"><img src="assets/partners/digitales.png" alt="Logotipo de DigitalES" loading="lazy"></span><span class="lc__t"><b>DigitalES</b><small>Asociación Española para la Digitalización · DigitalES Quantum</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Asociaciones, instituciones y fundaciones"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a colegios profesionales, asociaciones y fundaciones.</small></span></button></li></ul>
   </div>
 </dialog>
 <div class="aid" id="aid" data-webhook="" data-formato="json" data-campana="territorio-waiq" hidden role="dialog" aria-modal="true" aria-labelledby="aid-title">
@@ -1148,7 +1185,7 @@
 </div>
 
 <script src="js/events.js?v=4" defer></script>
-<script src="js/site.js?v=17" defer></script>
+<script src="js/site.js?v=18" defer></script>
 <script src="js/did.js?v=1" defer></script>
 <script src="js/aid.js?v=10" defer></script>
 <script type="module" src="js/hero3d.js?v=10"></script>

@@ -179,21 +179,6 @@
     count('#jor-list', '#jor-empty', '#jor-count', 'jornada', 'jornadas');
   };
 
-  /* ── Year switch (2027 / 2028) for Networking and Guías ── */
-  $$('.yrs').forEach(g => {
-    const sec = g.closest('section');
-    const set = y => {
-      $$('button[data-y]', g).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.y === y)));
-      sec.dataset.year = y;
-      $$('[data-y]:not(button):not(.evc)', sec).forEach(el => { el.hidden = el.dataset.y !== y; });
-      $$('[data-yr-label]', sec).forEach(el => { el.textContent = y; });
-      if (sec.id === 'eventos') applyAgenda();
-      syncTracks();
-    };
-    g.addEventListener('click', e => { const b = e.target.closest('button[data-y]'); if (b) set(b.dataset.y); });
-    set('2027');
-  });
-
   /* ── Articles ────────────────────────────────────── */
   const readBox = $('#reads');
   const ART = `<svg class="read__art" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke-width=".8"><circle r="46" stroke="rgba(255,255,255,.28)"/><ellipse rx="46" ry="14" stroke="#FF6275"/><ellipse rx="14" ry="46" stroke="rgba(255,98,117,.45)"/><g class="read__spin"><ellipse rx="46" ry="30" stroke="#A190FF" transform="rotate(35)"/></g></g><line x1="0" y1="0" x2="26" y2="-34" stroke="#fff" stroke-width="1.4"/><circle cx="26" cy="-34" r="3.2" fill="#FF6275"/><circle r="2.4" fill="#fff"/></svg>`;
@@ -457,17 +442,45 @@
     { when: 'Junio 2027', title: 'Curso de verano WAIQ en Harvard', text: 'Tres días en el Real Colegio Complutense de Harvard sobre Web3, IA y computación cuántica, desde las dimensiones técnica, legal y ética.', href: '#verano', cta: 'Ver el curso' },
     { when: 'Noviembre 2027', title: 'Presentación de los pilotos WAIQ', text: 'Identidad descentralizada DID/VC y evaluación ética para el AI Act, presentadas a empresas y publicadas en acceso abierto.', href: '#pilotos', cta: 'Ver pilotos' },
     { when: 'Noviembre 2027', title: 'Primera guía de gobernanza: IA ética y evaluación de riesgos', text: 'Protocolo de auditoría para pymes, casos prácticos y lista de comprobación de conformidad con el AI Act, de descarga libre.', href: '#guias', cta: 'Ver guías' },
+    { when: 'Enero 2028', title: 'Arranca el segundo año de Madrid Territorio WAIQ', text: 'Nuevo calendario de seminarios y encuentros sectoriales, validación de los pilotos con empresas y dos nuevas guías tecnológicas.', href: '#eventos', cta: 'Ver el programa 2028' },
+    { when: 'Junio 2028', title: 'Guía 2: identidad descentralizada y Web3 responsable', text: 'DID/VC en la práctica, RGPD en blockchain, MiCA y gobernanza de DAOs, de acceso libre.', href: '#guias', cta: 'Ver guías' },
+    { when: 'Junio 2028', title: 'Curso de verano WAIQ en Harvard 2028', text: 'Nueva edición en el Real Colegio Complutense de Harvard sobre Web3, IA y computación cuántica.', href: '#verano-2028', cta: 'Ver el curso' },
+    { when: 'Septiembre 2028', lead: true, where: 'Madrid · híbrido', title: 'Encuentro Internacional WAIQ-Madrid 2028', text: 'El encuentro anual de la red: ponentes internacionales, hubs europeos y globales de IA, Web3 y cuántica y el ecosistema madrileño.', tag: 'Fecha por confirmar', act: 'Encuentro Internacional WAIQ-Madrid 2028' },
+    { when: 'Noviembre 2028', title: 'Guía 3: tecnologías cuánticas en la Comunidad de Madrid', text: 'Patentes cuánticas, secretos empresariales y transferencia universidad–empresa.', href: '#guias', cta: 'Ver guías' },
+    { when: 'Diciembre 2028', title: 'Jornada de clausura del programa', text: 'Balance de resultados 2027–2028: asesoramiento, formación, pilotos, guías y red de enlace.', href: '#jornadas', cta: 'Ver jornadas' },
   ];
-  const [lead, ...rest] = NEWS;
-  $('#news').innerHTML = `<article class="news__lead spot reveal">
+  NEWS.forEach(n => { n.y = (n.when.match(/\d{4}/) || [''])[0]; });
+  if (!NEWS.some(n => n.lead && n.y === '2027')) NEWS[0].lead = true;
+  let lead = NEWS[0];
+  const renderNews = y => {
+    const items = NEWS.filter(n => n.y === y);
+    lead = items.find(n => n.lead) || items[0];
+    const rest = items.filter(n => n !== lead);
+    $('#news').innerHTML = `<article class="news__lead spot">
       <svg class="news__orb" viewBox="-40 -40 80 80" aria-hidden="true"><g fill="none" stroke-width="1.4"><ellipse rx="30" ry="11" stroke="#4CC3E6"/><ellipse rx="30" ry="11" stroke="#A190FF" transform="rotate(60)"/><ellipse rx="30" ry="11" stroke="#FF6275" transform="rotate(-60)"/></g><circle r="5" fill="#78AEEA"/></svg>
-      <p class="news__meta"><span class="news__live">Próximamente</span>${esc(lead.when)} · ${esc(lead.where)}</p>
+      <p class="news__meta"><span class="news__live">Próximamente</span>${esc(lead.when)} · ${esc(lead.where || '')}</p>
       <h3>${esc(lead.title)}</h3><p>${esc(lead.text)}</p>
-      <div class="news__act"><button class="btn btn--solid btn--lift" type="button" id="news-go">Reserva tu plaza</button><small>${esc(lead.tag)}</small></div>
+      <div class="news__act"><button class="btn btn--solid btn--lift" type="button" id="news-go">Reserva tu plaza</button><small>${esc(lead.tag || '')}</small></div>
     </article>
-    <ol class="news__list">${rest.map(n => `<li class="spot reveal"><p class="news__meta">${esc(n.when)}</p><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><a href="${n.href}">${esc(n.cta)} <span aria-hidden="true">→</span></a></li>`).join('')}</ol>`;
+    <ol class="news__list">${rest.map(n => `<li class="spot"><p class="news__meta">${esc(n.when)}</p><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><a href="${n.href}">${esc(n.cta)} <span aria-hidden="true">→</span></a></li>`).join('')}</ol>`;
+  };
+  $('#news').addEventListener('click', e => { if (!e.target.closest('#news-go')) return; const ev = EVENTS.find(x => x.title === lead.act); if (ev) signupEvent(ev); else goForm('jornada', lead.act); });
 
-  $('#news-go').addEventListener('click', () => { const ev = EVENTS.find(e => e.title === lead.act); if (ev) signupEvent(ev); else goForm('jornada', lead.act); });
+  /* ── One programme year for the whole page (2027 / 2028), remembered in the browser ── */
+  const setYear = y => {
+    if (y !== '2027' && y !== '2028') y = '2027';
+    root.dataset.year = y;
+    try { localStorage.setItem('waiq-year', y); } catch (e) {}
+    $$('.yrs button[data-y]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.y === y)));
+    $$('[data-y]:not(button):not(.evc)').forEach(el => { el.hidden = el.dataset.y !== y; });
+    $$('[data-yr-label]').forEach(el => { el.textContent = y; });
+    $('#eventos').dataset.year = y;
+    applyAgenda(); renderNews(y); syncTracks();
+  };
+  $$('.yrs').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button[data-y]'); if (b) setYear(b.dataset.y); }));
+  let savedYear = '2027';
+  try { savedYear = localStorage.getItem('waiq-year') || '2027'; } catch (e) {}
+  setYear(savedYear);
 
   /* ── Red de enlace: each agent opens its own panel with the member entities ── */
   const openAgent = (k, push) => {
