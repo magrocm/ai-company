@@ -55,26 +55,28 @@
   const yrOf = e => (e.when.match(/\d{4}/) || [''])[0];
   const tagsOf = e => e.t.length === 3 ? `<span class="t c-all">Web3 · IA · Cuántica</span>` : e.t.map(t => `<span class="t c-${t}">${TECH[t]}</span>`).join('');
   const acts = (i, cls) => `<div class="${cls}"><button class="btn btn--solid btn--sm" type="button" data-inv="${i}">Ver invitación</button><button class="btn btn--line btn--sm" type="button" data-signup="${i}">Inscribirme</button></div>`;
-  const sumIdx = EVENTS.findIndex(e => e.summer);
-  $$('#verano [data-inv]').forEach(b => { b.dataset.inv = sumIdx; });
-  $$('#verano [data-signup]').forEach(b => { b.dataset.signup = sumIdx; });
-  let nTrain = 0;
+  $$('.sum[data-y]').forEach(a => {
+    const i = EVENTS.findIndex(e => e.summer && yrOf(e) === a.dataset.y);
+    $$('[data-inv]', a).forEach(b => { b.dataset.inv = i; });
+    $$('[data-signup]', a).forEach(b => { b.dataset.signup = i; });
+  });
+  const nTrain = {};
   /* Formación: a numbered catalogue */
   $('#train-list').innerHTML = EVENTS.map((e, i) => {
     if (e.k !== 'seminario' || e.summer) return '';
-    nTrain++;
-    return `<article class="evc crs tone-${tone(e)}" id="ev-${e.id}" data-k="seminario" data-t="${e.t.join(' ')}">
-      <span class="crs__n" aria-hidden="true">${String(nTrain).padStart(2, '0')}</span>
+    const y = yrOf(e); nTrain[y] = (nTrain[y] || 0) + 1;
+    return `<article class="evc crs tone-${tone(e)}" id="ev-${e.id}" data-k="seminario" data-t="${e.t.join(' ')}" data-y="${yrOf(e)}">
+      <span class="crs__n" aria-hidden="true">${String(nTrain[yrOf(e)]).padStart(2, '0')}</span>
       <p class="crs__when"><b>${esc(e.when.replace(/\s*\d{4}$/, ''))}</b><span>${esc(yrOf(e))}</span></p>
       <div class="crs__body"><p class="crs__k">Seminario · ${esc(e.where)}</p><h4>${esc(e.title)}</h4><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}</div></div>
       ${acts(i, 'crs__act')}
     </article>`;
   }).join('');
   /* Jornadas: big feature cards along the year */
-  const LBL = e => e.intl ? 'Encuentro internacional' : e.pilots ? 'Jornada de pilotos' : 'Acto de presentación';
+  const LBL = e => e.intl ? 'Encuentro internacional' : e.pilots ? 'Jornada de pilotos' : e.closing ? 'Jornada de clausura' : 'Acto de presentación';
   $('#jor-list').innerHTML = EVENTS.map((e, i) => {
     if (e.k !== 'jornada') return '';
-    return `<article class="evc jor lk-${e.look}" id="ev-${e.id}" data-k="jornada" data-t="${e.t.join(' ')}">
+    return `<article class="evc jor lk-${e.look}" id="ev-${e.id}" data-k="jornada" data-t="${e.t.join(' ')}" data-y="${yrOf(e)}">
       <div class="jor__art" aria-hidden="true">${(LOOKS[e.look] || {}).art || ''}</div>
       <p class="jor__when"><b>${esc(e.when.replace(/\s*\d{4}$/, ''))}</b> ${esc(yrOf(e))}</p>
       <p class="jor__k">${esc(LBL(e))}</p>
@@ -86,7 +88,7 @@
   /* Encuentros sectoriales: event tickets */
   $('#days-list').innerHTML = EVENTS.map((e, i) => {
     if (e.k !== 'sector') return '';
-    return `<article class="evc tkt tone-${tone(e)}" id="ev-${e.id}" data-k="sector" data-t="${e.t.join(' ')}">
+    return `<article class="evc tkt tone-${tone(e)}" id="ev-${e.id}" data-k="sector" data-t="${e.t.join(' ')}" data-y="${yrOf(e)}">
       <div class="tkt__stub"><span>Sector</span><b>${esc(monOf(e.when))}</b><small>${esc(yrOf(e))}</small></div>
       <div class="tkt__main"><p class="tkt__k">${esc(e.sector)} · ${esc(e.where)}</p><h4>${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(e.title.replace('Encuentro sectorial: ', '')))}</h4><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}</div>${acts(i, 'tkt__act')}</div>
     </article>`;
@@ -100,8 +102,8 @@
   const inv = $('#inv');
   let invEv = null;
   const invURL = e => location.href.split('#')[0] + '#invitacion/' + e.id;
-  const invKind = e => e.summer ? 'Curso de verano' : e.k === 'sector' ? 'Encuentro sectorial' : e.k === 'jornada' ? (e.intl ? 'Encuentro anual' : e.pilots ? 'Jornada' : 'Presentación') : 'Formación';
-  const invKick = e => e.summer ? 'Te invitamos al curso de verano' : e.k === 'sector' ? 'Te invitamos al encuentro sectorial' : e.k === 'jornada' ? (e.intl ? 'Te invitamos al encuentro internacional' : e.pilots ? 'Te invitamos a la presentación de los pilotos' : 'Te invitamos al acto de presentación') : 'Te invitamos al seminario';
+  const invKind = e => e.summer ? 'Curso de verano' : e.k === 'sector' ? 'Encuentro sectorial' : e.k === 'jornada' ? (e.intl ? 'Encuentro anual' : e.pilots ? 'Jornada' : e.closing ? 'Clausura' : 'Presentación') : 'Formación';
+  const invKick = e => e.summer ? 'Te invitamos al curso de verano' : e.k === 'sector' ? 'Te invitamos al encuentro sectorial' : e.k === 'jornada' ? (e.intl ? 'Te invitamos al encuentro internacional' : e.pilots ? 'Te invitamos a la presentación de los pilotos' : e.closing ? 'Te invitamos a la jornada de clausura' : 'Te invitamos al acto de presentación') : 'Te invitamos al seminario';
   const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
   const openInv = (e, push) => {
     invEv = e;
@@ -165,10 +167,10 @@
   });
 
   const applyAgenda = () => {
-    const f = root.dataset.focus;
+    const f = root.dataset.focus, yr = $('#eventos').dataset.year || '2027';
     const count = (list, empty, out, one, many) => {
       let n = 0;
-      $$('.evc', $(list)).forEach(el => { const ok = f === 'all' || el.dataset.t.split(' ').includes(f); el.hidden = !ok; if (ok) n++; });
+      $$('.evc', $(list)).forEach(el => { const ok = el.dataset.y === yr && (f === 'all' || el.dataset.t.split(' ').includes(f)); el.hidden = !ok; if (ok) n++; });
       $(empty).hidden = n > 0;
       $(out).textContent = `${n} ${n === 1 ? one : many}${f !== 'all' ? ' de ' + TECH[f] : ''}`;
     };
@@ -176,6 +178,21 @@
     count('#days-list', '#days-empty', '#days-count', 'encuentro', 'encuentros');
     count('#jor-list', '#jor-empty', '#jor-count', 'jornada', 'jornadas');
   };
+
+  /* ── Year switch (2027 / 2028) for Networking and Guías ── */
+  $$('.yrs').forEach(g => {
+    const sec = g.closest('section');
+    const set = y => {
+      $$('button[data-y]', g).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.y === y)));
+      sec.dataset.year = y;
+      $$('[data-y]:not(button):not(.evc)', sec).forEach(el => { el.hidden = el.dataset.y !== y; });
+      $$('[data-yr-label]', sec).forEach(el => { el.textContent = y; });
+      if (sec.id === 'eventos') applyAgenda();
+      syncTracks();
+    };
+    g.addEventListener('click', e => { const b = e.target.closest('button[data-y]'); if (b) set(b.dataset.y); });
+    set('2027');
+  });
 
   /* ── Articles ────────────────────────────────────── */
   const readBox = $('#reads');
