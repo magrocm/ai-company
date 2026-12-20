@@ -68,7 +68,7 @@ window.WAIQ_EVENTS = [
     who: ['Innovadores y emprendedores tecnológicos', 'Abogados y profesionales del derecho', 'Responsables de políticas públicas y mentes curiosas'],
     take: ['Diploma (asistencia al 80 % y participación activa)', 'Documentación y materiales del curso', 'Red de contactos en Harvard y Madrid'],
     prog: [['Día 1', 'Computación cuántica'], ['Día 2', 'Web3 e IA: ética'], ['Día 3', 'Ecosistemas de innovación']],
-    price: 'Precio de la edición 2026: 5.000 € (no incluye viajes, alojamiento ni comidas)' },
+    price: 'Gratuito para los participantes del programa (no incluye viajes, alojamiento ni comidas)' },
 
   { k: 'seminario', t: ['q'], when: 'Julio 2027', where: 'Híbrido · Madrid y en línea', look: 'wave', fmt: 'Seminario-taller de 3,5 h · híbrido',
     title: '¿Cómo identificar y proteger los activos WAIQ?', desc: 'Patentes cuánticas, secretos empresariales y licencias.',
@@ -111,7 +111,7 @@ window.WAIQ_EVENTS = [
     who: ['Innovadores y emprendedores tecnológicos', 'Abogados y profesionales del derecho', 'Responsables de políticas públicas y mentes curiosas'],
     take: ['Diploma (asistencia al 80 % y participación activa)', 'Documentación y materiales del curso', 'Red de contactos en Harvard y Madrid'],
     prog: [['Día 1', 'Computación cuántica'], ['Día 2', 'Web3 e IA: ética'], ['Día 3', 'Ecosistemas de innovación']],
-    price: 'Precio de la edición 2026: 5.000 € (no incluye viajes, alojamiento ni comidas)' },
+    price: 'Gratuito para los participantes del programa (no incluye viajes, alojamiento ni comidas)' },
 
   { k: 'sector', sector: 'Regulación', t: ['ia', 'web3', 'q'], when: 'Marzo 2028', where: 'Madrid', look: 'seal', fmt: 'Encuentro presencial · 4 h',
     title: 'Encuentro sectorial: regulación', desc: 'AI Act, MiCA, eIDAS 2.0 y protección de datos: calendario de obligaciones y cómo cumplir.',

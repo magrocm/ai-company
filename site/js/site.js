@@ -565,6 +565,8 @@
     rail.forEach((s, i) => s.style.setProperty('--v', Math.min(1, Math.max(0, p * 4 - i)).toFixed(3)));
     if (!nav.classList.contains('is-open')) bar.classList.toggle('is-light', r.bottom < 80);
   }
+  const mcta = $('#mcta');
+  if (mcta) new IntersectionObserver(es => mcta.classList.toggle('is-off', es[0].isIntersecting), { threshold: 0.05 }).observe($('#inscripcion'));
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
