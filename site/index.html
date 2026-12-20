@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20">
+<link rel="stylesheet" href="css/site.css?v=21">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -223,10 +223,10 @@
         </article>
       </div>
       <div class="also reveal">
-        <p class="also__h"><b>Y además, en 2027</b><span>Actividades abiertas del programa</span></p>
-        <a class="also__i" href="#formacion"><b>4</b><span>Cursos de formación<small>3 seminarios y el curso de verano en Harvard</small></span></a>
-        <a class="also__i" href="#sectoriales"><b>4</b><span>Encuentros sectoriales<small>y 3 jornadas, con el Encuentro Internacional</small></span></a>
-        <a class="also__i" href="#pilotos"><b>2</b><span>Pilotos demostrativos<small>Presentados en noviembre</small></span></a>
+        <p class="also__h"><b>Y además, en 2027 y 2028</b><span>Actividades abiertas del programa</span></p>
+        <a class="also__i" href="#formacion"><b>8</b><span>Cursos de formación<small>6 seminarios y 2 cursos de verano en Harvard</small></span></a>
+        <a class="also__i" href="#sectoriales"><b>8</b><span>Encuentros sectoriales<small>y 5 jornadas, con 2 encuentros internacionales</small></span></a>
+        <a class="also__i" href="#pilotos"><b>2</b><span>Pilotos demostrativos<small>Presentados en 2027 y validados en 2028</small></span></a>
       </div>
     </div>
   </section>
@@ -279,12 +279,16 @@
   <section class="sec" id="eventos">
     <div class="wrap">
       <div class="sec__head reveal">
-        <span class="label">Networking 2027</span>
+        <span class="label">Networking 2027–2028</span>
         <h2>Jornadas, formación, curso de verano y encuentros sectoriales.</h2>
-        <p>El programa de 2027: tres jornadas, tres seminarios de formación, el curso de verano en Harvard y cuatro encuentros sectoriales. Cada actividad tiene su propia invitación con el programa completo: ábrela, compártela con tu equipo o reserva tu plaza. Calendario provisional.</p>
+        <p>Dos años de programa. Cada año, jornadas, seminarios de formación, el curso de verano en Harvard y cuatro encuentros sectoriales. Cada actividad tiene su propia invitación con el programa completo: ábrela, compártela con tu equipo o reserva tu plaza. Calendario provisional.</p>
       </div>
+      <div class="yrs-bar"><span>Programa</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
       <nav class="ev-jump ev-jump--4" aria-label="Tipos de actividad">
-        <a class="ev-jump__i ev-jump__i--jor" href="#jornadas"><b>Jornadas</b><span id="jor-count">3 jornadas</span></a>
+        <a class="ev-jump__i ev-jump__i--jor" href="#jornadas"><b>Jornadas</b><span id="jor-count">Jornadas</span></a>
         <a class="ev-jump__i ev-jump__i--crs" href="#formacion"><b>Formación</b><span id="train-count">Seminarios</span></a>
         <a class="ev-jump__i ev-jump__i--sum" href="#verano"><b>Curso de verano</b><span>Harvard · junio</span></a>
         <a class="ev-jump__i ev-jump__i--tkt" href="#sectoriales"><b>Encuentros sectoriales</b><span id="days-count">4 encuentros</span></a>
@@ -293,8 +297,8 @@
       <div class="ev-block ev-block--jor" id="jornadas">
         <div class="ev-block__head">
           <p class="ev-block__k">Jornadas</p>
-          <h3>Los tres grandes momentos del año.</h3>
-          <p>La presentación oficial del nodo, el Encuentro Internacional con la red WAIQ y la presentación de los resultados de los pilotos.</p>
+          <h3>Los grandes momentos de <span data-yr-label>2027</span>.</h3>
+          <p>La presentación oficial del nodo, el Encuentro Internacional anual con la red WAIQ, la presentación de los pilotos y la clausura del programa.</p>
         </div>
         <div class="jor-list" id="jor-list"></div>
         <p class="empty" id="jor-empty" hidden>No hay jornadas de esta tecnología. Prueba con otra.</p>
@@ -311,7 +315,7 @@
 
       <div class="ev-block ev-block--sum">
         <div class="ev-block__head"><p class="ev-block__k">Curso de verano</p></div>
-      <article class="sum reveal" id="verano" aria-labelledby="sum-t">
+      <article class="sum reveal" id="verano" data-y="2027" aria-labelledby="sum-t">
           <div class="sum__main">
             <p class="sum__kick"><span>Curso de verano 2027</span> Desde 2023 · Real Colegio Complutense at Harvard University</p>
             <h3 id="sum-t">Web3, AI and Quantum Computing <small>Challenges and opportunities for innovators, legal professionals and other curious minds</small></h3>
@@ -343,13 +347,45 @@
             </details>
           </div>
         </article>
+      <article class="sum reveal" id="verano-2028" data-y="2028" aria-labelledby="sum-t-2028">
+          <div class="sum__main">
+            <p class="sum__kick"><span>Curso de verano 2028</span> Desde 2023 · Real Colegio Complutense at Harvard University</p>
+            <h3 id="sum-t-2028">Web3, AI and Quantum Computing <small>Challenges and opportunities for innovators, legal professionals and other curious minds</small></h3>
+            <p class="sum__lead">Tres días en Cambridge (Boston) para entender el impacto de la Web3, la inteligencia artificial y la computación cuántica desde tres dimensiones: técnica, legal y ética. Con profesores expertos en cada materia y el método del caso.</p>
+            <dl class="sum__facts">
+              <div><dt>Cuándo</dt><dd>Junio de 2028<small>Fechas por confirmar</small></dd></div>
+              <div><dt>Dónde</dt><dd>RCC at Harvard University<small>Cambridge, Massachusetts (EE. UU.)</small></dd></div>
+              <div><dt>Duración</dt><dd>3 días · 21 horas<small>Presencial en el campus</small></dd></div>
+              <div><dt>Diploma</dt><dd>Asistencia al 80 %<small>y participación activa</small></dd></div>
+            </dl>
+            <div class="sum__act">
+              <button class="btn btn--light" type="button" data-signup="">Preinscribirme</button>
+              <button class="btn btn--ghost-l" type="button" data-inv="">Ver invitación</button>
+              <a class="sum__ext" href="https://www.ponsescueladenegocios.com/especializada/web3-ai-quantum-computing/" target="_blank" rel="noopener">Programa en PONS Escuela de Negocios <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="sum__fine">Precio de la edición 2026: 5.000 €. No incluye viajes, alojamiento ni comidas. Información: <a href="mailto:escueladenegocios@pons.es">escueladenegocios@pons.es</a></p>
+          </div>
+          <div class="sum__side">
+            <p class="sum__h">Programa</p>
+            <ol class="sum__days">
+              <li class="c-q-hi"><b>Día 1</b><span>Computación cuántica</span></li>
+              <li class="c-web3-hi"><b>Día 2</b><span>Web3 e IA: ética</span></li>
+              <li class="c-ia-hi"><b>Día 3</b><span>Ecosistemas de innovación</span></li>
+            </ol>
+            <p class="sum__who">Para innovadores, emprendedores, abogados, responsables de políticas públicas y cualquier mente curiosa. Clases, debate y casos reales; recibes la documentación del curso.</p>
+            <details class="sum__fac">
+              <summary>Profesorado de la edición 2026 <span>22 ponentes</span></summary>
+              <ul><li>Thomas Hardjono</li><li>Carlos Kuchkovsky</li><li>Luis Ignacio Vicente del Olmo</li><li>Francisco Castro</li><li>Pedro Lopes</li><li>José Luis Amat Reinoso</li><li>Esperanza Cuenca</li><li>José Luis Núñez Díaz</li><li>Gabriel López</li><li>Carmen Santo</li><li>Boja Peropadre</li><li>Ricardo Vidal</li><li>Raquel Puente</li><li>Leigh Hafrey</li><li>Ricard Martínez</li><li>Jorge Cortell</li><li>Kat Morse</li><li>Mathieu Nouzareth</li><li>Jeffrey Saviano</li><li>Ariadna Font Llitjós</li><li>Sebastián Rodríguez Cabrera</li><li>Michael Scarpati</li></ul>
+            </details>
+          </div>
+        </article>
 
       </div>
       <div class="ev-block ev-block--tkt" id="sectoriales">
         <div class="ev-block__head">
           <p class="ev-block__k">Encuentros sectoriales</p>
-          <h3>Cuatro encuentros con los sectores de Madrid.</h3>
-          <p>Tecnológico y startups, industria, servicios profesionales y salud: casos reales, mesas de expertos, presentación de proyectos a inversores y networking con empresas, centros de investigación e instituciones de cada sector.</p>
+          <h3>Cuatro encuentros sectoriales en <span data-yr-label>2027</span>.</h3>
+          <p>En 2027, por sectores: tecnológico y startups, industria, servicios profesionales y salud. En 2028, por temas: regulación, financiación, comercialización y transferencia de tecnología. Casos reales, mesas de expertos, presentación de proyectos a inversores y networking.</p>
         </div>
         <div class="tkt-list" id="days-list"></div>
         <p class="empty" id="days-empty" hidden>No hay encuentros de esta tecnología. Prueba con otra.</p>
@@ -363,7 +399,7 @@
       <div class="sec__head reveal">
         <span class="label">Pilotos tecnológicos</span>
         <h2>Dos herramientas que podrás usar gratis en tu empresa.</h2>
-        <p>Desarrolladas con socios tecnológicos, validadas con organizaciones de la Comunidad de Madrid y presentadas en noviembre de 2027.</p>
+        <p>Desarrolladas con socios tecnológicos y presentadas en noviembre de 2027; en 2028 se validan con organizaciones de la Comunidad de Madrid y se publican en abierto.</p>
       </div>
       <div class="pilots">
         <article class="pilot reveal c-ia-hi" data-t="ia">
@@ -392,17 +428,32 @@
           <p class="pilot__note">Demostración en tu navegador con firma criptográfica real; el registro en blockchain se simula.</p>
         </article>
       </div>
+      <div class="road reveal" aria-label="Hoja de ruta de los pilotos 2027–2028">
+        <p class="road__k">Hoja de ruta 2027–2028</p>
+        <div class="road__grid">
+          <div class="road__col"><p class="road__y">2027 · Desarrollo y presentación</p>
+            <ul><li><b>Piloto 01 · IA</b><span>Versión preliminar de la evaluación ética, disponible en la web. Presentación en noviembre.</span></li>
+            <li><b>Piloto 02 · Web3</b><span>Desarrollo del sistema DID/VC y demo en el navegador. Presentación en noviembre.</span></li></ul></div>
+          <div class="road__col"><p class="road__y">2028 · Despliegue y validación</p>
+            <ul><li><b>Piloto 01 · IA</b><span>Validación con al menos cuatro empresas, manual de implementación y licencia abierta CC-BY.</span></li>
+            <li><b>Piloto 02 · Web3</b><span>Validación con al menos dos organizaciones, código abierto (Apache 2.0), documentación técnica y vídeo demo.</span></li></ul></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="sec sec--white" id="guias">
     <div class="wrap">
       <div class="sec__head reveal">
-        <span class="label">LAB PONS Guías · 2027</span>
-        <h2>Guía tecnológica 2027: IA ética y evaluación de riesgos.</h2>
-        <p>La guía práctica del año para que tu empresa use la inteligencia artificial con las garantías que ya exige Europa. De acceso libre y gratuito.</p>
+        <span class="label">LAB PONS Guías · 2027–2028</span>
+        <h2>Guías tecnológicas para aplicar la regulación en tu empresa.</h2>
+        <p>Tres guías prácticas de acceso libre y gratuito: IA ética y evaluación de riesgos en 2027; identidad descentralizada y Web3 responsable, y tecnologías cuánticas, en 2028.</p>
       </div>
-      <article class="gd reveal" data-t="ia" aria-labelledby="gd-t">
+      <div class="yrs-bar"><span>Programa</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
+      <article class="gd reveal" data-t="ia" data-y="2027" aria-labelledby="gd-t">
         <div class="gd__visual" aria-hidden="true">
           <div class="gd__book">
             <div class="gd__cover">
@@ -457,6 +508,86 @@
           </div>
         </div>
       </article>
+      <article class="gd gd--w3 reveal" data-y="2028" aria-labelledby="gd-t-w3">
+        <div class="gd__visual" aria-hidden="true">
+          <div class="gd__book">
+            <div class="gd__cover">
+              <p class="gd__brand"><svg viewBox="0 0 64 64"><use href="#mark"/></svg><span>LAB PONS<small>Territorio WAIQ</small></span></p>
+              <p class="gd__num">Guía 02</p>
+              <p class="gd__ttl">Identidad descentralizada y Web3 responsable</p>
+              <p class="gd__sub">Identidad digital, blockchain y marco europeo (eIDAS 2.0, MiCA, RGPD)</p>
+              <svg class="gd__gauge" viewBox="0 0 120 70"><g fill="none" stroke="#4CC3E6" stroke-width="3"><rect x="6" y="30" width="28" height="28" rx="4"/><rect x="46" y="18" width="28" height="28" rx="4"/><rect x="86" y="6" width="28" height="28" rx="4"/><path d="M34 44h12M74 32h12" stroke-dasharray="3 3"/></g></svg>
+              <p class="gd__foot">Junio 2028 · Acceso libre</p>
+            </div>
+          </div>
+        </div>
+        <div class="gd__body">
+          <p class="gd__k">Guía 2 · Web3 · Publicación: junio de 2028</p>
+          <h3 id="gd-t-w3">Identidad descentralizada y Web3 responsable</h3>
+          <p class="gd__lead">Cómo emitir y verificar credenciales digitales con identidad descentralizada, cómo encajar un proyecto blockchain en el RGPD y en MiCA, y cómo gobernar una organización descentralizada con seguridad jurídica.</p>
+          <ul class="gd__kpis gd__kpis--txt"><li><b>DID/VC</b><span>identidad descentralizada y credenciales verificables, en la práctica</span></li><li><b>RGPD</b><span>protección de datos en proyectos blockchain</span></li><li><b>DAO</b><span>gobernanza de organizaciones descentralizadas</span></li></ul>
+          <div class="gd__cols">
+            <div>
+              <p class="gd__h">Índice provisional</p>
+              <ol class="gd__toc"><li>Web3 y la nueva identidad digital europea (eIDAS 2.0)</li><li>DID y credenciales verificables: cómo funcionan y cómo emitirlas</li><li>Protección de datos en blockchain: datos en cadena y derecho al olvido</li><li>Criptoactivos y MiCA: obligaciones para emisores y proveedores</li><li>Gobernanza de DAOs y contratos inteligentes</li><li>Checklist de proyecto Web3 responsable</li></ol>
+            </div>
+            <div>
+              <p class="gd__h">Para quién</p>
+              <ul class="gd__who"><li>Startups blockchain, fintech y legaltech</li><li>Entidades que emiten títulos o certificados</li><li>Administraciones que exploran la identidad digital</li></ul>
+              <dl class="gd__meta">
+                <div><dt>Formato</dt><dd>PDF y web</dd></div>
+                <div><dt>Acceso</dt><dd>Libre y gratuito</dd></div>
+                <div><dt>Elabora</dt><dd>LAB PONS con la red de enlace WAIQ</dd></div>
+                <div><dt>Complementa</dt><dd>Piloto 02: identidad descentralizada DID/VC</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="gd__act">
+            <button class="btn btn--solid btn--lift" type="button" data-notify="Identidad descentralizada y Web3 responsable">Avísame cuando se publique</button>
+            <a class="btn btn--line" href="#piloto-did">Prueba la demo DID/VC</a>
+          </div>
+        </div>
+      </article>
+      <article class="gd gd--q reveal" data-y="2028" aria-labelledby="gd-t-q">
+        <div class="gd__visual" aria-hidden="true">
+          <div class="gd__book">
+            <div class="gd__cover">
+              <p class="gd__brand"><svg viewBox="0 0 64 64"><use href="#mark"/></svg><span>LAB PONS<small>Territorio WAIQ</small></span></p>
+              <p class="gd__num">Guía 03</p>
+              <p class="gd__ttl">Tecnologías cuánticas en la Comunidad de Madrid</p>
+              <p class="gd__sub">Propiedad industrial, secretos empresariales y transferencia</p>
+              <svg class="gd__gauge" viewBox="0 0 120 70"><g fill="none" stroke="#FF6275" stroke-width="2.4"><circle cx="60" cy="35" r="30"/><ellipse cx="60" cy="35" rx="30" ry="9" stroke-dasharray="3 3"/><path d="M60 5v60M60 35l20-22" stroke-width="3"/></g><circle cx="80" cy="13" r="4" fill="#FF6275"/></svg>
+              <p class="gd__foot">Noviembre 2028 · Acceso libre</p>
+            </div>
+          </div>
+        </div>
+        <div class="gd__body">
+          <p class="gd__k">Guía 3 · Tecnologías cuánticas · Publicación: noviembre de 2028</p>
+          <h3 id="gd-t-q">Tecnologías cuánticas en la Comunidad de Madrid</h3>
+          <p class="gd__lead">Qué se puede proteger en un proyecto cuántico y cómo: patentes de algoritmos y hardware, secretos empresariales en software cuántico y modelos de transferencia entre universidad y empresa, con el mapa del ecosistema cuántico madrileño.</p>
+          <ul class="gd__kpis gd__kpis--txt"><li><b>Patentes</b><span>algoritmos, hardware y aplicaciones cuánticas</span></li><li><b>Secretos</b><span>protección del software y del know-how cuántico</span></li><li><b>Transferencia</b><span>modelos de colaboración universidad–empresa</span></li></ul>
+          <div class="gd__cols">
+            <div>
+              <p class="gd__h">Índice provisional</p>
+              <ol class="gd__toc"><li>El ecosistema cuántico de la Comunidad de Madrid</li><li>Panorama de patentes cuánticas en Europa</li><li>¿Se puede patentar un algoritmo cuántico?</li><li>Secretos empresariales en software cuántico</li><li>Transferencia y licencias universidad–empresa</li><li>Preparación post-cuántica: hoja de ruta para empresas</li></ol>
+            </div>
+            <div>
+              <p class="gd__h">Para quién</p>
+              <ul class="gd__who"><li>Empresas y grupos de investigación en cuántica</li><li>Oficinas de transferencia y centros tecnológicos</li><li>Inversores y empresas que adoptan tecnología cuántica</li></ul>
+              <dl class="gd__meta">
+                <div><dt>Formato</dt><dd>PDF y web</dd></div>
+                <div><dt>Acceso</dt><dd>Libre y gratuito</dd></div>
+                <div><dt>Elabora</dt><dd>LAB PONS con la red de enlace WAIQ</dd></div>
+                <div><dt>Complementa</dt><dd>Seminario «¿Cómo identificar y proteger los activos WAIQ?»</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="gd__act">
+            <button class="btn btn--solid btn--lift" type="button" data-notify="Tecnologías cuánticas en la Comunidad de Madrid">Avísame cuando se publique</button>
+            <a class="btn btn--line" href="#formacion">Ver la formación en cuántica</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -507,13 +638,13 @@
 
   <section class="sec sec--band" id="cifras" aria-labelledby="cifras-t">
     <div class="wrap">
-      <p class="band__head reveal"><span class="label" id="cifras-t">Programa 2027</span><span>Lo que haremos este año, sin coste para ti.</span></p>
+      <p class="band__head reveal"><span class="label" id="cifras-t">Programa 2027–2028</span><span>Lo que haremos este año, sin coste para ti.</span></p>
       <div class="goals reveal">
-        <div class="goal"><b data-n="3">3</b><span>jornadas</span></div>
-        <div class="goal"><b data-n="3">3</b><span>seminarios de formación</span></div>
-        <div class="goal"><b data-n="1">1</b><span>curso de verano en Harvard</span></div>
-        <div class="goal"><b data-n="4">4</b><span>encuentros sectoriales</span></div>
-        <div class="goal"><b data-n="2">2</b><span>pilotos y la guía 1</span></div>
+        <div class="goal"><b data-n="6">6</b><span>seminarios de formación</span></div>
+        <div class="goal"><b data-n="2">2</b><span>cursos de verano en Harvard</span></div>
+        <div class="goal"><b data-n="8">8</b><span>encuentros sectoriales</span></div>
+        <div class="goal"><b data-n="2">2</b><span>encuentros internacionales</span></div>
+        <div class="goal"><b data-n="2">2</b><span>pilotos y 3 guías</span></div>
       </div>
     </div>
   </section>
@@ -1016,7 +1147,7 @@
   <div class="aid-toast" id="aid-toast" role="status"></div>
 </div>
 
-<script src="js/events.js?v=3" defer></script>
+<script src="js/events.js?v=4" defer></script>
 <script src="js/site.js?v=17" defer></script>
 <script src="js/did.js?v=1" defer></script>
 <script src="js/aid.js?v=10" defer></script>

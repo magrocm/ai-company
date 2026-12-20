@@ -82,7 +82,79 @@ window.WAIQ_EVENTS = [
     intro: 'Presentamos los resultados de los dos pilotos del programa: la herramienta de evaluación ética para el AI Act y el sistema de identidad descentralizada W3C DID + Verifiable Credentials, con demostraciones en directo y las organizaciones que los han validado.',
     who: ['Empresas que usan IA o emiten certificados', 'Administraciones públicas', 'Universidades, centros y desarrolladores'],
     take: ['Acceso libre a las dos herramientas', 'Demostración en directo de cada piloto', 'Presentación de la guía 1: IA ética y evaluación de riesgos'],
-    prog: [['10:00', 'Bienvenida'], ['10:15', 'Piloto 01: evaluación ética para el AI Act'], ['11:00', 'Piloto 02: identidad descentralizada DID/VC'], ['11:45', 'Las organizaciones piloto cuentan su experiencia'], ['12:30', 'Presentación de la guía 1 y networking']] }
+    prog: [['10:00', 'Bienvenida'], ['10:15', 'Piloto 01: evaluación ética para el AI Act'], ['11:00', 'Piloto 02: identidad descentralizada DID/VC'], ['11:45', 'Las organizaciones piloto cuentan su experiencia'], ['12:30', 'Presentación de la guía 1 y networking']] },
+  /* ── 2028 ── */
+  { k: 'seminario', t: ['web3'], when: 'Junio 2028', where: 'Híbrido · Madrid y en línea', look: 'chain', fmt: 'Seminario de 3,5 h · híbrido',
+    title: 'Web3, identidad y gobernanza', desc: 'DAOs, identidad descentralizada DID/VC, RGPD en blockchain y MiCA.',
+    intro: 'DAOs, identidad descentralizada y criptoactivos: qué cambia con MiCA y eIDAS 2.0 y cómo encaja el RGPD en una cadena de bloques que no olvida. Con demostración del piloto de identidad DID/VC.',
+    who: ['Startups blockchain y fintech', 'Entidades que emiten títulos o certificados', 'Asesores legales y de cumplimiento'],
+    take: ['Guía de encaje del RGPD en proyectos blockchain', 'Claves de MiCA para emisores y proveedores', 'Demo del piloto de identidad descentralizada'],
+    prog: [['10:00', 'Web3 hoy: tokens, contratos inteligentes y DAOs'], ['10:45', 'Identidad DID/VC y la cartera europea eIDAS 2.0'], ['11:45', 'RGPD en blockchain: datos en cadena y derecho al olvido'], ['12:30', 'MiCA y DeFi: obligaciones y oportunidades'], ['13:15', 'Demo del piloto y certificado']] },
+
+  { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Septiembre 2028', where: 'Híbrido · Madrid y en línea', look: 'bridge', fmt: 'Seminario de 3,5 h · híbrido',
+    title: 'Convergencia industria-academia', desc: 'Casos reales, modelos de colaboración y Horizonte Europa.',
+    intro: 'Del laboratorio al mercado: casos reales de colaboración entre universidades, centros y empresas en tecnologías WAIQ, cómo acordar la titularidad de los resultados y cómo financiarlos con Horizonte Europa.',
+    who: ['Investigadores y OTRI', 'Empresas que buscan socios de I+D', 'Gestores de proyectos europeos'],
+    take: ['Modelos de acuerdo de colaboración y titularidad', 'Claves para una propuesta de Horizonte Europa', 'Contactos con grupos de investigación de Madrid'],
+    prog: [['10:00', 'Casos reales de transferencia en Madrid'], ['10:45', 'Titularidad de resultados y acuerdos de consorcio'], ['11:45', 'Horizonte Europa: convocatorias para Web3, IA y cuántica'], ['12:30', 'Mesa: universidad y empresa, cara a cara'], ['13:15', 'Networking y certificado']] },
+
+  { k: 'seminario', t: ['ia'], when: 'Noviembre 2028', where: 'Híbrido · Madrid y en línea', look: 'prism', fmt: 'Seminario de 3,5 h · híbrido',
+    title: 'Ética por diseño e IA responsable', desc: 'Auditorías, sesgo y certificación conforme al AI Act.',
+    intro: 'La ética no se añade al final. Auditorías de sesgo, explicabilidad y supervisión humana desde el diseño, y el camino hacia la certificación ISO/IEC 42001 y la conformidad con el AI Act.',
+    who: ['Equipos de producto y datos', 'Responsables de calidad y certificación', 'Pymes que compran soluciones de IA'],
+    take: ['Protocolo de auditoría de sesgo', 'Lista de comprobación de explicabilidad', 'Itinerario hacia ISO/IEC 42001 y el AI Act'],
+    prog: [['10:00', 'IA confiable en la práctica'], ['10:45', 'Detectar y medir sesgos: herramientas y métricas'], ['11:45', 'Explicabilidad y supervisión humana'], ['12:30', 'Certificación: ISO/IEC 42001 y AI Act'], ['13:15', 'Taller con la herramienta de evaluación ética (piloto 01)']] },
+
+  { k: 'seminario', summer: true, t: ['web3', 'ia', 'q'], when: 'Junio 2028', where: 'RCC at Harvard University · Cambridge (EE. UU.)', look: 'crimson', fmt: '3 días · 21 horas · presencial',
+    title: 'Curso de verano en Harvard 2028: Web3, AI and Quantum Computing', desc: 'Tres días en el Real Colegio Complutense de Harvard sobre los retos técnicos, legales y éticos de la Web3, la IA y la computación cuántica, con el método del caso.',
+    intro: 'Challenges and opportunities for innovators, legal professionals and other curious minds. Tres días en el Real Colegio Complutense at Harvard University para entender la Web3, la IA y la computación cuántica desde sus dimensiones técnica, legal y ética, con profesores expertos y el método del caso.',
+    who: ['Innovadores y emprendedores tecnológicos', 'Abogados y profesionales del derecho', 'Responsables de políticas públicas y mentes curiosas'],
+    take: ['Diploma (asistencia al 80 % y participación activa)', 'Documentación y materiales del curso', 'Red de contactos en Harvard y Madrid'],
+    prog: [['Día 1', 'Computación cuántica'], ['Día 2', 'Web3 e IA: ética'], ['Día 3', 'Ecosistemas de innovación']],
+    price: 'Precio de la edición 2026: 5.000 € (no incluye viajes, alojamiento ni comidas)' },
+
+  { k: 'sector', sector: 'Regulación', t: ['ia', 'web3', 'q'], when: 'Marzo 2028', where: 'Madrid', look: 'seal', fmt: 'Encuentro presencial · 4 h',
+    title: 'Encuentro sectorial: regulación', desc: 'AI Act, MiCA, eIDAS 2.0 y protección de datos: calendario de obligaciones y cómo cumplir.',
+    intro: 'El calendario regulatorio europeo se acelera. Reguladores, abogados y empresas repasan las obligaciones del AI Act, MiCA, eIDAS 2.0 y el RGPD, y cómo convertir el cumplimiento en una ventaja.',
+    who: ['Direcciones legales y de cumplimiento', 'Startups que preparan su primera auditoría', 'Despachos y consultoras'],
+    take: ['Calendario de obligaciones 2025–2027', 'Lista de comprobación por reglamento', 'Contacto con referentes regulatorios'],
+    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: el mapa regulatorio europeo'], ['10:45', 'AI Act: lo que ya es obligatorio'], ['11:30', 'MiCA, eIDAS 2.0 y RGPD en Web3'], ['12:30', 'Mesa con reguladores y networking']] },
+
+  { k: 'sector', sector: 'Financiación', t: ['ia', 'web3', 'q'], when: 'Mayo 2028', where: 'Madrid', look: 'blocks', fmt: 'Encuentro presencial · 4 h',
+    title: 'Encuentro sectorial: financiación', desc: 'Inversores, ayudas públicas y fondos europeos. Con presentación de proyectos a inversores.',
+    intro: 'Cómo financiar un proyecto deep tech: capital riesgo, ayudas públicas, fondos europeos y el valor de la propiedad industrial ante un inversor. Incluye una sesión de presentación de proyectos ante inversores y aceleradoras.',
+    who: ['Startups y pymes que buscan financiación', 'Inversores, business angels y aceleradoras', 'Grupos de investigación con resultados transferibles'],
+    take: ['Mapa de ayudas y fondos para tecnologías WAIQ', 'Qué mira un inversor en tu cartera de PI', 'Reuniones con inversores tras los pitches'],
+    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: financiar la innovación deep tech'], ['10:45', 'Ayudas públicas y fondos europeos'], ['11:30', 'Pitches: proyectos ante inversores'], ['12:45', 'Reuniones uno a uno con inversores']] },
+
+  { k: 'sector', sector: 'Comercialización', t: ['ia', 'web3', 'q'], when: 'Octubre 2028', where: 'Madrid', look: 'market', fmt: 'Encuentro presencial · 4 h',
+    title: 'Encuentro sectorial: comercialización', desc: 'Llevar la tecnología al mercado: licencias, modelos de negocio y valor de la PI.',
+    intro: 'Tener la tecnología no basta: hay que venderla. Modelos de negocio, licencias, precios y la propiedad industrial como argumento comercial, contados por empresas que ya han llegado al mercado.',
+    who: ['Startups en fase de ventas', 'Pymes que licencian o compran tecnología', 'Equipos de desarrollo de negocio'],
+    take: ['Modelos de licencia y de precio', 'Cómo usar tu PI en la negociación', 'Contactos con clientes y socios comerciales'],
+    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: de la tecnología al producto'], ['10:45', 'Licencias: modelos y errores frecuentes'], ['11:45', 'Casos: tres empresas que llegaron al mercado'], ['12:45', 'Networking comprador–proveedor']] },
+
+  { k: 'sector', sector: 'Transferencia', t: ['ia', 'web3', 'q'], when: 'Noviembre 2028', where: 'Madrid', look: 'transfer', fmt: 'Encuentro presencial · 4 h',
+    title: 'Encuentro sectorial: transferencia de tecnología', desc: 'Universidades, CSIC y empresas: cómo pasar los resultados de investigación a la industria.',
+    intro: 'Madrid tiene una de las mayores concentraciones de investigación de Europa. Universidades, CSIC y empresas comparten cómo convertir resultados en patentes, licencias y spin-offs, y cómo acordar la titularidad.',
+    who: ['Investigadores y oficinas de transferencia (OTRI)', 'Empresas que buscan tecnología', 'Emprendedores académicos y spin-offs'],
+    take: ['Modelos de acuerdo y titularidad', 'Rutas de licencia y creación de spin-offs', 'Catálogo de tecnologías disponibles'],
+    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: transferencia en Madrid, cifras y retos'], ['10:45', 'Del resultado a la patente'], ['11:45', 'Mesa: UCM, UAM, UC3M, UPM y CSIC con empresas'], ['12:45', 'Escaparate de tecnologías y networking']] },
+
+  { k: 'jornada', intl: true, t: ['web3', 'ia', 'q'], when: 'Septiembre 2028', where: 'Madrid · híbrido', look: 'globe', fmt: 'Encuentro anual · 1 día',
+    title: 'Encuentro Internacional WAIQ-Madrid 2028', desc: 'El encuentro anual de la red: Madrid con los hubs europeos y globales en IA, Web3 y cuántica.',
+    intro: 'El gran encuentro anual de la red WAIQ. Ponentes internacionales de referencia, hubs europeos y globales de IA, Web3 y cuántica, y el ecosistema madrileño en un mismo espacio para crear alianzas y proyectos.',
+    who: ['Todo el ecosistema WAIQ de Madrid', 'Hubs, universidades y empresas internacionales', 'Inversores y responsables públicos'],
+    take: ['Tendencias globales de las tres tecnologías', 'Alianzas con hubs europeos e internacionales', 'Visibilidad para tu proyecto ante la red'],
+    prog: [['09:30', 'Bienvenida institucional'], ['10:00', 'Conferencia inaugural internacional'], ['11:00', 'Paneles: IA, Web3 y cuántica en el mundo'], ['13:00', 'Almuerzo de networking'], ['15:00', 'Madrid ante la red global: proyectos y alianzas'], ['17:00', 'Clausura']] },
+
+
+  { k: 'jornada', closing: true, t: ['web3', 'ia', 'q'], when: 'Diciembre 2028', where: 'Fundación PONS · Madrid y en línea', look: 'launch', fmt: 'Jornada de clausura · 3 h',
+    title: 'Jornada de clausura: resultados de Madrid Territorio WAIQ 2027–2028', desc: 'Balance del programa: asesoramiento, formación, pilotos, guías y red de enlace, y próximos pasos.',
+    intro: 'Cerramos dos años de Madrid Territorio WAIQ: presentamos los resultados del nodo de enlace, las empresas asesoradas, los pilotos en uso, las tres guías publicadas y la red de entidades, y compartimos los próximos pasos del ecosistema.',
+    who: ['Empresas, startups y pymes participantes', 'Universidades, centros e instituciones de la red', 'Administraciones, inversores y asociaciones'],
+    take: ['Balance de resultados 2027–2028', 'Las tres guías LAB PONS y los dos pilotos, de acceso libre', 'Próximos pasos de la red de enlace'],
+    prog: [['10:00', 'Bienvenida institucional'], ['10:20', 'Resultados de Madrid Territorio WAIQ 2027–2028'], ['11:00', 'Casos de éxito de empresas asesoradas'], ['11:45', 'Mesa: el futuro del ecosistema WAIQ en Madrid'], ['12:30', 'Clausura y networking']] }
 ];
 
 /* Invitation looks: palette, layout and artwork. Every activity has its own. */
