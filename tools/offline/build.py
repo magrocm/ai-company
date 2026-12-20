@@ -63,10 +63,9 @@ def page(lang):
     def script(m):
         name = m.group(2)
         src = read(*jsdir, name + '.js')
-        if m.group(1):  # the 3D hero is a module that imports three.js
-            src = re.sub(r"import \* as THREE from '[^']*three\.module\.min\.js';",
-                         'const THREE = await import(window.__THREE);', src)
-            return '<script type="module">\n' + inline_js(src) + '\n</script>'
+        if m.group(1):  # the 3D hero: run as a classic script, three.js is already on window.THREE
+            src = re.sub(r"import \* as THREE from '[^']*three\.module\.min\.js';", 'const THREE = window.THREE;', src)
+            return "<script>\n(function () {\n'use strict';\nif (!window.THREE) return;\n" + inline_js(src) + '\n})();\n</script>'
         return '<script>\n' + inline_js(src) + '\n</script>'
     html = re.sub(r'<script( type="module")? src="(?:en/)?js/(\w+)\.js[^"]*"[^>]*></script>', script, html)
     # Language switch: same file, other language
@@ -91,8 +90,15 @@ def main():
     left = re.findall(r'(?:src|href)="(?!https?:|#|mailto:|tel:|data:|\?lang|__A)[^"]+"', pages['es'] + pages['en'])
     if left:
         print('Relative references left:', sorted(set(left))[:20], file=sys.stderr)
-    with open(os.path.join(SITE, 'vendor', 'three.module.min.js'), 'rb') as f:
-        three = 'data:text/javascript;base64,' + base64.b64encode(f.read()).decode()
+    # three.js as a classic script that sets window.THREE: module scripts and data: imports are
+    # blocked by many phone viewers when the file is opened from disk.
+    with open(os.path.join(SITE, 'vendor', 'three.module.min.js'), encoding='utf-8') as f:
+        three = f.read()
+    exp = re.search(r'export\s*\{([^}]*)\};?\s*$', three)
+    pairs = [x.strip().split(' as ') for x in exp.group(1).split(',') if x.strip()]
+    three = three[:exp.start()] + 'window.THREE = {' + ','.join('%s:%s' % (b if len(b) else a, a) for a, *b in pairs for b in [b[0] if b else a]) + '};'
+    assert not re.search(r'(^|[;}\s])import[\s{*]', three[:2000]) and 'import.meta' not in three
+    three = "(function () {\n'use strict';\n" + inline_js(three) + '\n})();'
 
     def js(v):
         return json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
@@ -100,22 +106,31 @@ def main():
     boot = '''<!DOCTYPE html>
 <meta charset="utf-8">
 <script>
-window.__THREE = %s;
+%s
+</script>
+<script>
 var A = %s;
 var P = %s;
 window.__SEC = {}; (function (s) { for (var k in s) window.__SEC[k] = A[s[k]]; })(%s);
 (function () {
-  var l = new URLSearchParams(location.search).get('lang');
-  try { if (l === 'en' || l === 'es') localStorage.setItem('waiq-lang', l); else l = localStorage.getItem('waiq-lang'); } catch (e) {}
+  // Language: ?lang=, then this tab (window.name, survives a reload anywhere), then the saved choice
+  var l = null, m = /(?:^|;)waiq-lang=(en|es)/.exec(window.name || '');
+  try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (l !== 'en' && l !== 'es') l = m ? m[1] : null;
+  if (!l) try { l = localStorage.getItem('waiq-lang'); } catch (e) {}
   if (l !== 'en') l = 'es';
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-lang-to]');
-    if (a) try { localStorage.setItem('waiq-lang', a.getAttribute('data-lang-to')); } catch (x) {}
+    if (!a) return;
+    var to = a.getAttribute('data-lang-to');
+    try { localStorage.setItem('waiq-lang', to); } catch (x) {}
+    window.name = (window.name || '').replace(/(?:^|;)waiq-lang=(en|es)/, '') + ';waiq-lang=' + to;
+    if (!/[?&]lang=/.test(location.search)) { e.preventDefault(); location.reload(); }
   });
   document.write(P[l].replace(/__A(\\d+)__/g, function (m, i) { return A[i]; }));
 })();
 </script>
-''' % (js(three), js(assets), js(pages), js(sectors))
+''' % (three, js(assets), js(pages), js(sectors))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(boot)
