@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es" data-focus="all">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madrid Territorio WAIQ · Web3, IA y cuántica con la propiedad intelectual protegida</title>
+<meta name="description" content="Asesoramiento para diseñar la estrategia de protección de tus activos, formación y pilotos sobre Web3, inteligencia artificial y computación cuántica para empresas, investigadores y startups de la Comunidad de Madrid. Un programa de PONS IP.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070A10">
+<meta property="og:title" content="Madrid Territorio WAIQ">
+<meta property="og:description" content="Asesoramiento para diseñar la estrategia de protección de tus activos en Web3, IA y cuántica. Para empresas, investigadores y startups de Madrid.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://magrocm.github.io/ai-company/">
+<meta property="og:image" content="https://magrocm.github.io/ai-company/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=30">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <g fill="none" stroke-width="2.2">
+      <ellipse cx="32" cy="32" rx="28" ry="10" stroke="#0A8FB8"/>
+      <ellipse cx="32" cy="32" rx="28" ry="10" stroke="#6B4FE0" transform="rotate(60 32 32)"/>
+      <ellipse cx="32" cy="32" rx="28" ry="10" stroke="#C8102E" transform="rotate(-60 32 32)"/>
+    </g>
+    <circle cx="32" cy="32" r="5.5" fill="#2B6CB0"/>
+  </symbol>
+</svg>
+<a class="skip" href="#tecnologias">Saltar al contenido</a>
+
+<header class="bar" id="bar">
+  <span class="progress" id="progress" aria-hidden="true"></span>
+  <div class="wrap bar__in">
+    <a class="brand" href="#top" aria-label="Madrid Territorio WAIQ, inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="brand__t"><span class="brand__m">MADRID</span><span class="brand__n">TERRITORIO WAIQ</span><span class="brand__p">by PONS</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#eventos">Networking</a>
+      <a href="#pilotos">Pilotos</a>
+      <a href="#guias">Guías</a>
+      <a href="#red">Red de enlace</a>
+      <a href="#agenda">Agenda</a>
+      <a class="nav__cta" href="#inscripcion">Inscríbete</a>
+    </nav>
+    <a class="btn btn--solid btn--sm" href="#inscripcion">Inscríbete</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  </div>
+</header>
+
+
+<main id="top">
+  <!-- Hero + convergence: one sticky 3D stage. The logo's three orbits split into the three technologies and rejoin. -->
+  <section class="stage" id="stage" aria-label="Presentación">
+    <div class="stage__sticky">
+      <div class="stage__glow" aria-hidden="true"></div>
+      <div class="stage__fallback" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mark"/></svg></div>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="stage__vign" aria-hidden="true"></div>
+
+      <div class="hero-map" aria-hidden="true">
+        <svg viewBox="-20 -20 640 702">
+          <defs>
+            <pattern id="hm-dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="1.7"/></pattern>
+            <linearGradient id="hm-line" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4CC3E6"/><stop offset=".5" stop-color="#A190FF"/><stop offset="1" stop-color="#FF6275"/></linearGradient>
+            <clipPath id="hm-clip"><path d="M410.2 0.0 429.1 34.4 454.0 40.3 448.8 61.2 466.4 83.2 457.0 89.8 446.8 131.6 440.2 131.7 448.2 148.0 435.5 153.7 433.6 174.8 420.1 193.0 440.9 196.7 446.7 207.0 444.3 220.8 450.4 224.4 437.1 244.1 462.3 254.7 466.8 242.8 485.7 271.2 497.2 262.2 488.5 277.4 495.1 284.5 492.5 293.5 510.0 306.9 504.8 323.2 523.5 319.7 543.2 335.2 543.7 372.6 560.8 374.1 570.6 391.9 561.6 411.3 566.4 420.2 550.0 442.1 545.4 473.4 553.7 480.6 561.5 465.2 577.7 454.0 582.1 457.8 595.4 520.1 586.9 517.5 584.0 528.2 600.0 543.0 598.2 555.1 575.5 570.2 558.4 568.4 551.8 554.2 542.8 570.7 513.3 577.5 490.9 560.3 473.9 562.9 473.7 575.5 463.8 584.3 422.0 576.8 416.9 591.1 389.1 595.2 370.2 608.1 371.5 619.7 328.3 632.8 304.4 661.9 279.2 651.4 276.5 639.0 290.3 632.2 293.5 637.6 302.4 625.9 312.7 630.7 320.5 618.9 317.8 627.7 324.2 627.8 322.4 618.2 334.6 620.4 327.4 611.9 337.7 610.1 345.7 591.9 370.9 580.5 382.2 545.5 363.2 537.3 358.6 527.7 352.1 533.4 336.9 525.4 328.1 533.5 317.8 529.7 304.3 510.3 292.7 518.3 277.7 503.4 254.4 496.2 246.6 503.3 245.8 491.7 230.7 493.4 216.8 479.8 217.7 472.9 198.4 464.3 186.0 476.6 169.6 474.9 170.3 464.8 151.7 447.8 146.9 462.6 129.2 460.2 120.5 479.8 106.2 487.0 105.5 480.7 89.5 479.2 86.4 442.0 77.0 436.9 75.7 452.1 55.2 467.6 54.3 479.3 25.8 488.3 18.6 498.3 0.0 494.9 6.2 482.1 2.5 467.8 18.0 450.0 11.4 424.7 19.0 423.1 28.5 438.7 47.1 436.4 45.2 425.0 53.9 419.1 51.9 402.0 60.5 391.3 100.3 389.2 92.3 379.7 102.4 361.0 97.5 325.2 112.9 309.4 117.1 289.2 112.3 276.4 120.1 275.7 123.6 288.1 130.2 289.5 163.5 278.6 158.9 275.0 159.4 249.0 188.8 214.2 196.9 192.8 235.2 195.1 248.0 154.4 246.0 138.5 263.8 106.5 313.5 83.1 329.7 55.5 355.1 38.3 379.8 6.0 410.2 0.0ZM126.1 263.2 100.9 266.1 99.1 260.7 114.6 248.7 126.1 263.2Z"/></clipPath>
+          </defs>
+          <rect class="hm-dots" x="0" y="0" width="600" height="662" fill="url(#hm-dots)" clip-path="url(#hm-clip)"/>
+          <path class="hm-out" d="M410.2 0.0 429.1 34.4 454.0 40.3 448.8 61.2 466.4 83.2 457.0 89.8 446.8 131.6 440.2 131.7 448.2 148.0 435.5 153.7 433.6 174.8 420.1 193.0 440.9 196.7 446.7 207.0 444.3 220.8 450.4 224.4 437.1 244.1 462.3 254.7 466.8 242.8 485.7 271.2 497.2 262.2 488.5 277.4 495.1 284.5 492.5 293.5 510.0 306.9 504.8 323.2 523.5 319.7 543.2 335.2 543.7 372.6 560.8 374.1 570.6 391.9 561.6 411.3 566.4 420.2 550.0 442.1 545.4 473.4 553.7 480.6 561.5 465.2 577.7 454.0 582.1 457.8 595.4 520.1 586.9 517.5 584.0 528.2 600.0 543.0 598.2 555.1 575.5 570.2 558.4 568.4 551.8 554.2 542.8 570.7 513.3 577.5 490.9 560.3 473.9 562.9 473.7 575.5 463.8 584.3 422.0 576.8 416.9 591.1 389.1 595.2 370.2 608.1 371.5 619.7 328.3 632.8 304.4 661.9 279.2 651.4 276.5 639.0 290.3 632.2 293.5 637.6 302.4 625.9 312.7 630.7 320.5 618.9 317.8 627.7 324.2 627.8 322.4 618.2 334.6 620.4 327.4 611.9 337.7 610.1 345.7 591.9 370.9 580.5 382.2 545.5 363.2 537.3 358.6 527.7 352.1 533.4 336.9 525.4 328.1 533.5 317.8 529.7 304.3 510.3 292.7 518.3 277.7 503.4 254.4 496.2 246.6 503.3 245.8 491.7 230.7 493.4 216.8 479.8 217.7 472.9 198.4 464.3 186.0 476.6 169.6 474.9 170.3 464.8 151.7 447.8 146.9 462.6 129.2 460.2 120.5 479.8 106.2 487.0 105.5 480.7 89.5 479.2 86.4 442.0 77.0 436.9 75.7 452.1 55.2 467.6 54.3 479.3 25.8 488.3 18.6 498.3 0.0 494.9 6.2 482.1 2.5 467.8 18.0 450.0 11.4 424.7 19.0 423.1 28.5 438.7 47.1 436.4 45.2 425.0 53.9 419.1 51.9 402.0 60.5 391.3 100.3 389.2 92.3 379.7 102.4 361.0 97.5 325.2 112.9 309.4 117.1 289.2 112.3 276.4 120.1 275.7 123.6 288.1 130.2 289.5 163.5 278.6 158.9 275.0 159.4 249.0 188.8 214.2 196.9 192.8 235.2 195.1 248.0 154.4 246.0 138.5 263.8 106.5 313.5 83.1 329.7 55.5 355.1 38.3 379.8 6.0 410.2 0.0ZM126.1 263.2 100.9 266.1 99.1 260.7 114.6 248.7 126.1 263.2Z"/>
+          <g class="hm-pin" transform="translate(342.4 373.4)"><circle class="hm-pin__ring" r="18"/><circle class="hm-pin__dot" r="6"/></g>
+          <text class="hm-lbl" x="368" y="366">MADRID</text>
+          <text class="hm-co" x="368" y="386">40.4168° N · 3.7038° O</text>
+        </svg>
+      </div>
+
+      <div class="beat beat--hero is-on" data-win="0 0.16">
+        <p class="kicker kicker--live kicker--node"><i aria-hidden="true"></i>Portal y nodo de enlace para la</p>
+        <h1 class="hero-h hero-h--x hero-h--node">Gestión de tecnologías <span class="hw-waiq">WAIQ</span></h1>
+        <p class="hero-x">Innovación, ética, financiación y propiedad industrial</p>
+        <ul class="hero-pills" aria-label="Tecnologías WAIQ">
+          <li class="pill pill--w3"><a href="#tec-web3" data-pick="web3">Web3</a></li>
+          <li class="pill pill--ia"><a href="#tec-ia" data-pick="ia"><span class="pill__l">Inteligencia artificial</span><span class="pill__s">IA</span></a></li>
+          <li class="pill pill--q"><a href="#tec-q" data-pick="q">Cuántica</a></li>
+        </ul>
+        <p class="hero-free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Servicio gratuito</b>, cofinanciado por la Comunidad de Madrid</span></p>
+        <p class="hero-goal">Conectamos <b>startups, pymes, organismos públicos, universidades e instituciones</b> para asesorarles en la protección de sus innovaciones y posicionar a la <b>Comunidad de Madrid</b> como territorio puntero en Web3, inteligencia artificial y cuántica.</p>
+        <div class="hero-cta">
+          <a class="btn btn--solid btn--lift" href="#diagnostico"><span class="cta__l">Haz tu diagnóstico gratuito</span><span class="cta__s">Haz tu diagnóstico</span></a>
+          <a class="btn btn--light hero-join" href="#red"><span class="cta__l">Únete al territorio WAIQ</span><span class="cta__s">Únete a la red</span></a>
+        </div>
+        <div class="cofin cofin--pro" role="group" aria-label="Un proyecto de PONS IP, cofinanciado">
+          <span class="cofin__pro"><span class="cofin__t">Un proyecto de</span><a href="https://www.ponsip.com" target="_blank" rel="noopener"><img class="cofin__pons" src="assets/partners/pons-ip.svg" width="478" height="72" alt="PONS IP"></a></span>
+          <i class="cofin__sep" aria-hidden="true"></i>
+          <span class="cofin__t">Proyecto cofinanciado por</span>
+          <img src="assets/logos/comunidad-madrid.webp" width="268" height="360" alt="Comunidad de Madrid">
+          <img src="assets/logos/ue-cofinanciado.webp" width="360" height="358" alt="Cofinanciado por la Unión Europea">
+          <img class="cofin__fe" src="assets/logos/fondos-europeos.webp" width="360" height="88" alt="Fondos Europeos">
+        </div>
+      </div>
+
+      <div class="beat beat--say" data-win="0.16 0.4">
+        <h2>Tres tecnologías que están cambiando las reglas a la vez.</h2>
+        <p>Cada una tiene su propio marco legal, sus plazos y sus oportunidades.</p>
+      </div>
+      <div class="beat beat--end beat--mid" data-win="0.42 0.64">
+        <h2>Separadas, se entienden a medias.</h2>
+        <p>La identidad digital necesita IA fiable. La IA necesita criptografía que resista a la cuántica. Y todo lo que se crea necesita protección.</p>
+      </div>
+      <div class="beat beat--end" data-win="0.8 1.01">
+        <h2>Madrid, territorio WAIQ. Un solo ecosistema para las tecnologías que vienen.</h2>
+        <p>WAIQ conecta Web3, IA y cuántica con la propiedad intelectual, la ética y la financiación.</p>
+      </div>
+
+      <div class="tags" aria-hidden="false">
+        <button class="tag c-web3-hi" type="button" data-tag="0" data-f="web3"><b><i></i>Web3 e identidad</b><small>Blockchain, DID/VC, eIDAS 2.0</small></button>
+        <button class="tag c-ia-hi" type="button" data-tag="1" data-f="ia"><b><i></i>Inteligencia artificial</b><small>AI Act, gobernanza y PI en IA</small></button>
+        <button class="tag c-q-hi" type="button" data-tag="2" data-f="q"><b><i></i>Cuántica</b><small>Patentes y criptografía post-cuántica</small></button>
+      </div>
+      <div class="stage-rail" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section class="sec sec--white" id="tecnologias">
+    <div class="wrap">
+      <aside class="bridge" aria-label="Diagnóstico gratuito">
+        <div><b>¿No sabes por dónde empezar?</b><span>Responde cuatro preguntas y te decimos qué ayuda te corresponde y qué actividades te interesan.</span></div>
+        <a class="btn btn--solid btn--lift" href="#diagnostico">Empezar diagnóstico</a>
+      </aside>
+      <div class="techviz" aria-label="Las tres tecnologías: elige una">
+        <a class="techviz__i c-web3-hi" href="#tec-web3" data-pick="web3">
+          <svg viewBox="0 0 260 190" aria-hidden="true"><path class="tv-ghost" d="M18 112h44v44h-44zM34 96h44v44h-44zM18 112l16-16M62 112l16-16M18 156l16-16M62 156l16-16"/><path class="tv-dot" d="M18 112h44v44h-44zM34 96h44v44h-44zM18 112l16-16M62 112l16-16M18 156l16-16M62 156l16-16"/><path class="tv-ghost" d="M90 80h44v44h-44zM106 64h44v44h-44zM90 80l16-16M134 80l16-16M90 124l16-16M134 124l16-16"/><path class="tv-dot" d="M90 80h44v44h-44zM106 64h44v44h-44zM90 80l16-16M134 80l16-16M90 124l16-16M134 124l16-16"/><path class="tv-ghost" d="M162 48h44v44h-44zM178 32h44v44h-44zM162 48l16-16M206 48l16-16M162 92l16-16M206 92l16-16"/><path class="tv-dot" d="M162 48h44v44h-44zM178 32h44v44h-44zM162 48l16-16M206 48l16-16M162 92l16-16M206 92l16-16"/><path class="tv-ghost" d="M78 118L106 104M150 86L178 72"/><path class="tv-dot" d="M78 118L106 104M150 86L178 72" stroke-dasharray="0 9"/><circle class="tv-node" cx="18" cy="112" r="3.4"/><circle class="tv-node" cx="62" cy="156" r="3.4"/><circle class="tv-node" cx="106" cy="80" r="3.4"/><circle class="tv-node" cx="150" cy="124" r="3.4"/><circle class="tv-node" cx="178" cy="48" r="3.4"/><circle class="tv-node" cx="238" cy="76" r="3.4"/></svg>
+          <b><i></i>Web3 e identidad</b><small>Blockchain, DID/VC, eIDAS 2.0</small>
+        </a>
+        <a class="techviz__i c-ia-hi" href="#tec-ia" data-pick="ia">
+          <svg viewBox="0 0 260 190" aria-hidden="true"><path class="tv-ghost" d="M130 22L92 52"/><path class="tv-dot" d="M130 22L92 52"/><path class="tv-ghost" d="M130 22L168 52"/><path class="tv-dot" d="M130 22L168 52"/><path class="tv-ghost" d="M92 52L168 52"/><path class="tv-dot" d="M92 52L168 52"/><path class="tv-ghost" d="M92 52L70 96"/><path class="tv-dot" d="M92 52L70 96"/><path class="tv-ghost" d="M92 52L130 86"/><path class="tv-dot" d="M92 52L130 86"/><path class="tv-ghost" d="M168 52L130 86"/><path class="tv-dot" d="M168 52L130 86"/><path class="tv-ghost" d="M168 52L190 96"/><path class="tv-dot" d="M168 52L190 96"/><path class="tv-ghost" d="M70 96L130 86"/><path class="tv-dot" d="M70 96L130 86"/><path class="tv-ghost" d="M130 86L190 96"/><path class="tv-dot" d="M130 86L190 96"/><path class="tv-ghost" d="M70 96L92 138"/><path class="tv-dot" d="M70 96L92 138"/><path class="tv-ghost" d="M130 86L92 138"/><path class="tv-dot" d="M130 86L92 138"/><path class="tv-ghost" d="M130 86L168 138"/><path class="tv-dot" d="M130 86L168 138"/><path class="tv-ghost" d="M190 96L168 138"/><path class="tv-dot" d="M190 96L168 138"/><path class="tv-ghost" d="M92 138L168 138"/><path class="tv-dot" d="M92 138L168 138"/><path class="tv-ghost" d="M92 138L130 166"/><path class="tv-dot" d="M92 138L130 166"/><path class="tv-ghost" d="M168 138L130 166"/><path class="tv-dot" d="M168 138L130 166"/><path class="tv-ghost" d="M130 22L130 86"/><path class="tv-dot" d="M130 22L130 86"/><path class="tv-ghost" d="M130 86L130 166"/><path class="tv-dot" d="M130 86L130 166"/><circle class="tv-node tv-big" cx="130" cy="22" r="6"/><circle class="tv-node" cx="92" cy="52" r="4"/><circle class="tv-node" cx="168" cy="52" r="4"/><circle class="tv-node" cx="70" cy="96" r="4"/><circle class="tv-node tv-big" cx="130" cy="86" r="6"/><circle class="tv-node" cx="190" cy="96" r="4"/><circle class="tv-node" cx="92" cy="138" r="4"/><circle class="tv-node" cx="168" cy="138" r="4"/><circle class="tv-node tv-big" cx="130" cy="166" r="6"/></svg>
+          <b><i></i>Inteligencia artificial</b><small>AI Act, gobernanza y PI en IA</small>
+        </a>
+        <a class="techviz__i c-q-hi" href="#tec-q" data-pick="q">
+          <svg viewBox="0 0 260 190" aria-hidden="true"><path class="tv-ghost" d="M60 96a70 70 0 1 0 140 0a70 70 0 1 0 -140 0"/><path class="tv-dot" d="M60 96a70 70 0 1 0 140 0a70 70 0 1 0 -140 0"/><path class="tv-ghost" d="M60 96a70 20 0 1 0 140 0a70 20 0 1 0 -140 0"/><path class="tv-dot" d="M60 96a70 20 0 1 0 140 0a70 20 0 1 0 -140 0"/><path class="tv-ghost" d="M130 22V170M60 96H200"/><path class="tv-dot" d="M130 22V170M60 96H200"/><path class="tv-ghost" d="M130 96L176 50"/><path class="tv-dot" d="M130 96L176 50" stroke-dasharray="0 6"/><circle class="tv-node tv-big" cx="176" cy="50" r="6"/><circle class="tv-node" cx="130" cy="96" r="4"/><circle class="tv-node" cx="130" cy="22" r="3.4"/><circle class="tv-node" cx="130" cy="170" r="3.4"/></svg>
+          <b><i></i>Cuántica</b><small>Patentes y criptografía post-cuántica</small>
+        </a>
+      </div>
+      <div class="sec__head reveal">
+        <span class="label">Tres tecnologías</span>
+        <h2>Qué puedes proteger y qué te exige la ley, tecnología a tecnología.</h2>
+        <p>Elige una tecnología para destacarla y ver qué puedes proteger, qué te exige la ley y qué actividades tienes en Networking.</p>
+      </div>
+      <div class="yrs-bar yrs-bar--tech"><span>Tecnología</span><div class="focus" data-track role="group" aria-label="Elige tecnología">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button type="button" data-f="web3" aria-pressed="false">Web3</button>
+        <button type="button" data-f="ia" aria-pressed="false">IA</button>
+        <button type="button" data-f="q" aria-pressed="false">Cuántica</button>
+      </div></div>
+      <div class="ledger">
+        <article class="tech reveal c-web3" data-t="web3" id="tec-web3">
+          <div><h3><i></i>Web3 e identidad</h3><p class="tech__sub">Blockchain · Identidad · Gobernanza</p></div>
+          <div class="tech__body">
+            <p>Activos digitales, contratos inteligentes y sistemas de identidad descentralizada con una estrategia de PI que encaje con el marco europeo.</p>
+            <ul class="chips"><li>Identidad descentralizada DID/VC</li><li>Contratos inteligentes y DAOs</li><li>Protección de activos en blockchain</li><li>RGPD en Web3</li><li>Reglamento MiCA y DeFi</li><li>eIDAS 2.0</li></ul>
+          </div>
+          <div class="tech__do"><b>Para ti</b><span>Seminario Web3, identidad y gobernanza</span><span>Piloto de credenciales verificables</span><button class="btn btn--line btn--sm" type="button" data-pick="web3" data-go="eventos">Ver actividades de Web3</button></div>
+        </article>
+        <article class="tech reveal c-ia" data-t="ia" id="tec-ia">
+          <div><h3><i></i>Inteligencia artificial</h3><p class="tech__sub">Ética · Regulación · PI en IA</p></div>
+          <div class="tech__body">
+            <p>Cumplimiento del AI Act, gobernanza de datos y protección de las invenciones creadas con IA, con criterios éticos desde el diseño.</p>
+            <ul class="chips"><li>Gobierno de la IA</li><li>Gestión de riesgos (AI Act, Reglamento 2024/1689)</li><li>Transparencia</li><li>Identificación y protección de activos</li><li>Certificación ISO y AI Act</li></ul>
+          </div>
+          <div class="tech__do"><b>Para ti</b><span>Hoja de ruta AI Act para tu empresa</span><span>Herramienta de evaluación ética</span><button class="btn btn--line btn--sm" type="button" data-pick="ia" data-go="eventos">Ver actividades de IA</button></div>
+        </article>
+        <article class="tech reveal c-q" data-t="q" id="tec-q">
+          <div><h3><i></i>Tecnologías cuánticas</h3><p class="tech__sub">Comunicaciones · Sensórica · Computación</p></div>
+          <div class="tech__body">
+            <p>Vigilancia tecnológica y estrategia de patentes antes de que el cambio criptográfico llegue a tu sector.</p>
+            <ul class="chips"><li>Patentabilidad de algoritmos cuánticos</li><li>Secretos empresariales en software cuántico</li><li>Transferencia universidad–empresa</li><li>Acceso a plataformas cloud cuánticas</li><li>Panorama de patentes en Europa</li></ul>
+          </div>
+          <div class="tech__do"><b>Para ti</b><span>Informe de vigilancia tecnológica</span><span>Laboratorio cuántico en la nube</span><button class="btn btn--line btn--sm" type="button" data-pick="q" data-go="eventos">Ver actividades de cuántica</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">Lo que te ofrecemos</span>
+        <h2>Asesoramiento para diseñar tu estrategia de protección.</h2>
+        <p>Para empresas, startups e investigadores que trabajan con Web3, inteligencia artificial o computación cuántica. Un equipo de PONS IP te asesora para desarrollar la estrategia adecuada para proteger tus activos, cumplir la regulación y rentabilizarlos.</p>
+      </div>
+      <div class="yrs-bar yrs-bar--tech"><span>Tecnología</span><div class="focus" data-track role="group" aria-label="Elige tecnología">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button type="button" data-f="web3" aria-pressed="false">Web3</button>
+        <button type="button" data-f="ia" aria-pressed="false">IA</button>
+        <button type="button" data-f="q" aria-pressed="false">Cuántica</button>
+      </div></div>
+      <aside class="free reveal" aria-label="Servicio gratuito">
+        <span class="free__tag">0 €</span>
+        <div class="free__t"><b>Servicio gratuito para ti</b><span>Las consultas, las mentorías, los informes, la formación y las jornadas no tienen coste para las empresas, startups e investigadores participantes: el programa está cofinanciado por la Comunidad de Madrid y la Unión Europea.</span></div>
+        <div class="free__logos" aria-hidden="true"><img src="assets/logos/comunidad-madrid.webp" alt=""><img src="assets/logos/ue-cofinanciado.webp" alt=""></div>
+      </aside>
+      <div class="lines lines--3">
+        <article class="line reveal">
+          <span class="line__k">01 · CONSULTAS</span>
+          <h3>Plataforma de asesoramiento</h3>
+          <p>Resolvemos tus consultas y dudas sobre patentes, secretos empresariales, marcas, contratos y regulación de Web3, IA y cuántica.</p>
+          <ul class="line__list" data-t="all">
+            <li>¿Puedo patentar esto o mejor lo protejo como secreto?</li>
+            <li>¿Puedo publicar mi resultado sin perder la patente?</li>
+            <li>¿Me afecta el Reglamento de IA o MiCA?</li>
+          </ul>
+          <ul class="line__list" data-t="web3" hidden><li>¿Puedo patentar un protocolo o un contrato inteligente?</li><li>¿Cómo protejo mi marca y mis activos digitales?</li><li>¿Me afecta MiCA o eIDAS 2.0?</li></ul>
+          <ul class="line__list" data-t="ia" hidden><li>¿Es patentable mi modelo o solo el sistema?</li><li>¿De quién es lo que genera la IA?</li><li>¿Qué nivel de riesgo tengo en el Reglamento de IA?</li></ul>
+          <ul class="line__list" data-t="q" hidden><li>¿Puedo patentar mi algoritmo o mi hardware cuántico?</li><li>¿Publico el resultado o presento antes la patente?</li><li>¿Qué criptografía post-cuántica debo adoptar?</li></ul>
+        </article>
+        <article class="line reveal">
+          <span class="line__k">02 · MENTORÍAS</span>
+          <h3>Mentorías</h3>
+          <p>Un mentor experto asignado que te acompaña paso a paso en el diseño de tu estrategia de protección, financiación y valorización.</p>
+          <ul class="line__list" data-t="all">
+            <li>Estrategia de patentes y secretos</li>
+            <li>Cumplimiento normativo y ética</li>
+            <li>Licencias, socios e inversión</li>
+          </ul>
+          <ul class="line__list" data-t="web3" hidden><li>Estrategia de PI para protocolos y aplicaciones</li><li>Identidad digital, RGPD y eIDAS 2.0</li><li>Tokenización, licencias e inversión</li></ul>
+          <ul class="line__list" data-t="ia" hidden><li>Patentes y secretos sobre modelos y datos</li><li>Hoja de ruta del Reglamento de IA y ética</li><li>Licencias de datos y modelos, inversión</li></ul>
+          <ul class="line__list" data-t="q" hidden><li>Familias de patentes en hardware y algoritmos</li><li>Control de exportación y doble uso</li><li>Transferencia universidad-empresa e inversión</li></ul>
+        </article>
+        <article class="line reveal">
+          <span class="line__k">03 · INFORMES</span>
+          <h3>Informes</h3>
+          <p>Documentos a medida para decidir con datos sobre tu tecnología y tu mercado.</p>
+          <ul class="line__list" data-t="all">
+            <li>Diagnóstico de activos y patentabilidad</li>
+            <li>Vigilancia tecnológica y libertad de operación</li>
+            <li>Valorización y posibilidades de financiación</li>
+          </ul>
+          <ul class="line__list" data-t="web3" hidden><li>Diagnóstico de activos en blockchain</li><li>Vigilancia de patentes Web3 y registros distribuidos</li><li>Valorización de plataformas y activos digitales</li></ul>
+          <ul class="line__list" data-t="ia" hidden><li>Patentabilidad de sistemas de IA</li><li>Vigilancia y libertad de operación en IA</li><li>Valorización de modelos y conjuntos de datos</li></ul>
+          <ul class="line__list" data-t="q" hidden><li>Patentabilidad en tecnologías cuánticas</li><li>Vigilancia tecnológica cuántica</li><li>Valorización y financiación: EIC, CDTI, ESA</li></ul>
+        </article>
+      </div>
+      <div class="also reveal">
+        <div class="also__h"><b>Y además, en <span data-yr-label>2027</span></b><span>Actividades abiertas del programa</span>
+        <div class="yrs-bar"><span class="sr">Año</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div></div>
+        <a class="also__i" data-y="2027" href="#formacion"><b>4</b><span>Cursos de formación<small>3 seminarios y el curso de verano en Harvard</small></span></a>
+        <a class="also__i" data-y="2027" href="#sectoriales"><b>4</b><span>Encuentros sectoriales<small>y 3 jornadas, con el Encuentro Internacional</small></span></a>
+        <a class="also__i" data-y="2027" href="#pilotos"><b>2</b><span>Pilotos demostrativos<small>Presentados en noviembre</small></span></a>
+        <a class="also__i" data-y="2028" href="#formacion" hidden><b>4</b><span>Cursos de formación<small>3 seminarios y el curso de verano en Harvard</small></span></a>
+        <a class="also__i" data-y="2028" href="#sectoriales" hidden><b>4</b><span>Encuentros sectoriales<small>y 2 jornadas: Encuentro Internacional y clausura</small></span></a>
+        <a class="also__i" data-y="2028" href="#guias" hidden><b>2</b><span>Guías tecnológicas<small>Web3 responsable y tecnologías cuánticas</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--night" id="diagnostico">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">Servicios · Diagnóstico gratuito</span>
+        <h2>Descubre en un minuto qué ayuda te corresponde.</h2>
+        <p>Cuatro preguntas. Te decimos qué nivel de asesoramiento encaja contigo, qué actividades te interesan y te dejamos la inscripción preparada.</p>
+      </div>
+      <div class="diag">
+        <form class="diag__q" id="diag-form">
+          <div class="q"><fieldset><legend><i>01</i>¿Quién eres?</legend><div class="track" data-track>
+            <label><input type="radio" name="who" value="startup" data-long="Startup"><span>Startup</span></label>
+            <label><input type="radio" name="who" value="pyme" data-long="Pyme"><span>Pyme</span></label>
+            <label><input type="radio" name="who" value="empresa" data-long="Empresa en crecimiento"><span>Empresa</span></label>
+            <label><input type="radio" name="who" value="inv" data-long="Investigador o universidad"><span>Academia</span></label>
+          </div></fieldset></div>
+          <div class="q"><fieldset><legend><i>02</i>¿Con qué tecnología trabajas?</legend><div class="track" data-track>
+            <label><input type="radio" name="tech" value="web3" data-long="Web3 o blockchain"><span>Web3</span></label>
+            <label><input type="radio" name="tech" value="ia" data-long="Inteligencia artificial"><span>IA</span></label>
+            <label><input type="radio" name="tech" value="q" data-long="Cuántica"><span>Cuántica</span></label>
+            <label><input type="radio" name="tech" value="all" data-long="Varias"><span>Varias</span></label>
+          </div></fieldset></div>
+          <div class="q"><fieldset><legend><i>03</i>¿En qué punto estás?</legend><div class="track" data-track>
+            <label><input type="radio" name="stage" value="idea" data-long="Explorando"><span>Idea</span></label>
+            <label><input type="radio" name="stage" value="dev" data-long="Desarrollando"><span>Desarrollo</span></label>
+            <label><input type="radio" name="stage" value="market" data-long="Ya en el mercado"><span>Mercado</span></label>
+          </div></fieldset></div>
+          <div class="q"><fieldset><legend><i>04</i>¿Qué necesitas sobre todo?</legend><div class="track" data-track>
+            <label><input type="radio" name="need" value="protect" data-long="Proteger lo que he creado"><span>Proteger</span></label>
+            <label><input type="radio" name="need" value="comply" data-long="Cumplir la regulación"><span>Cumplir</span></label>
+            <label><input type="radio" name="need" value="learn" data-long="Formarme"><span>Formarme</span></label>
+            <label><input type="radio" name="need" value="fund" data-long="Financiación y contactos"><span>Financiar</span></label>
+          </div></fieldset></div>
+        </form>
+        <aside class="result" id="result" aria-live="polite">
+          <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="result__p"><b id="r-prof">Tu perfil</b><span id="r-prof-t">Responde las cuatro preguntas</span></div>
+          <h3 id="r-title">Tu ruta aparecerá aquí.</h3>
+          <ul id="r-list"><li>Elige una opción en cada pregunta. Tus respuestas no salen de tu navegador.</li></ul>
+          <div><a class="btn btn--solid btn--lift" id="r-go" href="#inscripcion">Inscríbete con esta ruta</a></div>
+          <small>Orientación automática y no vinculante. Un experto revisa cada caso.</small>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="eventos">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">Networking 2027–2028</span>
+        <h2>Jornadas, formación, curso de verano y encuentros sectoriales.</h2>
+        <p>Dos años de programa. Cada año, jornadas, seminarios de formación, el curso de verano en Harvard y cuatro encuentros sectoriales. Cada actividad tiene su propia invitación con el programa completo: ábrela, compártela con tu equipo o reserva tu plaza. Calendario provisional.</p>
+      </div>
+      <div class="yrs-bar"><span>Programa</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
+      <div class="yrs-bar yrs-bar--tech"><span>Tecnología</span><div class="focus" data-track role="group" aria-label="Filtra por tecnología">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button type="button" data-f="web3" aria-pressed="false">Web3</button>
+        <button type="button" data-f="ia" aria-pressed="false">IA</button>
+        <button type="button" data-f="q" aria-pressed="false">Cuántica</button>
+      </div></div>
+      <nav class="ev-jump ev-jump--4" aria-label="Tipos de actividad">
+        <a class="ev-jump__i ev-jump__i--jor" href="#jornadas"><b>Jornadas</b><span id="jor-count">Jornadas</span></a>
+        <a class="ev-jump__i ev-jump__i--crs" href="#formacion"><b>Formación</b><span id="train-count">Seminarios</span></a>
+        <a class="ev-jump__i ev-jump__i--sum" href="#verano"><b>Curso de verano</b><span>Harvard · junio</span></a>
+        <a class="ev-jump__i ev-jump__i--tkt" href="#sectoriales"><b>Encuentros sectoriales</b><span id="days-count">4 encuentros</span></a>
+      </nav>
+
+      <div class="ev-block ev-block--jor" id="jornadas">
+        <div class="ev-block__head">
+          <p class="ev-block__k">Jornadas</p>
+          <h3>Los grandes momentos de <span data-yr-label>2027</span>.</h3>
+          <p>La presentación oficial del nodo, el Encuentro Internacional anual con la red WAIQ, la presentación de los pilotos y la clausura del programa.</p>
+        </div>
+        <div class="jor-list" id="jor-list"></div>
+        <p class="empty" id="jor-empty" hidden>No hay jornadas de esta tecnología. Prueba con otra.</p>
+      </div>
+      <div class="ev-block ev-block--crs" id="formacion">
+        <div class="ev-block__head">
+          <p class="ev-block__k">Formación</p>
+          <h3>Seminarios con certificado de asistencia.</h3>
+          <p>Sesiones de expertos en propiedad industrial y regulación, en Madrid y en formato híbrido.</p>
+        </div>
+        <div class="crs-list" id="train-list"></div>
+        <p class="empty" id="train-empty" hidden>No hay seminarios de esta tecnología. Prueba con otra.</p>
+      </div>
+
+      <div class="ev-block ev-block--sum">
+        <div class="ev-block__head"><p class="ev-block__k">Curso de verano</p></div>
+      <article class="sum reveal" id="verano" data-y="2027" aria-labelledby="sum-t">
+          <div class="sum__main">
+            <p class="sum__kick"><span>Curso de verano 2027</span> Desde 2023 · Real Colegio Complutense at Harvard University</p>
+            <h3 id="sum-t">Web3, AI and Quantum Computing <small>Challenges and opportunities for innovators, legal professionals and other curious minds</small></h3>
+            <p class="sum__lead">Tres días en Cambridge (Boston) para entender el impacto de la Web3, la inteligencia artificial y la computación cuántica desde tres dimensiones: técnica, legal y ética. Con profesores expertos en cada materia y el método del caso.</p>
+            <dl class="sum__facts">
+              <div><dt>Cuándo</dt><dd>Junio de 2027<small>Fechas por confirmar</small></dd></div>
+              <div><dt>Dónde</dt><dd>RCC at Harvard University<small>Cambridge, Massachusetts (EE. UU.)</small></dd></div>
+              <div><dt>Duración</dt><dd>3 días · 21 horas<small>Presencial en el campus</small></dd></div>
+              <div><dt>Diploma</dt><dd>Asistencia al 80 %<small>y participación activa</small></dd></div>
+            </dl>
+            <div class="sum__act">
+              <button class="btn btn--light" type="button" data-signup="">Preinscribirme</button>
+              <button class="btn btn--ghost-l" type="button" data-inv="">Ver invitación</button>
+              <a class="sum__ext" href="https://www.ponsescueladenegocios.com/especializada/web3-ai-quantum-computing/" target="_blank" rel="noopener">Programa en PONS Escuela de Negocios <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="sum__fine">Precio de la edición 2026: 5.000 €. No incluye viajes, alojamiento ni comidas. Información: <a href="mailto:escueladenegocios@pons.es">escueladenegocios@pons.es</a></p>
+          </div>
+          <div class="sum__side">
+            <p class="sum__h">Programa</p>
+            <ol class="sum__days">
+              <li class="c-q-hi"><b>Día 1</b><span>Computación cuántica</span></li>
+              <li class="c-web3-hi"><b>Día 2</b><span>Web3 e IA: ética</span></li>
+              <li class="c-ia-hi"><b>Día 3</b><span>Ecosistemas de innovación</span></li>
+            </ol>
+            <p class="sum__who">Para innovadores, emprendedores, abogados, responsables de políticas públicas y cualquier mente curiosa. Clases, debate y casos reales; recibes la documentación del curso.</p>
+            <details class="sum__fac">
+              <summary>Profesorado de la edición 2026 <span>22 ponentes</span></summary>
+              <ul><li>Thomas Hardjono</li><li>Carlos Kuchkovsky</li><li>Luis Ignacio Vicente del Olmo</li><li>Francisco Castro</li><li>Pedro Lopes</li><li>José Luis Amat Reinoso</li><li>Esperanza Cuenca</li><li>José Luis Núñez Díaz</li><li>Gabriel López</li><li>Carmen Santo</li><li>Boja Peropadre</li><li>Ricardo Vidal</li><li>Raquel Puente</li><li>Leigh Hafrey</li><li>Ricard Martínez</li><li>Jorge Cortell</li><li>Kat Morse</li><li>Mathieu Nouzareth</li><li>Jeffrey Saviano</li><li>Ariadna Font Llitjós</li><li>Sebastián Rodríguez Cabrera</li><li>Michael Scarpati</li></ul>
+            </details>
+          </div>
+        </article>
+      <article class="sum reveal" id="verano-2028" data-y="2028" aria-labelledby="sum-t-2028">
+          <div class="sum__main">
+            <p class="sum__kick"><span>Curso de verano 2028</span> Desde 2023 · Real Colegio Complutense at Harvard University</p>
+            <h3 id="sum-t-2028">Web3, AI and Quantum Computing <small>Challenges and opportunities for innovators, legal professionals and other curious minds</small></h3>
+            <p class="sum__lead">Tres días en Cambridge (Boston) para entender el impacto de la Web3, la inteligencia artificial y la computación cuántica desde tres dimensiones: técnica, legal y ética. Con profesores expertos en cada materia y el método del caso.</p>
+            <dl class="sum__facts">
+              <div><dt>Cuándo</dt><dd>Junio de 2028<small>Fechas por confirmar</small></dd></div>
+              <div><dt>Dónde</dt><dd>RCC at Harvard University<small>Cambridge, Massachusetts (EE. UU.)</small></dd></div>
+              <div><dt>Duración</dt><dd>3 días · 21 horas<small>Presencial en el campus</small></dd></div>
+              <div><dt>Diploma</dt><dd>Asistencia al 80 %<small>y participación activa</small></dd></div>
+            </dl>
+            <div class="sum__act">
+              <button class="btn btn--light" type="button" data-signup="">Preinscribirme</button>
+              <button class="btn btn--ghost-l" type="button" data-inv="">Ver invitación</button>
+              <a class="sum__ext" href="https://www.ponsescueladenegocios.com/especializada/web3-ai-quantum-computing/" target="_blank" rel="noopener">Programa en PONS Escuela de Negocios <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="sum__fine">Precio de la edición 2026: 5.000 €. No incluye viajes, alojamiento ni comidas. Información: <a href="mailto:escueladenegocios@pons.es">escueladenegocios@pons.es</a></p>
+          </div>
+          <div class="sum__side">
+            <p class="sum__h">Programa</p>
+            <ol class="sum__days">
+              <li class="c-q-hi"><b>Día 1</b><span>Computación cuántica</span></li>
+              <li class="c-web3-hi"><b>Día 2</b><span>Web3 e IA: ética</span></li>
+              <li class="c-ia-hi"><b>Día 3</b><span>Ecosistemas de innovación</span></li>
+            </ol>
+            <p class="sum__who">Para innovadores, emprendedores, abogados, responsables de políticas públicas y cualquier mente curiosa. Clases, debate y casos reales; recibes la documentación del curso.</p>
+            <details class="sum__fac">
+              <summary>Profesorado de la edición 2026 <span>22 ponentes</span></summary>
+              <ul><li>Thomas Hardjono</li><li>Carlos Kuchkovsky</li><li>Luis Ignacio Vicente del Olmo</li><li>Francisco Castro</li><li>Pedro Lopes</li><li>José Luis Amat Reinoso</li><li>Esperanza Cuenca</li><li>José Luis Núñez Díaz</li><li>Gabriel López</li><li>Carmen Santo</li><li>Boja Peropadre</li><li>Ricardo Vidal</li><li>Raquel Puente</li><li>Leigh Hafrey</li><li>Ricard Martínez</li><li>Jorge Cortell</li><li>Kat Morse</li><li>Mathieu Nouzareth</li><li>Jeffrey Saviano</li><li>Ariadna Font Llitjós</li><li>Sebastián Rodríguez Cabrera</li><li>Michael Scarpati</li></ul>
+            </details>
+          </div>
+        </article>
+
+      </div>
+      <div class="ev-block ev-block--tkt" id="sectoriales">
+        <div class="ev-block__head">
+          <p class="ev-block__k">Encuentros sectoriales</p>
+          <h3>Cuatro encuentros sectoriales en <span data-yr-label>2027</span>.</h3>
+          <p>En 2027, por sectores: tecnológico y startups, industria, servicios profesionales y salud. En 2028, por temas: regulación, financiación, comercialización y transferencia de tecnología. Casos reales, mesas de expertos, presentación de proyectos a inversores y networking.</p>
+        </div>
+        <div class="tkt-list" id="days-list"></div>
+        <p class="empty" id="days-empty" hidden>No hay encuentros de esta tecnología. Prueba con otra.</p>
+      </div>
+      <noscript><p class="empty">Activa JavaScript para ver todos los seminarios y jornadas.</p></noscript>
+    </div>
+  </section>
+
+  <section class="sec sec--night" id="pilotos">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">Pilotos tecnológicos</span>
+        <h2>Dos herramientas que podrás usar gratis en tu empresa.</h2>
+        <p>Desarrolladas con socios tecnológicos y presentadas en noviembre de 2027; en 2028 se validan con organizaciones de la Comunidad de Madrid y se publican en abierto.</p>
+      </div>
+      <div class="yrs-bar"><span>Hoja de ruta</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
+      <div class="pilots pilots--v2">
+        <article class="pv reveal c-ia-hi" data-t="ia">
+          <header class="pv__head">
+            <div class="pv__art" aria-hidden="true"><svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round"><path d="M60 150 A140 140 0 0 1 120 55" stroke="#4CC3E6"/><path d="M135 46 A140 140 0 0 1 265 46" stroke="#A190FF"/><path d="M280 55 A140 140 0 0 1 340 150" stroke="#FF6275"/></g><path d="M200 140 L250 70" stroke="#EEF1F6" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="140" r="8" fill="#EEF1F6"/><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="60" y="164">Mínimo</text><text x="200" y="12">Limitado · Alto</text><text x="340" y="164">Inaceptable</text></g></svg></div>
+            <span class="pv__n" aria-hidden="true">01</span>
+            <p class="pv__k">Piloto 01 · Inteligencia artificial</p>
+            <h3>Evaluación ética para el AI Act</h3>
+            <p class="pv__std">Autodiagnóstico de riesgo y gobernanza de la IA</p>
+          </header>
+          <div class="pv__body">
+            <p>Herramienta de autoevaluación para que tu empresa sepa en qué nivel de riesgo del AI Act está su sistema de IA, qué obligaciones tiene y qué madurez tiene su gobernanza de la IA.</p>
+            <ul class="pv__stats"><li><b>7</b><span>bloques</span></li><li><b>15'</b><span>minutos</span></li><li><b>PDF</b><span>informe al instante</span></li></ul>
+            <div class="pv__road"><p class="pv__h">Hoja de ruta <span data-yr-label>2027</span></p><ol><li class="ph ph--done" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Cuestionario y protocolo de conformidad</b><small>Diseño con expertos en ética y regulación</small></div></li><li class="ph ph--live" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Versión preliminar en la web</b><small>Disponible: 7 bloques, 15 minutos e informe en PDF</small></div></li><li class="ph ph--next" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Presentación a empresas</b><small>Noviembre de 2027</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Validación con ≥4 empresas</b><small>Pruebas reales en organizaciones de Madrid</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Manual de implementación</b><small>Guía para integrarla en el gobierno de la IA</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Publicación en abierto</b><small>Licencia CC-BY, en PDF y web</small></div></li></ol></div>
+          </div>
+          <footer class="pv__foot">
+            <a class="btn btn--solid pv__go" href="#piloto-ia">Haz la evaluación ahora <span aria-hidden="true">→</span></a>
+            <p>Gratis · Tus respuestas se quedan en tu navegador</p>
+          </footer>
+        </article>
+        <article class="pv reveal c-web3-hi" data-t="web3">
+          <header class="pv__head">
+            <div class="pv__art" aria-hidden="true"><svg class="art" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke="#4CC3E6" stroke-width="1.5"><rect x="30" y="55" width="70" height="60" rx="8"/><rect x="165" y="55" width="70" height="60" rx="8"/><rect x="300" y="55" width="70" height="60" rx="8"/><path d="M100 85h65M235 85h65" stroke-dasharray="4 6"/></g><g fill="#4CC3E6"><circle cx="65" cy="85" r="6"/><circle cx="200" cy="85" r="6"/><circle cx="335" cy="85" r="6"/></g><g fill="#A3ACBC" font-family="Geist, sans-serif" font-size="12" text-anchor="middle"><text x="65" y="140">Emisor</text><text x="200" y="140">Titular</text><text x="335" y="140">Verificador</text></g></svg></div>
+            <span class="pv__n" aria-hidden="true">02</span>
+            <p class="pv__k">Piloto 02 · Web3 / Blockchain</p>
+            <h3>Identidad descentralizada</h3>
+            <p class="pv__std">W3C DID + Verifiable Credentials</p>
+          </header>
+          <div class="pv__body">
+            <p>Sistema para emisión y verificación de certificados digitales en blockchain. Anticopia, bajo control del titular, sin intermediarios.</p>
+            <ol class="pv__flow" aria-label="Cómo funciona"><li><b>Emite</b><span>La entidad firma con su DID</span></li><li><b>Guarda</b><span>El titular lo controla</span></li><li><b>Verifica</b><span>Cualquiera, al instante</span></li></ol>
+            <div class="pv__road"><p class="pv__h">Hoja de ruta <span data-yr-label>2027</span></p><ol><li class="ph ph--done" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Arquitectura W3C DID + VC</b><small>Emisión y verificación de credenciales</small></div></li><li class="ph ph--live" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Demo en el navegador</b><small>Disponible: firma criptográfica real</small></div></li><li class="ph ph--next" data-y="2027"><span class="ph__dot" aria-hidden="true"></span><div><b>Presentación a empresas</b><small>Noviembre de 2027</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Validación con ≥2 organizaciones</b><small>Certificados reales emitidos y verificados</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Código abierto y documentación</b><small>Apache 2.0 y documentación técnica completa</small></div></li><li class="ph ph--next" data-y="2028"><span class="ph__dot" aria-hidden="true"></span><div><b>Vídeo demo de 5 minutos</b><small>Para difundir el piloto</small></div></li></ol></div>
+          </div>
+          <footer class="pv__foot">
+            <a class="btn btn--solid pv__go" href="#piloto-did">Prueba la demo: emite y verifica <span aria-hidden="true">→</span></a>
+            <p>Firma criptográfica real · el registro en blockchain se simula</p>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--white" id="guias">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">LAB PONS Guías · 2027–2028</span>
+        <h2>Guías tecnológicas para aplicar la regulación en tu empresa.</h2>
+        <p>Tres guías prácticas de acceso libre y gratuito: IA ética y evaluación de riesgos en 2027; identidad descentralizada y Web3 responsable, y tecnologías cuánticas, en 2028.</p>
+      </div>
+      <div class="yrs-bar"><span>Programa</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
+      <article class="gd reveal" data-t="ia" data-y="2027" aria-labelledby="gd-t">
+        <div class="gd__visual" aria-hidden="true">
+          <div class="gd__book">
+            <div class="gd__cover">
+              <p class="gd__brand"><svg viewBox="0 0 64 64"><use href="#mark"/></svg><span>LAB PONS<small>Territorio WAIQ</small></span></p>
+              <p class="gd__num">Guía 01</p>
+              <p class="gd__ttl">IA ética y evaluación de riesgos</p>
+              <p class="gd__sub">Reglamento europeo de Inteligencia Artificial (AI Act)</p>
+              <svg class="gd__gauge" viewBox="0 0 120 70"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M14 62a46 46 0 0 1 22-38" stroke="#4CC3E6"/><path d="M44 19a46 46 0 0 1 32 0" stroke="#A190FF"/><path d="M84 24a46 46 0 0 1 22 38" stroke="#FF6275"/></g><path d="M60 62 82 30" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="62" r="5" fill="#fff"/></svg>
+              <p class="gd__foot">Noviembre 2027 · Acceso libre</p>
+            </div>
+          </div>
+        </div>
+        <div class="gd__body">
+          <p class="gd__k">Guía 1 · Inteligencia artificial · Publicación: noviembre de 2027</p>
+          <h3 id="gd-t">IA ética y evaluación de riesgos (AI Act)</h3>
+          <p class="gd__lead">Cómo saber en qué nivel de riesgo del Reglamento europeo de IA está cada sistema que usa tu empresa, qué obligaciones tiene y cómo auditarlo con medios propios, sin necesidad de un gran equipo técnico.</p>
+          <ul class="gd__kpis">
+            <li><b>1</b><span>protocolo de auditoría para pymes, paso a paso</span></li>
+            <li><b>12</b><span>casos prácticos de empresas que usan IA</span></li>
+            <li><b>1</b><span>checklist de conformidad con el AI Act</span></li>
+          </ul>
+          <div class="gd__cols">
+            <div>
+              <p class="gd__h">Índice provisional</p>
+              <ol class="gd__toc">
+                <li>El Reglamento europeo de IA: qué es, a quién afecta y plazos</li>
+                <li>Inventario de la IA de tu empresa y clasificación por niveles de riesgo</li>
+                <li>Principios de IA ética: transparencia, supervisión humana, no discriminación y robustez</li>
+                <li>Protocolo de auditoría para pymes</li>
+                <li>Doce casos prácticos comentados</li>
+                <li>Checklist de conformidad y plan de acción</li>
+              </ol>
+            </div>
+            <div>
+              <p class="gd__h">Para quién</p>
+              <ul class="gd__who">
+                <li>Pymes y startups que usan o desarrollan IA</li>
+                <li>Responsables legales, de cumplimiento y de datos</li>
+                <li>Administraciones, asociaciones y consultoras que asesoran a empresas</li>
+              </ul>
+              <dl class="gd__meta">
+                <div><dt>Formato</dt><dd>PDF y web</dd></div>
+                <div><dt>Acceso</dt><dd>Libre y gratuito</dd></div>
+                <div><dt>Elabora</dt><dd>LAB PONS con la red de enlace WAIQ</dd></div>
+                <div><dt>Complementa</dt><dd>Piloto 01: evaluación ética para el AI Act</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="gd__act">
+            <button class="btn btn--solid btn--lift" type="button" data-notify="IA ética y evaluación de riesgos (AI Act)">Avísame cuando se publique</button>
+            <a class="btn btn--line" href="#piloto-ia">Haz ya la evaluación ética</a>
+          </div>
+        </div>
+      </article>
+      <article class="gd gd--w3 reveal" data-y="2028" aria-labelledby="gd-t-w3">
+        <div class="gd__visual" aria-hidden="true">
+          <div class="gd__book">
+            <div class="gd__cover">
+              <p class="gd__brand"><svg viewBox="0 0 64 64"><use href="#mark"/></svg><span>LAB PONS<small>Territorio WAIQ</small></span></p>
+              <p class="gd__num">Guía 02</p>
+              <p class="gd__ttl">Identidad descentralizada y Web3 responsable</p>
+              <p class="gd__sub">Identidad digital, blockchain y marco europeo (eIDAS 2.0, MiCA, RGPD)</p>
+              <svg class="gd__gauge" viewBox="0 0 120 70"><g fill="none" stroke="#4CC3E6" stroke-width="3"><rect x="6" y="30" width="28" height="28" rx="4"/><rect x="46" y="18" width="28" height="28" rx="4"/><rect x="86" y="6" width="28" height="28" rx="4"/><path d="M34 44h12M74 32h12" stroke-dasharray="3 3"/></g></svg>
+              <p class="gd__foot">Junio 2028 · Acceso libre</p>
+            </div>
+          </div>
+        </div>
+        <div class="gd__body">
+          <p class="gd__k">Guía 2 · Web3 · Publicación: junio de 2028</p>
+          <h3 id="gd-t-w3">Identidad descentralizada y Web3 responsable</h3>
+          <p class="gd__lead">Cómo emitir y verificar credenciales digitales con identidad descentralizada, cómo encajar un proyecto blockchain en el RGPD y en MiCA, y cómo gobernar una organización descentralizada con seguridad jurídica.</p>
+          <ul class="gd__kpis gd__kpis--txt"><li><b>DID/VC</b><span>identidad descentralizada y credenciales verificables, en la práctica</span></li><li><b>RGPD</b><span>protección de datos en proyectos blockchain</span></li><li><b>DAO</b><span>gobernanza de organizaciones descentralizadas</span></li></ul>
+          <div class="gd__cols">
+            <div>
+              <p class="gd__h">Índice provisional</p>
+              <ol class="gd__toc"><li>Web3 y la nueva identidad digital europea (eIDAS 2.0)</li><li>DID y credenciales verificables: cómo funcionan y cómo emitirlas</li><li>Protección de datos en blockchain: datos en cadena y derecho al olvido</li><li>Criptoactivos y MiCA: obligaciones para emisores y proveedores</li><li>Gobernanza de DAOs y contratos inteligentes</li><li>Checklist de proyecto Web3 responsable</li></ol>
+            </div>
+            <div>
+              <p class="gd__h">Para quién</p>
+              <ul class="gd__who"><li>Startups blockchain, fintech y legaltech</li><li>Entidades que emiten títulos o certificados</li><li>Administraciones que exploran la identidad digital</li></ul>
+              <dl class="gd__meta">
+                <div><dt>Formato</dt><dd>PDF y web</dd></div>
+                <div><dt>Acceso</dt><dd>Libre y gratuito</dd></div>
+                <div><dt>Elabora</dt><dd>LAB PONS con la red de enlace WAIQ</dd></div>
+                <div><dt>Complementa</dt><dd>Piloto 02: identidad descentralizada DID/VC</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="gd__act">
+            <button class="btn btn--solid btn--lift" type="button" data-notify="Identidad descentralizada y Web3 responsable">Avísame cuando se publique</button>
+            <a class="btn btn--line" href="#piloto-did">Prueba la demo DID/VC</a>
+          </div>
+        </div>
+      </article>
+      <article class="gd gd--q reveal" data-y="2028" aria-labelledby="gd-t-q">
+        <div class="gd__visual" aria-hidden="true">
+          <div class="gd__book">
+            <div class="gd__cover">
+              <p class="gd__brand"><svg viewBox="0 0 64 64"><use href="#mark"/></svg><span>LAB PONS<small>Territorio WAIQ</small></span></p>
+              <p class="gd__num">Guía 03</p>
+              <p class="gd__ttl">Tecnologías cuánticas en la Comunidad de Madrid</p>
+              <p class="gd__sub">Propiedad industrial, secretos empresariales y transferencia</p>
+              <svg class="gd__gauge" viewBox="0 0 120 70"><g fill="none" stroke="#FF6275" stroke-width="2.4"><circle cx="60" cy="35" r="30"/><ellipse cx="60" cy="35" rx="30" ry="9" stroke-dasharray="3 3"/><path d="M60 5v60M60 35l20-22" stroke-width="3"/></g><circle cx="80" cy="13" r="4" fill="#FF6275"/></svg>
+              <p class="gd__foot">Noviembre 2028 · Acceso libre</p>
+            </div>
+          </div>
+        </div>
+        <div class="gd__body">
+          <p class="gd__k">Guía 3 · Tecnologías cuánticas · Publicación: noviembre de 2028</p>
+          <h3 id="gd-t-q">Tecnologías cuánticas en la Comunidad de Madrid</h3>
+          <p class="gd__lead">Qué se puede proteger en un proyecto cuántico y cómo: patentes de algoritmos y hardware, secretos empresariales en software cuántico y modelos de transferencia entre universidad y empresa, con el mapa del ecosistema cuántico madrileño.</p>
+          <ul class="gd__kpis gd__kpis--txt"><li><b>Patentes</b><span>algoritmos, hardware y aplicaciones cuánticas</span></li><li><b>Secretos</b><span>protección del software y del know-how cuántico</span></li><li><b>Transferencia</b><span>modelos de colaboración universidad–empresa</span></li></ul>
+          <div class="gd__cols">
+            <div>
+              <p class="gd__h">Índice provisional</p>
+              <ol class="gd__toc"><li>El ecosistema cuántico de la Comunidad de Madrid</li><li>Panorama de patentes cuánticas en Europa</li><li>¿Se puede patentar un algoritmo cuántico?</li><li>Secretos empresariales en software cuántico</li><li>Transferencia y licencias universidad–empresa</li><li>Preparación post-cuántica: hoja de ruta para empresas</li></ol>
+            </div>
+            <div>
+              <p class="gd__h">Para quién</p>
+              <ul class="gd__who"><li>Empresas y grupos de investigación en cuántica</li><li>Oficinas de transferencia y centros tecnológicos</li><li>Inversores y empresas que adoptan tecnología cuántica</li></ul>
+              <dl class="gd__meta">
+                <div><dt>Formato</dt><dd>PDF y web</dd></div>
+                <div><dt>Acceso</dt><dd>Libre y gratuito</dd></div>
+                <div><dt>Elabora</dt><dd>LAB PONS con la red de enlace WAIQ</dd></div>
+                <div><dt>Complementa</dt><dd>Seminario «¿Cómo identificar y proteger los activos WAIQ?»</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="gd__act">
+            <button class="btn btn--solid btn--lift" type="button" data-notify="Tecnologías cuánticas en la Comunidad de Madrid">Avísame cuando se publique</button>
+            <a class="btn btn--line" href="#formacion">Ver la formación en cuántica</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="red">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">Red de enlace</span>
+        <h2>Una red permanente que conecta Madrid con la comunidad internacional WAIQ.</h2>
+        <p>Territorio WAIQ PONS construye y dinamiza una red permanente que articula a los actores del ecosistema innovador madrileño con la comunidad internacional WAIQ. <b>Inscribe tu entidad</b> para ayudar a posicionar a España en cuántica, IA y Web3 y participar en foros, seminarios, jornadas y propuestas conjuntas.</p>
+      </div>
+      <div class="eco reveal">
+        <div class="eco__stage">
+          <svg class="eco__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="38" ry="40" class="eco__orbit"/><line x1="50" y1="50" x2="50.0" y2="10.0" stroke="#3B7DD8"/><line x1="50" y1="50" x2="79.7" y2="25.1" stroke="#7B61F0"/><line x1="50" y1="50" x2="87.0" y2="58.9" stroke="#D9344F"/><line x1="50" y1="50" x2="66.5" y2="86.0" stroke="#1E9CC2"/><line x1="50" y1="50" x2="33.5" y2="86.0" stroke="#2F9E6A"/><line x1="50" y1="50" x2="13.0" y2="58.9" stroke="#DB7A2C"/><line x1="50" y1="50" x2="20.3" y2="25.1" stroke="#B8892A"/></svg>
+          <div class="eco__hub"><span class="eco__pulse" aria-hidden="true"></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><b>Territorio WAIQ</b><small>Nodo de enlace</small><img class="eco__pons" src="assets/partners/pons-ip.svg" alt="by PONS IP"></div>
+          <button class="eco__n" type="button" data-agent="uni" style="--x:50.0%;--y:10.0%;--ag:#3B7DD8" aria-haspopup="dialog">
+            <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span>
+            <b>Universidades y CSIC</b><small>2 entidades · Ver</small>
+          </button>
+          <button class="eco__n" type="button" data-agent="emp" style="--x:79.7%;--y:25.1%;--ag:#7B61F0" aria-haspopup="dialog">
+            <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+            <b>Empresas y startups</b><small>1 entidad · Ver</small>
+          </button>
+          <button class="eco__n" type="button" data-agent="adm" style="--x:87.0%;--y:58.9%;--ag:#D9344F" aria-haspopup="dialog">
+            <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6"/></svg></span>
+            <b>Administraciones</b><small>2 entidades · Ver</small>
+          </button>
+          <button class="eco__n" type="button" data-agent="red" style="--x:66.5%;--y:86.0%;--ag:#1E9CC2" aria-haspopup="dialog">
+            <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+            <b>Red WAIQ y expertos</b><small>4 expertos · Ver</small>
+          </button>
+          <button class="eco__n" type="button" data-agent="inv" style="--x:33.5%;--y:86.0%;--ag:#2F9E6A" aria-haspopup="dialog">
+            <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+            <b>Inversores</b><small>2 entidades · Ver</small>
+          </button>
+          <button class="eco__n" type="button" data-agent="par" style="--x:13.0%;--y:58.9%;--ag:#DB7A2C" aria-haspopup="dialog">
+            <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></span>
+            <b>Parques y centros tecnológicos</b><small>1 entidad · Ver</small>
+          </button>
+          <button class="eco__n" type="button" data-agent="aso" style="--x:20.3%;--y:25.1%;--ag:#B8892A" aria-haspopup="dialog">
+            <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></span>
+            <b>Asociaciones y fundaciones</b><small>8 entidades · Ver</small>
+          </button>
+        </div>
+        <div class="eco__foot"><p>Pulsa un agente del mapa para ver las entidades que ya forman parte de la red.</p><button class="btn btn--solid" type="button" data-join="">Inscribe tu entidad en la red</button></div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--band" id="cifras" aria-labelledby="cifras-t">
+    <div class="wrap">
+      <p class="band__head reveal"><span class="label" id="cifras-t">Programa <span data-yr-label>2027</span></span><span>Lo que haremos este año, sin coste para ti.</span></p>
+      <div class="yrs-bar"><span>Año</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
+      <div class="goals goals--6 reveal" data-y="2027"><div class="goal"><b>3</b><span>jornadas</span></div><div class="goal"><b>3</b><span>seminarios de formación</span></div><div class="goal"><b>1</b><span>curso de verano en Harvard</span></div><div class="goal"><b>4</b><span>encuentros sectoriales</span></div><div class="goal"><b>2</b><span>pilotos presentados</span></div><div class="goal"><b>1</b><span>guía tecnológica</span></div></div>
+      <div class="goals goals--6 reveal" data-y="2028" hidden><div class="goal"><b>2</b><span>jornadas</span></div><div class="goal"><b>3</b><span>seminarios de formación</span></div><div class="goal"><b>1</b><span>curso de verano en Harvard</span></div><div class="goal"><b>4</b><span>encuentros sectoriales</span></div><div class="goal"><b>2</b><span>pilotos validados</span></div><div class="goal"><b>2</b><span>guías tecnológicas</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="noticias">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">Artículos</span>
+        <h2>Claves para entender la tecnología que viene.</h2>
+        <p>Escritos por el equipo WAIQ para empresas, sin perder rigor.</p>
+      </div>
+      <div class="reads" id="reads"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--night sec--aurora" id="agenda">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">Agenda</span>
+        <h2>Lo que está pasando en WAIQ.</h2>
+        <p>Noticias del programa: presentaciones, convocatorias, pilotos y publicaciones.</p>
+      </div>
+      <div class="yrs-bar"><span>Año</span><div class="track track--light yrs" data-track role="group" aria-label="Elige el año">
+        <button type="button" data-y="2027" aria-pressed="true">2027</button>
+        <button type="button" data-y="2028" aria-pressed="false">2028</button>
+      </div></div>
+      <div class="news" id="news"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="inscripcion">
+    <div class="wrap join">
+      <div class="join__side reveal">
+        <span class="label">Inscripción</span>
+        <h2 id="join-t">Solicita tu asesoramiento.</h2>
+        <p>Apúntate a una actividad o pide asesoramiento. El equipo WAIQ te responde y confirma tu plaza.</p>
+        <ol class="steps">
+          <li><b>Solicita</b><span>Elige una actividad o cuéntanos tu situación.</span></li>
+          <li><b>Recibe tu diagnóstico</b><span>Un experto revisa tu caso y propone prioridades y plazos.</span></li>
+          <li><b>Accede a los servicios</b><span>Asesoramiento, formación y red durante todo el programa.</span></li>
+        </ol>
+      </div>
+      <form class="form reveal" id="join-form" method="post" action="" data-endpoint="" data-mailto="escueladenegocios@pons.es" novalidate>
+        <p class="route-chip full" id="route-chip" hidden></p>
+        <div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
+        <div class="field full"><span id="lbl-kind" class="sr">Tipo de solicitud</span>
+          <div class="track track--light" data-track role="radiogroup" aria-labelledby="lbl-kind">
+            <label><input type="radio" name="tipo" value="asesoramiento" checked><span>Asesoramiento</span></label>
+            <label><input type="radio" name="tipo" value="curso"><span>Formación</span></label>
+            <label><input type="radio" name="tipo" value="jornada"><span>Jornada</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="f-name">Nombre y apellidos</label><input id="f-name" name="nombre" autocomplete="name" required><small class="err" id="e-f-name" hidden>Escribe tu nombre y apellidos.</small></div>
+        <div class="field"><label for="f-org">Empresa o entidad</label><input id="f-org" name="entidad" autocomplete="organization" required><small class="err" id="e-f-org" hidden>Indica tu empresa o entidad.</small></div>
+        <div class="field"><label for="f-mail">Correo electrónico</label><input id="f-mail" name="email" type="email" autocomplete="email" required><small class="err" id="e-f-mail" hidden>Escribe un correo válido, por ejemplo nombre@empresa.es.</small></div>
+        <div class="field"><label for="f-role">Cargo</label><input id="f-role" name="cargo" autocomplete="organization-title"></div>
+        <div class="field"><label for="f-tech">Tecnología</label><select id="f-tech" name="tecnologia"><option value="all">Varias</option><option value="web3">Web3 e identidad</option><option value="ia">Inteligencia artificial</option><option value="q">Cuántica</option></select></div>
+        <div class="field"><label for="f-act">Actividad</label><select id="f-act" name="actividad"><option value="">Ninguna en concreto</option></select></div>
+        <div class="field full"><label for="f-msg">Tu situación en una frase</label><textarea id="f-msg" name="mensaje"></textarea></div>
+        <label class="check full"><input type="checkbox" name="privacidad" id="f-ok" required><span>Acepto la <a href="#privacidad" data-legal="privacidad">política de privacidad</a> y el tratamiento de mis datos para gestionar esta solicitud.</span></label>
+        <small class="err full" id="e-f-ok" hidden>Necesitamos tu consentimiento para gestionar la solicitud.</small>
+        <div class="full"><button class="btn btn--solid btn--lift" type="submit">Enviar solicitud</button><p class="form__hint" id="mail-hint" hidden>Al enviar se abre tu correo con la solicitud ya escrita para <span id="mail-hint-to"></span>; solo tienes que pulsar Enviar.</p></div>
+        <p class="rgpd full"><b>Información básica sobre protección de datos.</b> Responsable: PONS IP, S.A. Finalidad: gestionar tu solicitud y tu participación en el programa. Legitimación: tu consentimiento. Destinatarios: no se ceden datos a terceros, salvo a la Comunidad de Madrid para justificar la ayuda y por obligación legal. Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad. Más información en la <a href="#privacidad" data-legal="privacidad">política de privacidad</a>.</p>
+        <p class="msg msg--ok" id="msg-ok" role="status">Solicitud recibida. Te escribiremos para confirmar.</p>
+        <div class="msg msg--mail" id="msg-mail" role="status">
+          <p><b>Último paso: pulsa Enviar en tu correo.</b> Hemos abierto tu programa de correo con la solicitud ya escrita para <span id="mail-to"></span>. Cuando la envíes, el equipo WAIQ te escribirá para confirmarla.</p>
+          <p>¿No se ha abierto? <a id="mail-again" href="#inscripcion">Ábrelo de nuevo</a> o <button class="linkbtn" type="button" id="mail-copy">copia la solicitud</button> y envíala a <span id="mail-to2"></span>.</p>
+          <p class="msg__note" id="mail-copied" aria-live="polite"></p>
+        </div>
+        <p class="msg msg--warn" id="msg-warn" role="status">Formulario aún no conectado: esta versión de vista previa no envía datos. Tus respuestas no se han guardado.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <a class="brand" href="#top" aria-label="Madrid Territorio WAIQ, inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand__t"><span class="brand__m">MADRID</span><span class="brand__n">TERRITORIO WAIQ</span><span class="brand__p">by PONS</span></span>
+      </a>
+      <nav aria-label="Pie">
+        <a href="#tecnologias">Tecnologías</a><a href="#servicios">Servicios</a><a href="#diagnostico">Diagnóstico</a><a href="#eventos">Networking</a><a href="#pilotos">Pilotos</a><a href="#guias">Guías</a><a href="#red">Red de enlace</a><a href="#agenda">Agenda</a><a href="#noticias">Artículos</a><a href="#inscripcion">Inscríbete</a></nav>
+    </div>
+    <div class="funding">
+      <img src="assets/logos/ue-cofinanciado.webp" width="360" height="358" alt="Cofinanciado por la Unión Europea">
+      <img src="assets/logos/fondos-europeos.webp" width="360" height="88" alt="Fondos Europeos">
+      <img src="assets/logos/comunidad-madrid.webp" width="268" height="360" alt="Comunidad de Madrid">
+      <p>Entidad de Enlace de la Innovación Tecnológica de la Comunidad de Madrid. Actividad cofinanciada por la Comunidad de Madrid y por el Fondo Europeo de Desarrollo Regional (FEDER) en el marco del Programa FEDER 2021-2027. Proyecto impulsado por PONS IP, entidad gestora de Territorio WAIQ.</p>
+    </div>
+    <div class="legal"><span>© <span id="year">2026</span> PONS IP, S.A.</span><a href="#aviso-legal" data-legal="aviso">Aviso legal</a><a href="#privacidad" data-legal="privacidad">Privacidad</a><a href="#cookies" data-legal="cookies">Cookies</a><span>Esta web no usa cookies de seguimiento.</span><button class="motion-btn" type="button" id="motion-btn" aria-pressed="false">Animaciones: activadas</button></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg"><button class="btn btn--line btn--sm dlg__x" type="button" id="dlg-x">Cerrar</button><small id="dlg-m"></small><h2 id="dlg-t"></h2><div id="dlg-b" class="dlg"></div></div></dialog>
+
+<dialog id="inv" class="inv-dlg" aria-labelledby="inv-t">
+  <div class="inv">
+    <div class="inv__card" id="inv-card"></div>
+    <div class="inv__btns">
+      <button class="btn btn--solid" type="button" id="inv-go">Reservar mi plaza</button>
+      <button class="btn btn--line" type="button" id="inv-share">Compartir invitación</button>
+      <button class="btn btn--line" type="button" id="inv-x">Cerrar</button>
+    </div>
+    <p class="inv__ok" id="inv-ok" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<dialog class="did" id="did" aria-labelledby="did-t">
+  <div class="did__in">
+    <header class="did__top">
+      <p><small>Territorio WAIQ · Piloto 02 · Web3</small><b id="did-t">Identidad descentralizada: emite y verifica</b></p>
+      <button class="did__x" id="did-x" type="button" aria-label="Cerrar">✕</button>
+    </header>
+    <p class="did__intro">Prueba el flujo W3C DID + Verifiable Credentials. La firma es real (ECDSA P-256, en tu navegador); el registro en blockchain se simula. No se envía nada.</p>
+    <ol class="did__steps">
+      <li class="did__step" id="did-s1">
+        <p class="did__n">1 · Emisor</p>
+        <h4>Territorio WAIQ emite el certificado</h4>
+        <label>Nombre del titular<input id="did-name" type="text" value="Lucía Martín" maxlength="60" autocomplete="off"></label>
+        <label>Certificado<select id="did-course">
+          <option>Curso de verano en Harvard: Web3, AI and Quantum Computing</option>
+          <option>Seminario Web3, identidad y gobernanza</option>
+          <option>Seminario Inteligencia artificial: gobierno, riesgos y PI</option>
+          <option>Seminario ¿Cómo identificar y proteger los activos WAIQ?</option>
+        </select></label>
+        <button class="btn btn--solid" id="did-issue" type="button">Firmar y emitir</button>
+        <p class="did__id" id="did-issuer"></p>
+      </li>
+      <li class="did__step" id="did-s2" aria-disabled="true">
+        <p class="did__n">2 · Titular</p>
+        <h4>Lo guarda en su cartera</h4>
+        <div class="did__card" id="did-card"><p class="did__empty">Aún no hay certificado.</p></div>
+        <details class="did__raw"><summary>Ver la credencial (JSON)</summary><pre id="did-json"></pre></details>
+        <p class="did__ledger" id="did-ledger"></p>
+      </li>
+      <li class="did__step" id="did-s3" aria-disabled="true">
+        <p class="did__n">3 · Verificador</p>
+        <h4>Cualquiera lo comprueba</h4>
+        <div class="did__btns">
+          <button class="btn btn--solid" id="did-verify" type="button" disabled>Verificar</button>
+          <button class="btn btn--line" id="did-tamper" type="button" disabled>Intentar falsificarlo</button>
+        </div>
+        <p class="did__res" id="did-res" aria-live="polite"></p>
+      </li>
+    </ol>
+  </div>
+</dialog>
+<dialog class="agd" id="agd-uni" aria-labelledby="agd-uni-t" style="--ag:#3B7DD8">
+  <div class="agd__in">
+    <header class="agd__head">
+      <span class="agd__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span>
+      <div><p class="agd__k">Red de enlace · Ecosistema WAIQ</p><h3 id="agd-uni-t">Universidades, CSIC y centros de investigación</h3></div>
+      <button class="agd__x" type="button" data-close aria-label="Cerrar">✕</button>
+    </header>
+    <p class="agd__role">Generan conocimiento, participan en los pilotos, aportan investigadores al curso de verano y co-diseñan las guías.</p>
+    <p class="agd__h">2 entidades en la red</p>
+    <ul class="agd__logos"><li class="lc"><a href="https://fgcsic.es" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-csic.svg" alt="Logotipo de Fundación General CSIC" loading="lazy"></span><span class="lc__t"><b>Fundación General CSIC</b><small>Fundación del Consejo Superior de Investigaciones Científicas</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://rcc.harvard.edu" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/rcc.png" alt="Logotipo de Real Colegio Complutense at Harvard University" loading="lazy"></span><span class="lc__t"><b>Real Colegio Complutense at Harvard University</b><small>Universidad Complutense de Madrid y Harvard University · sede del curso de verano</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Universidades, CSIC y centros de investigación"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a universidades, organismos públicos de investigación e institutos.</small></span></button></li></ul>
+  </div>
+</dialog>
+<dialog class="agd" id="agd-emp" aria-labelledby="agd-emp-t" style="--ag:#7B61F0">
+  <div class="agd__in">
+    <header class="agd__head">
+      <span class="agd__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+      <div><p class="agd__k">Red de enlace · Ecosistema WAIQ</p><h3 id="agd-emp-t">Empresas tecnológicas y startups</h3></div>
+      <button class="agd__x" type="button" data-close aria-label="Cerrar">✕</button>
+    </header>
+    <p class="agd__role">Deep tech, IA, Web3, cuántica y otros sectores tecnológicos. Integran tecnologías, participan en los pilotos y presentan proyectos en jornadas y en el curso de verano.</p>
+    <p class="agd__h">1 entidad en la red</p>
+    <ul class="agd__logos"><li class="lc lc--featured"><a href="https://www.ponsip.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/pons-ip.svg" alt="Logotipo de PONS IP" loading="lazy"></span><span class="lc__t"><span class="lc__badge">Promotor de Territorio WAIQ</span><b>PONS IP</b><small>Consultora global de propiedad industrial e intelectual: protege, gestiona y defiende marcas, patentes y desarrollos tecnológicos en más de 180 países.</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Empresas tecnológicas y startups"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a empresas de cualquier sector tecnológico.</small></span></button></li></ul>
+  </div>
+</dialog>
+<dialog class="agd" id="agd-adm" aria-labelledby="agd-adm-t" style="--ag:#D9344F">
+  <div class="agd__in">
+    <header class="agd__head">
+      <span class="agd__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6"/></svg></span>
+      <div><p class="agd__k">Red de enlace · Ecosistema WAIQ</p><h3 id="agd-adm-t">Administraciones públicas</h3></div>
+      <button class="agd__x" type="button" data-close aria-label="Cerrar">✕</button>
+    </header>
+    <p class="agd__role">Receptoras de policy briefs y guías; colaboran en el piloto de identidad descentralizada y son referentes regulatorios para el AI Act.</p>
+    <p class="agd__h">2 entidades en la red</p>
+    <ul class="agd__logos"><li class="lc"><a href="https://www.madrimasd.org" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--mid"><img src="assets/partners/madrimasd.png" alt="Logotipo de Fundación madri+d" loading="lazy"></span><span class="lc__t"><b>Fundación madri+d</b><small>Conocimiento e innovación de la Comunidad de Madrid</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.comunidad.madrid/inversion/estrategia-s3/instrumentos" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/logos/comunidad-madrid.webp" alt="Logotipo de Clústeres de la Comunidad de Madrid" loading="lazy"></span><span class="lc__t"><b>Clústeres de la Comunidad de Madrid</b><small>Blockchain, IA, IoT y transformación digital</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Administraciones públicas"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a ayuntamientos, agencias y organismos públicos.</small></span></button></li></ul>
+  </div>
+</dialog>
+<dialog class="agd" id="agd-red" aria-labelledby="agd-red-t" style="--ag:#1E9CC2">
+  <div class="agd__in">
+    <header class="agd__head">
+      <span class="agd__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+      <div><p class="agd__k">Red de enlace · Ecosistema WAIQ</p><h3 id="agd-red-t">Red WAIQ y consejo de expertos</h3></div>
+      <button class="agd__x" type="button" data-close aria-label="Cerrar">✕</button>
+    </header>
+    <p class="agd__role">Ponentes expertos de reconocido prestigio que conectan Madrid con los hubs europeos y globales en IA, Web3 y cuántica y co-diseñan los contenidos formativos.</p>
+    <p class="agd__h">Consejo de expertos</p>
+    <ul class="agd__logos"><li class="lc lc--person"><a href="https://www.linkedin.com/search/results/people/?keywords=Luis%20Ignacio%20Vicente%20del%20Olmo" target="_blank" rel="noopener"><span class="lc__logo lc__logo--photo"><img src="assets/people/luis-ignacio-vicente.png" alt="Fotografía de Luis Ignacio Vicente del Olmo" loading="lazy"></span><span class="lc__t"><b>Luis Ignacio Vicente del Olmo</b><small>Consejo de expertos · Estrategia e innovación, estratega en propiedad industrial · PONS IP</small></span><span class="lc__go lc__go--in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"/></svg>Ver perfil en LinkedIn</span></a></li><li class="lc lc--person"><a href="https://www.linkedin.com/search/results/people/?keywords=Ana%20Bofill" target="_blank" rel="noopener"><span class="lc__logo lc__logo--photo"><img src="assets/people/ana-bofill.png" alt="Fotografía de Ana Bofill" loading="lazy"></span><span class="lc__t"><b>Ana Bofill</b><small>Consejo de expertos · Asesora estratégica en tecnologías cuánticas, estrategia de crecimiento y relación con inversores · Ingeniera industrial del Estado</small></span><span class="lc__go lc__go--in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"/></svg>Ver perfil en LinkedIn</span></a></li><li class="lc lc--person"><a href="https://www.linkedin.com/search/results/people/?keywords=Erika%20Jim%C3%A9nez%20Leube" target="_blank" rel="noopener"><span class="lc__logo lc__logo--photo"><img src="assets/people/erika-jimenez-leube.png" alt="Fotografía de Erika Jiménez Leube" loading="lazy"></span><span class="lc__t"><b>Erika Jiménez Leube</b><small>Consejo de expertos · Asesora jurídica internacional: legal, cumplimiento y propiedad intelectual, litigación, tecnología, datos e innovación · Profesora y directora académica</small></span><span class="lc__go lc__go--in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"/></svg>Ver perfil en LinkedIn</span></a></li><li class="lc lc--person"><a href="https://www.linkedin.com/search/results/people/?keywords=Antonio%20Serrano%20Acitores" target="_blank" rel="noopener"><span class="lc__logo lc__logo--photo"><img src="assets/people/antonio-serrano-acitores.png" alt="Fotografía de Antonio Serrano Acitores" loading="lazy"></span><span class="lc__t"><b>Antonio Serrano Acitores</b><small>Consejo de expertos · Codirector de la Cátedra Telefónica de Algorética, Derecho Digital y Gobernanza de la IA · Vicedecano en la Universidad Rey Juan Carlos</small></span><span class="lc__go lc__go--in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"/></svg>Ver perfil en LinkedIn</span></a></li><li class="lc lc--join"><button type="button" data-join="Red WAIQ y consejo de expertos"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Únete al consejo</b><small>Abierta a expertos y hubs internacionales. Propón tu candidatura.</small></span></button></li></ul>
+  </div>
+</dialog>
+<dialog class="agd" id="agd-inv" aria-labelledby="agd-inv-t" style="--ag:#2F9E6A">
+  <div class="agd__in">
+    <header class="agd__head">
+      <span class="agd__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+      <div><p class="agd__k">Red de enlace · Ecosistema WAIQ</p><h3 id="agd-inv-t">Inversores, aceleradoras y financiación</h3></div>
+      <button class="agd__x" type="button" data-close aria-label="Cerrar">✕</button>
+    </header>
+    <p class="agd__role">Conectan con startups en jornadas y eventos de demostración y son potenciales beneficiarios de los informes de vigilancia tecnológica.</p>
+    <p class="agd__h">1 entidad en la red</p>
+    <ul class="agd__logos"><li class="lc"><a href="https://www.zabala.eu" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/zabala.svg" alt="Logotipo de Zabala Innovation" loading="lazy"></span><span class="lc__t"><b>Zabala Innovation</b><small>Innovación, financiación y fondos europeos</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://bluzec.com" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#0E1B2E"><img src="assets/partners/bluzec.png" alt="Logotipo de Bluzec" loading="lazy"></span><span class="lc__t"><b>Bluzec</b><small>Fondo y venture builder en cuántica e IA: convierte propiedad intelectual, investigación y talento en empresas escalables</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Inversores, aceleradoras y financiación"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a fondos de inversión, business angels y aceleradoras.</small></span></button></li></ul>
+  </div>
+</dialog>
+<dialog class="agd" id="agd-par" aria-labelledby="agd-par-t" style="--ag:#DB7A2C">
+  <div class="agd__in">
+    <header class="agd__head">
+      <span class="agd__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></span>
+      <div><p class="agd__k">Red de enlace · Ecosistema WAIQ</p><h3 id="agd-par-t">Parques científicos y tecnológicos y centros tecnológicos</h3></div>
+      <button class="agd__x" type="button" data-close aria-label="Cerrar">✕</button>
+    </header>
+    <p class="agd__role">Infraestructuras de I+D y transferencia: acercan la tecnología a las empresas y acogen pilotos, demostraciones y jornadas.</p>
+    <p class="agd__h">1 entidad en la red</p>
+    <ul class="agd__logos"><li class="lc"><a href="https://fedit.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fedit.png" alt="Logotipo de FEDIT" loading="lazy"></span><span class="lc__t"><b>FEDIT</b><small>Federación Española de Centros Tecnológicos</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Parques científicos y tecnológicos y centros tecnológicos"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a parques científicos y tecnológicos y centros tecnológicos.</small></span></button></li></ul>
+  </div>
+</dialog>
+<dialog class="agd" id="agd-aso" aria-labelledby="agd-aso-t" style="--ag:#B8892A">
+  <div class="agd__in">
+    <header class="agd__head">
+      <span class="agd__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></span>
+      <div><p class="agd__k">Red de enlace · Ecosistema WAIQ</p><h3 id="agd-aso-t">Asociaciones, instituciones y fundaciones</h3></div>
+      <button class="agd__x" type="button" data-close aria-label="Cerrar">✕</button>
+    </header>
+    <p class="agd__role">Amplifican el alcance entre empresas y profesionales: canal de difusión de guías, seminarios y jornadas en el tejido empresarial madrileño.</p>
+    <p class="agd__h">8 entidades en la red</p>
+    <ul class="agd__logos"><li class="lc"><a href="https://www.fundacionpons.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-pons.png" alt="Logotipo de Fundación PONS" loading="lazy"></span><span class="lc__t"><b>Fundación PONS</b><small>Sede de Territorio WAIQ</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.coiim.es" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/coiim.svg" alt="Logotipo de Colegio Oficial de Ingenieros Industriales de Madrid" loading="lazy"></span><span class="lc__t"><b>Colegio Oficial de Ingenieros Industriales de Madrid</b><small>Colegio profesional</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundaciontelefonica.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-telefonica.svg" alt="Logotipo de Fundación Telefónica" loading="lazy"></span><span class="lc__t"><b>Fundación Telefónica</b><small>Fundación</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundacionbankinter.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-bankinter.png" alt="Logotipo de Fundación Bankinter" loading="lazy"></span><span class="lc__t"><b>Fundación Bankinter</b><small>Fundación de la Innovación Bankinter</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><div><span class="lc__logo has-img"><img src="assets/partners/asti.png" alt="Logotipo de ASTI Talent &amp; Tech Foundation" loading="lazy"></span><span class="lc__t"><b>ASTI Talent &amp; Tech Foundation</b><small>Fundación ASTI: talento y tecnología, robótica e industria 4.0</small></span></div></li><li class="lc"><a href="https://www.camaramadrid.es" target="_blank" rel="noopener"><span class="lc__logo"><span class="lc__wm"><i>CC</i><span>Cámara de Comercio de Madrid</span></span></span><span class="lc__t"><b>Cámara de Comercio de Madrid</b><small>Institución</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://madridforoempresarial.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#102D8B"><img src="assets/partners/madrid-foro.png" alt="Logotipo de Madrid Foro Empresarial" loading="lazy"></span><span class="lc__t"><b>Madrid Foro Empresarial</b><small>Asociación empresarial</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.digitales.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#26254C"><img src="assets/partners/digitales.png" alt="Logotipo de DigitalES" loading="lazy"></span><span class="lc__t"><b>DigitalES</b><small>Asociación Española para la Digitalización · DigitalES Quantum</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Asociaciones, instituciones y fundaciones"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a colegios profesionales, asociaciones y fundaciones.</small></span></button></li></ul>
+  </div>
+</dialog>
+<div class="aid" id="aid" data-webhook="" data-formato="json" data-campana="territorio-waiq" hidden role="dialog" aria-modal="true" aria-labelledby="aid-title">
+  <header class="aid__top">
+    <div class="aid__brand">
+      <svg class="aid__logo" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="2"><ellipse cx="20" cy="20" rx="17" ry="7" stroke="#4CC3E6"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="#A190FF" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="#FF6275" transform="rotate(-60 20 20)"/></g><circle cx="20" cy="20" r="3" fill="#EEF1F6"/></svg>
+      <span><small>Territorio WAIQ · Piloto 01 · IA</small><b>Evaluación ética para el AI Act</b></span>
+    </div>
+    <button class="aid__x" id="aid-x" type="button"><span>Volver a la web</span> <span aria-hidden="true">✕</span></button>
+  </header>
+  <div class="aid__bar" aria-hidden="true"><div id="barra"></div></div>
+
+  <div class="aid__scroll" id="aid-scroll">
+    <!-- PORTADA -->
+    <section class="aid-hero" id="portada">
+      <div class="aid-hero__in">
+        <div>
+          <span class="label">Piloto 01 · Autodiagnóstico de IA</span>
+          <h2 id="aid-title">¿Usa tu empresa la IA con las garantías que ya exige Europa?</h2>
+          <p>Las empresas y los centros de investigación de la Comunidad de Madrid ya usan la IA para atender a clientes, programar, analizar datos o crear contenidos. El Reglamento europeo de IA (AI Act) fija obligaciones según el riesgo de cada sistema, y los clientes empiezan a preguntar cómo se usa la IA en lo que reciben.</p>
+          <p>Esta herramienta responde a dos preguntas: <b>dónde queda tu sistema de IA en el Reglamento</b> y <b>qué madurez tiene tu organización para usar la IA con control</b>. No hace falta conocimiento técnico ni jurídico: cada pregunta se explica con ejemplos y, si dudas, puedes marcar «No estoy seguro».</p>
+          <div class="aid-datos">
+            <div><b>7</b>bloques de preguntas</div>
+            <div><b>15 min</b>de dedicación</div>
+            <div><b>PDF</b>informe al terminar</div>
+          </div>
+          <div class="aid-hero__go">
+            <button class="btn aid-btn" id="btnEmpezar" type="button">Empezar la evaluación</button>
+            <button class="btn btn--line" id="btnRetomar" type="button" hidden>Retomar donde lo dejé</button>
+          </div>
+          <p class="aid-priv">Tus respuestas se guardan solo en este navegador. No se envía nada.</p>
+        </div>
+        <div class="aid-pir" aria-label="Niveles de riesgo del Reglamento de IA">
+          <div class="nivel n0">Prohibido<small>art. 5</small></div>
+          <div class="nivel n1">Alto riesgo<small>Anexos I y III</small></div>
+          <div class="nivel n2">Riesgo limitado<small>transparencia, art. 50</small></div>
+          <div class="nivel n3">Riesgo mínimo<small>buenas prácticas voluntarias</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASISTENTE -->
+    <div class="aid-app" id="app">
+      <aside class="aid-rail no-print">
+        <ol id="rail">
+          <li data-p="1">Tu sistema</li>
+          <li data-p="2">Tu papel</li>
+          <li data-p="3">Usos prohibidos</li>
+          <li data-p="4">Productos regulados</li>
+          <li data-p="5">Decisiones sobre personas</li>
+          <li data-p="6">Transparencia</li>
+          <li data-p="7">Tu organización</li>
+          <li data-p="8">Resultado</li>
+        </ol>
+        <p class="aid-guard">Tus respuestas se guardan solo en este navegador.</p>
+      </aside>
+
+      <main class="aid-main">
+      <!-- 1 -->
+      <section class="paso" id="paso1">
+        <span class="paso__n">Bloque 1 de 7</span>
+        <h3>Tu sistema, en pocas palabras</h3>
+        <p class="intro">Empecemos por lo básico: qué hace el sistema, quién lo usa y con qué piezas está construido.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Las piezas con las que está montado el sistema no cambian su nivel de riesgo, pero sí determinan quién responde de qué, qué contratos conviene revisar y qué activos de tu empresa merece la pena proteger.</p></details>
+        <div class="dos">
+          <div class="campo"><label for="fEmpresa">Empresa o entidad</label><input id="fEmpresa" autocomplete="organization" placeholder="Razón social"></div>
+          <div class="campo"><label for="fSistema">Nombre del sistema o proyecto</label><input id="fSistema" placeholder="P. ej.: asistente de atención al cliente"></div>
+        </div>
+        <div class="campo"><label for="qDesc">¿Qué hace el sistema y para quién?</label>
+          <textarea id="qDesc" placeholder="Cuéntalo como se lo contarías a un cliente. P. ej.: «Responde las consultas de nuestros clientes en la web a partir de nuestros manuales de producto»."></textarea></div>
+        <div class="campo"><label for="qUsuarios">¿Quién lo utiliza?</label>
+          <select id="qUsuarios"><option value="">Elige una opción</option><option>Solo personal interno</option><option>Clientes y usuarios profesionales</option><option>Público general</option></select></div>
+        <h4>¿Cómo está construido? Marca todo lo que aplique</h4>
+        <label class="op"><input type="checkbox" id="qArqAPI"><span>Usa por dentro modelos de otras empresas (ChatGPT, Claude, Gemini…)<em>La aplicación envía las consultas a uno de estos modelos y muestra la respuesta con su diseño. Es el caso más habitual.</em></span></label>
+        <label class="op"><input type="checkbox" id="qArqRAG"><span>Consulta documentación propia de la empresa para responder<em>Manuales, contratos, fichas de producto o bases de datos internas.</em></span></label>
+        <label class="op"><input type="checkbox" id="qArqPrompt"><span>Lleva instrucciones propias que definen su comportamiento<em>Reglas del tipo «responde siempre como agente de nuestra marca» o «no des nunca consejo médico».</em></span></label>
+        <label class="op"><input type="checkbox" id="qArqFT"><span>Tu equipo técnico ha reentrenado o ajustado un modelo de terceros con datos propios<em>No es lo mismo que darle documentos para consultar: aquí se modifica el modelo. Si dudas, pregunta a tu equipo técnico si han hecho «fine-tuning».</em></span></label>
+        <label class="op"><input type="checkbox" id="qArqProp"><span>Habéis desarrollado un modelo propio desde cero<em>Poco frecuente: requiere un equipo de ciencia de datos y entrenar con grandes volúmenes de datos.</em></span></label>
+        <label class="op neutra"><input type="checkbox" id="qArqNS"><span>No lo sé</span></label>
+        <p class="error" id="err1" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ir="0">Volver al inicio</button><button class="btn aid-btn" type="button" data-sig="1">Continuar</button></div>
+      </section>
+
+      <!-- 2 -->
+      <section class="paso" id="paso2">
+        <span class="paso__n">Bloque 2 de 7</span>
+        <h3>¿Qué papel juega tu empresa?</h3>
+        <p class="intro">El Reglamento no pregunta solo qué hace el sistema, sino quién lo ha creado, quién lo ofrece y quién lo usa. Elige la opción que mejor describa tu caso.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Quien crea u ofrece el sistema («proveedor») asume las obligaciones más exigentes; quien lo usa en su negocio («responsable del despliegue») tiene otras más ligeras. Dos matices importantes: usarlo solo dentro de la empresa ya cuenta como ponerlo en servicio, y vender con tu marca una tecnología ajena te convierte en proveedor aunque no hayas programado nada.</p></details>
+        <label class="op"><input type="radio" name="qRol" value="Proveedor"><span>Lo hemos desarrollado (o encargado) y lo ofrecemos o usamos bajo nuestro nombre o marca<em>Lo venden nuestros comerciales, o nuestra plantilla lo usa como herramienta propia de la casa.</em></span></label>
+        <label class="op"><input type="radio" name="qRol" value="Responsable del despliegue"><span>Usamos en nuestro negocio un sistema contratado a otra empresa<em>Un software de recursos humanos con IA, un chatbot de un proveedor, una herramienta de mercado usada tal cual.</em></span></label>
+        <label class="op"><input type="radio" name="qRol" value="Importador / distribuidor"><span>Importamos o revendemos el sistema de otra empresa, sin modificarlo y con su marca<em>Distribuimos en España el software de un fabricante extranjero.</em></span></label>
+        <label class="op neutra"><input type="radio" name="qRol" value=""><span>No lo tengo claro</span></label>
+        <div class="subbloque">
+          <label class="op"><input type="checkbox" id="qArt25"><span>Además, hemos modificado a fondo un sistema ajeno, le hemos dado un uso distinto del previsto o lo vendemos con nuestra marca<em>Compramos un chatbot genérico y lo comercializamos como «Asistente MiEmpresa», o usamos una herramienta de análisis de texto para puntuar candidatos.</em></span></label>
+        </div>
+        <p class="error" id="err2" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="2">Atrás</button><button class="btn aid-btn" type="button" data-sig="2">Continuar</button></div>
+      </section>
+
+      <!-- 3 -->
+      <section class="paso" id="paso3">
+        <span class="paso__n">Bloque 3 de 7</span>
+        <h3>Usos prohibidos</h3>
+        <p class="intro">El Reglamento prohíbe nueve usos concretos de la IA: ocho desde febrero de 2025 y uno más desde el 2 de diciembre de 2026. Son casos poco frecuentes, pero conviene descartarlos siempre. ¿Hace tu sistema alguna de estas cosas?</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Si apareciera alguno de estos usos no hablaríamos de adaptación, sino de revisarlo con prioridad. Ante la duda, márcalo: es mejor revisar un falso positivo que pasar algo por alto.</p></details>
+        <label class="op"><input type="checkbox" class="qProh"><span>Influye en las decisiones de las personas con técnicas ocultas o engañosas que pueden perjudicarlas<em>Mecanismos que empujan a comprar o decidir sin que la persona sea consciente.</em></span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Se aprovecha de la edad, discapacidad o situación económica de las personas<em>Sistemas dirigidos a mayores o menores que condicionan sus decisiones aprovechando su vulnerabilidad.</em></span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Puntúa a las personas por su comportamiento general y las trata peor por ello<em>Negar un servicio por conductas que no tienen relación con ese servicio.</em></span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Predice si una persona cometerá un delito solo a partir de su perfil o personalidad</span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Crea bases de datos de caras descargando imágenes de internet o de cámaras de forma masiva</span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Detecta emociones de empleados, candidatos o estudiantes<em>Analizar la cara o la voz en videollamadas para medir el ánimo o la motivación de la plantilla (salvo motivos médicos o de seguridad).</em></span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Deduce de rasgos físicos la raza, ideas políticas, religión, afiliación sindical u orientación sexual</span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Identifica a personas en tiempo real en espacios públicos con fines policiales</span></label>
+        <label class="op"><input type="checkbox" class="qProh"><span>Genera, o puede generar, imágenes o vídeos íntimos de personas reales sin su consentimiento, o material de abuso sexual infantil<em>Alcanza también a herramientas de imagen o vídeo no diseñadas para ello si ese resultado es razonablemente previsible. Prohibido desde el 2 de diciembre de 2026.</em></span></label>
+        <div class="sep"></div>
+        <label class="op neutra"><input type="checkbox" id="qProhNinguna"><span>Ninguna de estas</span></label>
+        <label class="op neutra"><input type="checkbox" id="qProhNS"><span>No estoy seguro</span></label>
+        <p class="error" id="err3" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="3">Atrás</button><button class="btn aid-btn" type="button" data-sig="3">Continuar</button></div>
+      </section>
+
+      <!-- 4 -->
+      <section class="paso" id="paso4">
+        <span class="paso__n">Bloque 4 de 7</span>
+        <h3>¿Forma parte de un producto regulado?</h3>
+        <p class="intro">Si la IA cumple una función de seguridad en un producto físico que ya pasa controles europeos, hereda la categoría de alto riesgo. Si tu sistema es software de gestión, atención al cliente u oficina, este bloque normalmente no te aplica.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>El Anexo I del Reglamento es una lista cerrada de productos. En los del primer grupo el Reglamento se aplica directamente; en los del segundo (transporte y, desde la reforma de julio de 2026, maquinaria) sus exigencias llegarán a través de la normativa propia de cada sector. Además, solo cuenta la IA que cumple una función de seguridad: no la que se limita a ayudar al usuario, optimizar el rendimiento, mejorar la eficiencia, automatizar tareas, aportar comodidad o hacer control de calidad.</p></details>
+        <label class="op"><input type="checkbox" id="qAnexo1"><span>Sanidad y otros productos industriales: la IA cumple una función de seguridad (o es el producto mismo) y el producto requiere certificación por un tercero<em>Productos sanitarios, diagnóstico in vitro, juguetes, ascensores, embarcaciones de recreo, equipos ATEX, radioeléctricos o a presión, teleféricos, EPI o aparatos de gas. Por ejemplo: el software que interpreta imágenes en un dispositivo de diagnóstico médico.</em></span></label>
+        <label class="op"><input type="checkbox" id="qAnexo1B"><span>Maquinaria y transporte: la IA cumple una función de seguridad en máquinas, vehículos, aeronaves, trenes o equipos marinos<em>Máquinas (Reglamento 2023/1230), vehículos de motor, de dos o tres ruedas, agrícolas y forestales, aviación civil, equipos marinos o sistemas ferroviarios. Por ejemplo: la visión artificial que detiene una máquina al detectar una mano.</em></span></label>
+        <div class="campo campo--mt"><label for="qProdReg">Si has marcado alguna, ¿de qué producto se trata? (opcional)</label><input id="qProdReg" placeholder="P. ej.: módulo de visión de una cortadora industrial"></div>
+        <div class="sep"></div>
+        <label class="op neutra"><input type="checkbox" id="qA1Ninguna"><span>No, no forma parte de ninguno de estos productos</span></label>
+        <label class="op neutra"><input type="checkbox" id="qA1NoSeg"><span>Va en uno de estos productos, pero no cumple una función de seguridad<em>Solo asiste al usuario, optimiza el rendimiento, automatiza o hace control de calidad.</em></span></label>
+        <label class="op neutra"><input type="checkbox" id="qA1NS"><span>No estoy seguro</span></label>
+        <p class="error" id="err4" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="4">Atrás</button><button class="btn aid-btn" type="button" data-sig="4">Continuar</button></div>
+      </section>
+
+      <!-- 5 -->
+      <section class="paso" id="paso5">
+        <span class="paso__n">Bloque 5 de 7</span>
+        <h3>¿Influye en decisiones importantes sobre personas?</h3>
+        <p class="intro">Europa considera de alto riesgo la IA que interviene en quién consigue un empleo, un crédito, una plaza o una prestación. La pregunta no es si usas IA en ese departamento, sino si el sistema decide o influye sobre personas concretas.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Un asistente que ayuda a recursos humanos a redactar ofertas de empleo no es de alto riesgo; uno que puntúa o filtra candidaturas, sí. Es el criterio que con más frecuencia sitúa a una empresa en la categoría de alto riesgo sin que lo sepa.</p></details>
+        <label class="op"><input type="checkbox" class="qA3"><span>Biometría: identifica a personas a distancia, las clasifica por rasgos sensibles o reconoce sus emociones<em>Control de acceso por reconocimiento facial.</em></span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Infraestructuras críticas: interviene en la seguridad del tráfico o de los suministros de agua, gas, calefacción, electricidad o redes digitales</span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Educación: decide admisiones, evalúa resultados o vigila exámenes<em>Corrección automática que determina la nota, o software antifraude en exámenes en línea.</em></span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Empleo: filtra candidaturas o influye en contrataciones, ascensos, despidos, reparto de tareas o evaluación de la plantilla<em>Un sistema que ordena o descarta currículos, o que evalúa el desempeño para decidir promociones.</em></span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Servicios esenciales: evalúa la solvencia para un crédito, fija precios de seguros de vida o salud, o decide sobre prestaciones públicas<em>Un modelo que decide si se concede un préstamo.</em></span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Actuación policial</span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Migración, asilo o control de fronteras</span></label>
+        <label class="op"><input type="checkbox" class="qA3"><span>Justicia o procesos electorales</span></label>
+        <div class="sep"></div>
+        <label class="op neutra"><input type="checkbox" id="qA3Ninguna"><span>Ninguno de estos ámbitos</span></label>
+        <label class="op neutra"><input type="checkbox" id="qA3NS"><span>No estoy seguro</span></label>
+
+        <div class="subbloque" id="bloqueExc" hidden>
+          <h4>Una precisión sobre el ámbito que has marcado</h4>
+          <p class="intro">Operar en un ámbito sensible no siempre significa alto riesgo: si el sistema solo hace tareas auxiliares y la decisión sigue siendo de una persona, podría quedar fuera. ¿Alguna de estas frases describe lo que hace?</p>
+          <label class="op"><input type="checkbox" class="qExc"><span>Hace una tarea administrativa concreta y acotada<em>Clasifica expedientes por tipo, convierte documentos, detecta duplicados.</em></span></label>
+          <label class="op"><input type="checkbox" class="qExc"><span>Mejora algo que ya ha hecho antes una persona<em>Pule la redacción de un informe ya escrito.</em></span></label>
+          <label class="op"><input type="checkbox" class="qExc"><span>Avisa de desviaciones para que una persona las revise, sin sustituir su criterio</span></label>
+          <label class="op"><input type="checkbox" class="qExc"><span>Prepara la información que después valorará una persona<em>Agrupa y resume la documentación que examinará un comité.</em></span></label>
+          <label class="op"><input type="checkbox" id="qPerfiles"><span>El sistema puntúa, clasifica o predice características o comportamientos de personas concretas a partir de sus datos<em>Si marcas esta casilla, la excepción no es posible en ningún caso.</em></span></label>
+        </div>
+        <p class="error" id="err5" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="5">Atrás</button><button class="btn aid-btn" type="button" data-sig="5">Continuar</button></div>
+      </section>
+
+      <!-- 6 -->
+      <section class="paso" id="paso6">
+        <span class="paso__n">Bloque 6 de 7</span>
+        <h3>Transparencia con las personas</h3>
+        <p class="intro">Desde el 2 de agosto de 2026, si un sistema conversa con personas o genera contenido hay que decirlo, sea cual sea su nivel de riesgo. ¿Hace tu sistema alguna de estas cosas?</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>Son las obligaciones más visibles del Reglamento: cualquiera puede comprobarlas con solo abrir la aplicación o ver un contenido. Afectan a la gran mayoría de chatbots, asistentes y herramientas de IA generativa. El único margen adicional es técnico: los sistemas ya comercializados antes de agosto de 2026 tienen hasta el 2 de diciembre de 2026 para implantar el marcado de contenidos.</p></details>
+        <label class="op"><input type="checkbox" class="qT50"><span>Conversa directamente con personas<em>El asistente de la web que responde a clientes, un agente telefónico, un chatbot interno.</em></span></label>
+        <label class="op"><input type="checkbox" class="qT50"><span>Genera textos, imágenes, audio o vídeo<em>Redacta publicaciones, crea imágenes para catálogos, genera locuciones.</em></span></label>
+        <label class="op"><input type="checkbox" class="qT50"><span>Crea o altera imágenes, voces o vídeos de personas reales, o publica textos informativos sin revisión humana</span></label>
+        <label class="op"><input type="checkbox" class="qT50"><span>Reconoce emociones o clasifica a personas por sus rasgos físicos</span></label>
+        <div class="subbloque">
+          <label class="op"><input type="checkbox" id="qGPAI"><span>Ofrecemos a otras empresas el propio modelo de IA para que construyan sobre él<em>Solo si tu empresa pone a disposición de terceros el modelo en sí, como hacen OpenAI o Anthropic. Usar esos modelos por dentro no es esto.</em></span></label>
+        </div>
+        <div class="sep"></div>
+        <label class="op neutra"><input type="checkbox" id="qT50Ninguna"><span>Ninguna de estas</span></label>
+        <p class="error" id="err6" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="6">Atrás</button><button class="btn aid-btn" type="button" data-sig="6">Continuar</button></div>
+      </section>
+
+      <!-- 7 GOBERNANZA -->
+      <section class="paso" id="paso7">
+        <span class="paso__n">Bloque 7 de 7</span>
+        <h3>¿Cómo gestiona tu organización la IA?</h3>
+        <p class="intro">El Reglamento se ocupa de cada sistema, pero el control de la IA se decide a nivel de organización. Estas doce preguntas repasan las medidas que distinguen a las empresas que usan la IA con garantías. Responde con sinceridad: el resultado solo lo ves tú.</p>
+        <details class="porque"><summary>¿Por qué lo preguntamos?</summary><p>La mayoría de las empresas no tiene sistemas de alto riesgo, pero sí usa la IA a diario con información confidencial, código y contenidos que llevan su firma y que querrá proteger. Las medidas de gobernanza son las que permiten demostrar a un cliente, a un inversor o a una autoridad que ese uso está bajo control. Seguimos la metodología de PONS IP: cumplimiento, gobernanza y protección de activos.</p></details>
+        <div id="gqs"></div>
+        <p class="error" id="err7" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ant="7">Atrás</button><button class="btn aid-btn" type="button" data-sig="7">Ver mi resultado</button></div>
+      </section>
+
+      <!-- DATOS (solo si IT configura data-webhook) -->
+      <section class="paso" id="pasoD">
+        <span class="paso__n">Último paso</span>
+        <h3>Tu resultado está listo</h3>
+        <p class="intro">Dinos a quién lo entregamos. Verás el resultado en pantalla y podrás descargarlo en PDF. El equipo de PONS IP lo revisará y solo te contactará si lo pides.</p>
+        <div class="dos">
+          <div class="campo"><label for="lNombre">Nombre y apellidos</label><input id="lNombre" autocomplete="name"></div>
+          <div class="campo"><label for="lEmpresa">Empresa o entidad</label><input id="lEmpresa" autocomplete="organization"></div>
+          <div class="campo"><label for="lEmail">Correo electrónico profesional</label><input id="lEmail" type="email" autocomplete="email" inputmode="email"></div>
+          <div class="campo"><label for="lTel">Teléfono (opcional)</label><input id="lTel" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <label class="op"><input type="checkbox" id="lConsent"><span>He leído la <a id="lPriv" href="#privacidad" data-legal="privacidad">política de privacidad</a> y acepto que mis datos se traten para entregarme el resultado de esta evaluación y hacer su seguimiento.</span></label>
+        <label class="op"><input type="checkbox" id="lContacto"><span>Quiero que un consultor me contacte para comentar el resultado.</span></label>
+        <p class="nota-campo">Responsable: PONS IP, como Entidad de Enlace de la Innovación Tecnológica de la Comunidad de Madrid. Finalidad: entrega del resultado y seguimiento. Puedes ejercer tus derechos en la dirección indicada en la política de privacidad. [TEXTO PENDIENTE DE VALIDACIÓN POR LEGAL]</p>
+        <p class="error" id="errD" role="alert"></p>
+        <div class="nav"><button class="btn btn--line" type="button" data-ir="7">Atrás</button><button class="btn aid-btn" type="button" id="btnLead">Ver mi resultado</button></div>
+      </section>
+
+      <!-- 8 RESULTADO -->
+      <section class="paso" id="paso8">
+        <div class="impr-cab"><b>Territorio WAIQ · Evaluación ética para el AI Act</b><span id="imprDatos"></span></div>
+        <div class="res-cab">
+          <div>
+            <div class="res-etq" id="resEtq">Resultado de la evaluación</div>
+            <div id="resProv"></div>
+            <h3 class="res-clas" id="resClas" tabindex="-1"></h3>
+            <p class="res-just" id="resJust"></p>
+            <p class="res-rol" id="resRol"></p>
+          </div>
+          <div class="aid-pir aid-pir--res" id="pirRes">
+            <div class="nivel n0">Prohibido</div>
+            <div class="nivel n1">Alto riesgo</div>
+            <div class="nivel n2">Riesgo limitado</div>
+            <div class="nivel n3">Riesgo mínimo</div>
+          </div>
+        </div>
+
+        <div class="bloque-res"><h4>Madurez de la gobernanza de la IA en tu organización</h4>
+          <div class="gob-cab"><div class="gob-nivel" id="gobNivel"></div><p class="gob-txt" id="gobTxt"></p></div>
+          <div class="gob-pilares" id="gobPilares"></div>
+          <div id="gobGaps"></div>
+        </div>
+        <div class="bloque-res"><h4>Qué te exige ya el Reglamento, y qué llegará</h4><div id="resOblig"></div></div>
+        <div class="bloque-res" id="wrapPuntos"><h4>Aspectos que conviene revisar</h4><div id="resPuntos"></div></div>
+        <div class="bloque-res"><h4>Cómo te ayuda Territorio WAIQ</h4>
+          <p class="metodo">Trabajamos con la metodología de PONS IP, que aborda la IA desde tres frentes. Según tus respuestas, estos son los temas que conviene trabajar. Puedes hacerlo sin coste en el programa, con la <b>plataforma de asesoramiento</b>, las <b>mentorías</b> y los <b>informes</b>.</p>
+          <div class="servicios" id="resServ"></div>
+        </div>
+
+        <div class="cta-final">
+          <div><b>Hablemos de tu caso</b><p>Este resultado es un punto de partida. En una mentoría revisamos tus respuestas, confirmamos la clasificación y te proponemos una hoja de ruta para tu sistema.</p></div>
+          <button class="btn aid-btn" id="btnContacto" type="button">Solicitar asesoramiento</button>
+        </div>
+
+        <div class="nav nav--res no-print">
+          <button class="btn btn--line" type="button" data-ir="7">Revisar respuestas</button>
+          <div class="acciones">
+            <button class="btn btn--line" id="btnJson" type="button">Guardar respuestas (.json)</button>
+            <button class="btn btn--line" id="btnReiniciar" type="button">Empezar de nuevo</button>
+            <button class="btn aid-btn" id="btnPdf" type="button">Descargar informe (PDF)</button>
+          </div>
+        </div>
+        <p class="aviso">Este documento no es un dictamen ni una opinión jurídica sobre la calificación formal del sistema conforme al Reglamento (UE) 2024/1689 ni sobre las obligaciones que de ello derivan. Es un resultado orientativo, elaborado automáticamente a partir de las respuestas facilitadas por el propio usuario, que debe revisar y confirmar un profesional. Puede no ajustarse a la realidad si cambian la finalidad o el funcionamiento del sistema analizado, o la normativa aplicable.</p>
+
+        <div class="resumen-resp">
+          <h4>Anexo · Respuestas facilitadas</h4>
+          <table><thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead><tbody id="tablaResp"></tbody></table>
+        </div>
+      </section>
+      </main>
+    </div>
+  </div>
+  <div class="aid-toast" id="aid-toast" role="status"></div>
+</div>
+
+<script src="js/events.js?v=4" defer></script>
+<script src="js/site.js?v=20" defer></script>
+<script src="js/did.js?v=1" defer></script>
+<script src="js/aid.js?v=10" defer></script>
+<script type="module" src="js/hero3d.js?v=10"></script>
+</body>
+</html>
