@@ -1916,3 +1916,5 @@ html.aid-open, html.aid-open body { overflow: hidden; }
 /* v27 · filtro de tecnología solo en Networking */
 .yrs-bar--tech { margin-top: -6px; }
 @media (max-width: 600px) { .yrs-bar--tech .focus { display: flex; flex: 1 1 auto; } .yrs-bar--tech .focus button { flex: 1 1 0; justify-content: center; padding: 0 6px; } }
+#tecnologias .yrs-bar--tech { margin: 0 0 24px; }
+@media (max-width: 600px) { .yrs-bar--tech { flex-wrap: wrap; gap: 8px; } .yrs-bar--tech > span { flex: 1 1 100%; } .yrs-bar--tech .focus { flex: 1 1 100%; } .yrs-bar--tech .focus button { gap: 5px; font-size: 13px; } }
