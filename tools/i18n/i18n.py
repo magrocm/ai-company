@@ -221,6 +221,7 @@ def run(build):
     # Text inside decorative SVGs (not extracted)
     for a, b in SVG_TEXT.items():
         en_html = en_html.replace('>%s</text>' % a, '>%s</text>' % b)
+    en_html = en_html.replace('<span class="hm-leg__ia">IA</span>', '<span class="hm-leg__ia">AI</span>')
     # One address for both languages: the English page is served from site/en/ but, before
     # anything else loads, it moves the address bar back to the site root (history.replaceState).
     # From then on relative URLs resolve against the root, so paths stay as in the Spanish page.

@@ -2113,3 +2113,10 @@ a.ev-vid:hover span { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 600px) { .bar .lang { margin-left: auto; } .bar .menu-btn { margin-left: 8px; } }
 @media (min-width: 1361px) and (max-width: 1540px) { .bar .bar__in { gap: 18px; } .bar .nav { gap: 15px; } .bar .lang { margin-left: 0; } }
 @media (min-width: 761px) { html[lang="en"] .hero-h--new { max-width: 16ch; } }
+/* v36 · orbits centred on Madrid, with their legend (owner's model) */
+.hm-leg { display: flex; justify-content: center; gap: 28px; margin: 34px 0 0; font-size: 14px; font-weight: 500; color: rgba(238,241,246,.86); }
+.hm-leg span { display: inline-flex; align-items: center; gap: 10px; }
+.hm-leg span::before { content: ""; width: 30px; height: 2px; border-radius: 2px; background: var(--lc); box-shadow: 0 0 8px var(--lc); }
+.hm-leg__ia { --lc: #FF3B4F; } .hm-leg__w3 { --lc: #3D63FF; } .hm-leg__q { --lc: #38D3E0; }
+.tags .c-web3-hi { --c: #3D63FF; } .tags .c-ia-hi { --c: #FF3B4F; } .tags .c-q-hi { --c: #38D3E0; }
+@media (max-width: 760px) { .hm-leg { display: none; } }
