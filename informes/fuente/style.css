@@ -310,3 +310,21 @@ table td:last-child{white-space:nowrap;font-size:13.5px;color:#333b48}
   .cover{min-height:auto}
 }
 @page{size:A4;margin:10mm 0}
+/* ── informe PI + valoración ── */
+.client{display:inline-flex;align-items:center;gap:16px;margin:-24px 0 36px;padding:12px 20px;border-radius:14px;background:#fff}
+.client span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#5B6474;max-width:110px;line-height:1.3}
+.client img{height:56px;width:auto;display:block}
+.cover .cofin{margin-top:28px}
+main.rep table td:last-child{white-space:normal;font-size:inherit;color:inherit}
+main.rep h3.sub{font-size:20px;margin:40px 0 14px}
+main.rep .sumgrid{margin-top:32px}
+.val td{font-size:13.5px;vertical-align:top}
+.val td small{display:block;color:var(--mute);font-size:12px}
+.sc{display:block;width:60px;height:8px;margin:4px 0 6px;border-radius:999px;background:linear-gradient(90deg,var(--cta) calc(var(--s)*20%),#DCE1E8 0)}
+.sc[data-s="1"]{--s:1}.sc[data-s="2"]{--s:2}.sc[data-s="3"]{--s:3}.sc[data-s="4"]{--s:4}.sc[data-s="5"]{--s:5}
+.cta__r{display:grid;justify-items:center;gap:18px;flex:none}
+.cta__logo{height:48px;width:auto}
+@media (max-width:600px){.client{margin-top:-28px}.client img{height:34px}}
+@media print{.pb{break-before:page}.val tr{break-inside:avoid}main.rep h3.sub{break-after:avoid}}
+@media print{.cta{break-inside:avoid}#s4 .facts li{padding-top:10px}}
+@media print{#s3,#s4{padding-top:26px;padding-bottom:24px}#s3 .intro{margin-bottom:12px}#s3 td{padding-top:7px;padding-bottom:7px}}
