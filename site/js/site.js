@@ -247,6 +247,7 @@
     const ev = EVENTS[+b.dataset.signup];
     goForm(ev.k === 'seminario' ? 'curso' : 'jornada', ev.title);
   });
+  $$('[data-join]').forEach(b => b.addEventListener('click', () => goForm('asesoramiento', '', 'Quiero que mi entidad forme parte de la red de enlace Territorio WAIQ' + (b.dataset.join ? ', en la categoría «' + b.dataset.join + '»' : '') + '.\nEntidad: ')));
   $$('[data-notify]').forEach(b => b.addEventListener('click', () => goForm('curso', '', 'Quiero recibir la guía «' + b.dataset.notify + '» cuando se publique.')));
   $('#inv-go').addEventListener('click', () => { const e = invEv; closeInv(); if (e) goForm(e.k === 'seminario' ? 'curso' : 'jornada', e.title); });
   fromHash();
