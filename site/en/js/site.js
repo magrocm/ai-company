@@ -97,7 +97,7 @@
     if (e.k !== 'sector') return '';
     const ph = SECTOR_PHOTO[e.sector];
     return `<article class="evc sct tone-${tone(e)}" id="ev-${e.id}" data-k="sector" data-t="${e.t.join(' ')}" data-y="${yrOf(e)}">
-      <div class="sct__ph">${ph ? `<img src="../assets/sectors/${ph}.jpg" alt="" loading="lazy" width="800" height="500">` : ''}<span class="sct__date"><b>${esc(monOf(e.when))}</b>${esc(yrOf(e))}</span><h4 class="sct__name">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(e.title.replace('Sector meeting: ', '')))}</h4></div>
+      <div class="sct__ph">${ph ? `<img src="assets/sectors/${ph}.jpg" alt="" loading="lazy" width="800" height="500">` : ''}<span class="sct__date"><b>${esc(monOf(e.when))}</b>${esc(yrOf(e))}</span><h4 class="sct__name">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(e.title.replace('Sector meeting: ', '')))}</h4></div>
       <div class="sct__main"><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}<span class="sct__where">${esc(e.where)}</span></div>${vidOf(e)}${acts(i, 'sct__act')}</div>
     </article>`;
   }).join('');
@@ -126,7 +126,7 @@
         </div>
         <div class="ivc__prog"><p class="ivc__h">${e.summer ? 'Programme' : 'Provisional programme'}</p>
           <ol>${(e.prog || PROG[e.k] || []).map(x => Array.isArray(x) ? `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>` : `<li><b></b><span>${esc(x)}</span></li>`).join('')}</ol></div>
-        <div class="ev__meta ivc__tech">${tagsOf(e)}</div> <div class="cofin cofin--inv" role="group" aria-label="Co-funded project"> <span class="cofin__t">Project co-funded by</span> <img src="../assets/logos/comunidad-madrid.webp" width="268" height="360" alt="Community of Madrid"> <img src="../assets/logos/ue-cofinanciado.webp" width="360" height="358" alt="Co-funded by the European Union"> <img class="cofin__fe" src="../assets/logos/fondos-europeos.webp" width="360" height="88" alt="European Funds"> </div> </div>`;
+        <div class="ev__meta ivc__tech">${tagsOf(e)}</div> <div class="cofin cofin--inv" role="group" aria-label="Co-funded project"> <span class="cofin__t">Project co-funded by</span> <img src="assets/logos/comunidad-madrid.webp" width="268" height="360" alt="Community of Madrid"> <img src="assets/logos/ue-cofinanciado.webp" width="360" height="358" alt="Co-funded by the European Union"> <img class="cofin__fe" src="assets/logos/fondos-europeos.webp" width="360" height="88" alt="European Funds"> </div> </div>`;
     $('#inv-ok').textContent = '';
     $('#inv-go').textContent = e.summer ? 'Pre-register' : 'Book my place';
     if (push) history.replaceState(null, '', '#invitacion/' + e.id);
