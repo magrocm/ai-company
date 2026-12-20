@@ -197,7 +197,7 @@
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   const applyReads = () => {
     const f = root.dataset.focus;
-    $$('.read', readBox).forEach(el => { el.hidden = !(f === 'all' || el.dataset.t.split(' ').includes(f)); });
+    $$('.read', readBox).forEach(el => { el.hidden = false; });
   };
 
   /* ── Focus: one control re-grades the whole page ─── */
@@ -212,14 +212,15 @@
     window.dispatchEvent(new CustomEvent('waiq:focus', { detail: f }));
   };
   $$('.focus button').forEach(b => b.addEventListener('click', () => setFocus(b.dataset.f)));
-  $$('[data-pick]').forEach(b => b.addEventListener('click', () => setFocus(b.dataset.pick)));
+  $$('[data-pick]').forEach(b => b.addEventListener('click', () => {
+    setFocus(b.dataset.pick);
+    if (b.dataset.go) $('#' + b.dataset.go).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }));
   $$('.tag').forEach(b => b.addEventListener('click', () => {
     setFocus(b.dataset.f);
     $('#tecnologias').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }));
-  let saved = 'all';
-  try { saved = localStorage.getItem('waiq-focus') || 'all'; } catch (e) {}
-  setFocus(saved);
+  setFocus('all', { keepForm: true });
 
   /* ── Form ────────────────────────────────────────
      Every "Inscribirme / Reservar / Inscribe tu entidad / Avísame" button on the page lands here,
