@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/site.css?v=13">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -42,12 +42,11 @@
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#tecnologias">Tecnologías</a>
       <a href="#servicios">Servicios</a>
-      <a href="#diagnostico">Diagnóstico</a>
-      <a href="#eventos">Eventos</a>
-      <a href="#agenda">Agenda</a>
+      <a href="#eventos">Networking</a>
       <a href="#pilotos">Pilotos</a>
       <a href="#guias">Guías</a>
-      <a href="#red">Red</a>
+      <a href="#red">Red de enlace</a>
+      <a href="#agenda">Agenda</a>
     </nav>
     <div class="focus" data-track role="group" aria-label="Elige tu tecnología">
       <button type="button" data-f="all" aria-pressed="true">Todas</button>
@@ -86,7 +85,7 @@
       </div>
 
       <div class="beat beat--hero is-on" data-win="0 0.16">
-        <p class="kicker kicker--live kicker--node"><i aria-hidden="true"></i>Nodo de enlace para la</p>
+        <p class="kicker kicker--live kicker--node"><i aria-hidden="true"></i>Portal y nodo de enlace para la</p>
         <h1 class="hero-h hero-h--x hero-h--node">Gestión de tecnologías <span class="hw-waiq">WAIQ</span></h1>
         <p class="hero-x">Innovación, ética, financiación y propiedad industrial</p>
         <ul class="hero-pills" aria-label="Tecnologías WAIQ">
@@ -94,16 +93,10 @@
           <li class="pill pill--ia"><a href="#tec-ia" data-pick="ia">Inteligencia artificial</a></li>
           <li class="pill pill--q"><a href="#tec-q" data-pick="q">Cuántica</a></li>
         </ul>
-        <p class="hero-tag">Posicionando a la Comunidad de Madrid como potencia en tecnologías WAIQ.</p>
-        <ul class="hero-stats">
-          <li><b>3</b><span>tecnologías estratégicas</span></li>
-          <li><b>13</b><span>cursos y jornadas en 2027</span></li>
-          <li><b>10</b><span>entidades colaboradoras</span></li>
-          <li><b>+180</b><span>países en la red de PONS IP</span></li>
-        </ul>
+        <p class="hero-goal">Conectamos <b>startups, pymes, organismos públicos, universidades e instituciones</b> para asesorarles en la protección de sus innovaciones y posicionar a la <b>Comunidad de Madrid</b> como territorio puntero en Web3, inteligencia artificial y cuántica.</p>
         <div class="hero-cta">
-          <a class="btn btn--solid btn--lift" href="#inscripcion">Únete al territorio WAIQ</a>
-          <a class="hero-alt" href="#diagnostico">o haz tu diagnóstico</a>
+          <a class="btn btn--solid btn--lift" href="#diagnostico">Haz tu diagnóstico gratuito</a>
+          <a class="btn btn--ghost-l" href="#inscripcion">Únete al territorio WAIQ</a>
         </div>
         <div class="cofin" role="group" aria-label="Proyecto cofinanciado">
           <span class="cofin__t">Proyecto cofinanciado por</span>
@@ -231,7 +224,7 @@
       <div class="also reveal">
         <p class="also__h"><b>Y además, en 2027</b><span>Actividades abiertas del programa</span></p>
         <a class="also__i" href="#formacion"><b>7</b><span>Cursos y seminarios<small>Incluye el curso de verano en Harvard</small></span></a>
-        <a class="also__i" href="#jornadas"><b>6</b><span>Jornadas<small>Por sectores y Encuentro Internacional</small></span></a>
+        <a class="also__i" href="#jornadas"><b>9</b><span>Jornadas de networking<small>8 sectoriales y el Encuentro Internacional</small></span></a>
         <a class="also__i" href="#pilotos"><b>2</b><span>Pilotos demostrativos<small>Presentados en noviembre</small></span></a>
       </div>
     </div>
@@ -240,7 +233,7 @@
   <section class="sec sec--night" id="diagnostico">
     <div class="wrap">
       <div class="sec__head reveal">
-        <span class="label">Diagnóstico gratuito</span>
+        <span class="label">Servicios · Diagnóstico gratuito</span>
         <h2>Descubre en un minuto qué ayuda te corresponde.</h2>
         <p>Cuatro preguntas. Te decimos qué nivel de asesoramiento encaja contigo, qué actividades te interesan y te dejamos la inscripción preparada.</p>
       </div>
@@ -285,14 +278,14 @@
   <section class="sec" id="eventos">
     <div class="wrap">
       <div class="sec__head reveal">
-        <span class="label">Formación y jornadas 2027</span>
-        <h2>Aprende con nosotros y encuéntranos en Madrid.</h2>
-        <p>Tres formatos distintos: el curso de verano en Harvard, los seminarios de formación y las jornadas sectoriales. Cada actividad tiene su invitación: ábrela, compártela con tu equipo o reserva tu plaza. Calendario provisional.</p>
+        <span class="label">Networking 2027</span>
+        <h2>Formación y networking para todo el ecosistema.</h2>
+        <p>Ocho jornadas sectoriales, el Encuentro Internacional WAIQ-Madrid, seminarios de formación y el curso de verano en Harvard. Cada actividad tiene su propia invitación con el programa completo: ábrela, compártela con tu equipo o reserva tu plaza. Calendario provisional.</p>
       </div>
       <nav class="ev-jump" aria-label="Tipos de actividad">
         <a class="ev-jump__i ev-jump__i--sum" href="#verano"><b>Curso de verano</b><span>Harvard · junio</span></a>
         <a class="ev-jump__i ev-jump__i--crs" href="#formacion"><b>Formación</b><span id="train-count">Seminarios</span></a>
-        <a class="ev-jump__i ev-jump__i--tkt" href="#jornadas"><b>Jornadas</b><span id="days-count">Encuentros</span></a>
+        <a class="ev-jump__i ev-jump__i--tkt" href="#jornadas"><b>Jornadas</b><span id="days-count">Networking</span></a>
       </nav>
 
       <article class="sum reveal" id="verano" aria-labelledby="sum-t">
@@ -340,25 +333,20 @@
 
       <div class="ev-block ev-block--tkt" id="jornadas">
         <div class="ev-block__head">
-          <p class="ev-block__k">Jornadas</p>
-          <h3>Encuentros por sectores: tu entrada al ecosistema.</h3>
-          <p>Mesas de expertos, casos de éxito y networking con empresas, centros de investigación e inversores.</p>
+          <p class="ev-block__k">Jornadas de networking</p>
+          <h3>Ocho jornadas sectoriales y un encuentro internacional.</h3>
+          <p>IA, Web3, cuántica, ética, regulación, financiación, comercialización y transferencia. Mesas de expertos, casos de éxito, presentación de proyectos a inversores y networking con empresas, centros de investigación e instituciones.</p>
         </div>
+        <ul class="hitos" aria-label="Hitos del programa de networking">
+          <li><b>8</b><span>jornadas sectoriales</span></li>
+          <li><b>1</b><span>Encuentro Internacional al año</span></li>
+          <li><b>≥400</b><span>asistentes</span></li>
+          <li><b>1</b><span>invitación propia por jornada</span></li>
+        </ul>
         <div class="tkt-list" id="days-list"></div>
         <p class="empty" id="days-empty" hidden>No hay jornadas de esta tecnología. Prueba con otra.</p>
       </div>
       <noscript><p class="empty">Activa JavaScript para ver todos los seminarios y jornadas.</p></noscript>
-    </div>
-  </section>
-
-  <section class="sec sec--night sec--aurora" id="agenda">
-    <div class="wrap">
-      <div class="sec__head reveal">
-        <span class="label">Agenda</span>
-        <h2>Lo que está pasando en WAIQ.</h2>
-        <p>Noticias del programa: presentaciones, convocatorias, pilotos y publicaciones.</p>
-      </div>
-      <div class="news" id="news"></div>
     </div>
   </section>
 
@@ -445,38 +433,26 @@
     </div>
   </section>
 
-  <section class="sec sec--band" id="cifras" aria-labelledby="cifras-t">
-    <div class="wrap">
-      <p class="band__head reveal"><span class="label" id="cifras-t">Programa 2027</span><span>Lo que haremos este año, sin coste para ti.</span></p>
-      <div class="goals reveal">
-        <div class="goal"><b data-n="3">3</b><span>servicios de asesoramiento</span></div>
-        <div class="goal"><b data-n="7">7</b><span>cursos y seminarios</span></div>
-        <div class="goal"><b data-n="6">6</b><span>jornadas</span></div>
-        <div class="goal"><b data-n="2">2</b><span>pilotos demostrativos</span></div>
-        <div class="goal"><b data-n="0">0 €</b><span>para los participantes</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="noticias">
+  <section class="sec" id="red">
     <div class="wrap">
       <div class="sec__head reveal">
-        <span class="label">Artículos</span>
-        <h2>Claves para entender la tecnología que viene.</h2>
-        <p>Escritos por el equipo WAIQ para empresas, sin perder rigor.</p>
+        <span class="label">Red de enlace</span>
+        <h2>Una red permanente que conecta Madrid con la comunidad internacional WAIQ.</h2>
+        <p>Territorio WAIQ PONS construye y dinamiza una red permanente que articula a los actores del ecosistema innovador madrileño con la comunidad internacional WAIQ, con el respaldo de la red de PONS IP en más de 180 países.</p>
       </div>
-      <div class="reads" id="reads"></div>
-    </div>
-  </section>
-
-  <section class="sec sec--white" id="red">
-    <div class="wrap">
-      <div class="sec__head reveal">
-        <span class="label">Red WAIQ</span>
-        <h2>Diez entidades que suman con nosotros.</h2>
-        <p>Empresas, centros tecnológicos, colegios profesionales y clústeres que aportan conocimiento y acceso al tejido innovador de Madrid, con la red internacional de PONS IP en más de 180 países.</p>
+      <h3 class="sub reveal"><i>1</i>Quién forma la red y qué papel tiene</h3>
+      <div class="agents">
+        <div class="agents__hub reveal" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mark"/></svg><b>Territorio WAIQ</b><span>Nodo de enlace</span></div>
+        <ul class="agents__list">
+          <li class="agent agent--uni reveal"><span class="agent__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span><h4>Universidades y CSIC</h4><p>Generan conocimiento, participan en pilotos, aportan investigadores al curso de verano y co-diseñan las guías.</p><p class="agent__who">UCM · UAM · UC3M · UPM · CSIC</p></li>
+          <li class="agent agent--dt reveal"><span class="agent__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span><h4>Empresas deep tech y startups IA/Web3</h4><p>Protagonistas del ecosistema: integran tecnologías, participan en pilotos y presentan proyectos en jornadas y en el curso de verano.</p></li>
+          <li class="agent agent--adm reveal"><span class="agent__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6"/></svg></span><h4>Administraciones públicas</h4><p>Receptoras de policy briefs y guías; colaboran en el piloto de identidad descentralizada y son referentes regulatorios para el AI Act.</p></li>
+          <li class="agent agent--red reveal"><span class="agent__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><h4>Red WAIQ</h4><p>Aporta ponentes expertos de reconocido prestigio, conecta Madrid con hubs europeos y globales en IA, Web3 y cuántica y co-diseña los contenidos formativos.</p></li>
+          <li class="agent agent--inv reveal"><span class="agent__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h4>Inversores y aceleradoras</h4><p>Conectan con startups en jornadas y eventos de demostración; potenciales beneficiarios de los informes de vigilancia tecnológica.</p></li>
+          <li class="agent agent--cam reveal"><span class="agent__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11v2a8 8 0 0 0 16 0v-2"/><path d="M8 7l4-4 4 4M12 3v12"/></svg></span><h4>Cámara de Comercio y asociaciones</h4><p>Amplifican el alcance entre pymes: canal de difusión de guías, seminarios y jornadas en el tejido empresarial madrileño.</p></li>
+        </ul>
       </div>
-      <h3 class="sub reveal"><i>1</i>Colaboradores</h3>
+      <h3 class="sub reveal"><i>2</i>Entidades del convenio de colaboración</h3>
       <ul class="partners partners--v2 reveal">
           <li class="pc c-all-hi"><span class="pc__logo"><img src="assets/partners/zabala.svg" alt="Logotipo de Zabala Innovation" loading="lazy"></span><div class="pc__top"><span class="pc__cat">Consultoría</span></div><b>Zabala Innovation</b><span class="pc__d">Innovación, financiación y fondos europeos</span><a class="pc__go" href="https://www.zabala.eu" target="_blank" rel="noopener noreferrer"><span class="pc__dom">zabala.eu</span><span class="pc__btn">Visitar web<span aria-hidden="true"> ↗</span></span><span class="sr"> Zabala Innovation, se abre en otra pestaña</span></a></li>
           <li class="pc c-all-hi"><span class="pc__logo"><img src="assets/partners/fedit.png" alt="Logotipo de Fedit, Centros Tecnológicos de España" loading="lazy"></span><div class="pc__top"><span class="pc__cat">Centros tecnológicos</span></div><b>FEDIT</b><span class="pc__d">Federación Española de Centros Tecnológicos</span><a class="pc__go" href="https://fedit.com" target="_blank" rel="noopener noreferrer"><span class="pc__dom">fedit.com</span><span class="pc__btn">Visitar web<span aria-hidden="true"> ↗</span></span><span class="sr"> FEDIT, se abre en otra pestaña</span></a></li>
@@ -490,7 +466,7 @@
           <li class="pc c-web3-hi"><span class="pc__logo pc__logo--word" aria-hidden="true"><span class="pc__mono">DG</span><span class="pc__wm">Digirales</span></span><div class="pc__top"><span class="pc__cat">Tecnología</span></div><b>Digirales</b><span class="pc__d">Socio tecnológico del programa</span><span class="pc__go is-off"><span class="pc__dom">Web próximamente</span></span></li>
       </ul>
 
-      <h3 class="sub reveal" id="mapa"><i>2</i>Mapa de empresas</h3>
+      <h3 class="sub reveal" id="mapa"><i>3</i>Mapa del ecosistema</h3>
       <div class="map reveal">
         <figure class="map__fig">
           <svg class="map__svg" viewBox="0 0 600 662" role="img" aria-labelledby="map-t">
@@ -513,6 +489,41 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section class="sec sec--band" id="cifras" aria-labelledby="cifras-t">
+    <div class="wrap">
+      <p class="band__head reveal"><span class="label" id="cifras-t">Programa 2027</span><span>Lo que haremos este año, sin coste para ti.</span></p>
+      <div class="goals reveal">
+        <div class="goal"><b data-n="7">7</b><span>cursos y seminarios</span></div>
+        <div class="goal"><b data-n="8">8</b><span>jornadas sectoriales</span></div>
+        <div class="goal"><b data-n="1">1</b><span>encuentro internacional</span></div>
+        <div class="goal"><b data-n="2">2</b><span>pilotos y 3 guías</span></div>
+        <div class="goal"><b>≥400</b><span>asistentes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="noticias">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">Artículos</span>
+        <h2>Claves para entender la tecnología que viene.</h2>
+        <p>Escritos por el equipo WAIQ para empresas, sin perder rigor.</p>
+      </div>
+      <div class="reads" id="reads"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--night sec--aurora" id="agenda">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="label">Agenda</span>
+        <h2>Lo que está pasando en WAIQ.</h2>
+        <p>Noticias del programa: presentaciones, convocatorias, pilotos y publicaciones.</p>
+      </div>
+      <div class="news" id="news"></div>
     </div>
   </section>
 
@@ -564,8 +575,7 @@
         <span class="brand__t"><span class="brand__m">MADRID</span><span class="brand__n">TERRITORIO WAIQ</span><span class="brand__p">by PONS</span></span>
       </a>
       <nav aria-label="Pie">
-        <a href="#tecnologias">Tecnologías</a><a href="#servicios">Servicios</a><a href="#diagnostico">Diagnóstico</a><a href="#eventos">Eventos</a><a href="#agenda">Agenda</a><a href="#pilotos">Pilotos</a><a href="#noticias">Artículos</a><a href="#red">Red</a><a href="#inscripcion">Inscríbete</a>
-      </nav>
+        <a href="#tecnologias">Tecnologías</a><a href="#servicios">Servicios</a><a href="#diagnostico">Diagnóstico</a><a href="#eventos">Networking</a><a href="#pilotos">Pilotos</a><a href="#guias">Guías</a><a href="#red">Red de enlace</a><a href="#agenda">Agenda</a><a href="#noticias">Artículos</a><a href="#inscripcion">Inscríbete</a></nav>
     </div>
     <div class="funding">
       <img src="assets/logos/ue-cofinanciado.webp" width="360" height="358" alt="Cofinanciado por la Unión Europea">
@@ -581,26 +591,7 @@
 
 <dialog id="inv" class="inv-dlg" aria-labelledby="inv-t">
   <div class="inv">
-    <div class="inv__card" id="inv-card">
-      <svg class="inv__art" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke-width="1.1"><ellipse class="o-web3" rx="52" ry="18"/><ellipse class="o-ia" rx="52" ry="18" transform="rotate(60)"/><ellipse class="o-q" rx="52" ry="18" transform="rotate(-60)"/></g><circle r="6" class="o-core"/></svg>
-      <p class="inv__brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span><b>MADRID TERRITORIO WAIQ</b><small>by PONS</small></span></p>
-      <p class="inv__kick" id="inv-k"></p>
-      <h2 id="inv-t"></h2>
-      <p class="inv__desc" id="inv-d"></p>
-      <dl class="inv__facts">
-        <div><dt>Fecha</dt><dd id="inv-when"></dd></div>
-        <div><dt>Lugar</dt><dd id="inv-where"></dd></div>
-        <div><dt>Tecnologías</dt><dd id="inv-tech"></dd></div>
-        <div><dt>Inscripción</dt><dd>Sin coste<small>Previa inscripción</small></dd></div>
-      </dl>
-      <div class="inv__prog"><p>Programa orientativo</p><ol id="inv-prog"></ol></div>
-      <div class="cofin cofin--inv" role="group" aria-label="Proyecto cofinanciado">
-        <span class="cofin__t">Proyecto cofinanciado por</span>
-        <img src="assets/logos/comunidad-madrid.webp" width="268" height="360" alt="Comunidad de Madrid">
-        <img src="assets/logos/ue-cofinanciado.webp" width="360" height="358" alt="Cofinanciado por la Unión Europea">
-        <img class="cofin__fe" src="assets/logos/fondos-europeos.webp" width="360" height="88" alt="Fondos Europeos">
-      </div>
-    </div>
+    <div class="inv__card" id="inv-card"></div>
     <div class="inv__btns">
       <button class="btn btn--solid" type="button" id="inv-go">Reservar mi plaza</button>
       <button class="btn btn--line" type="button" id="inv-share">Compartir invitación</button>
@@ -923,7 +914,8 @@
   <div class="aid-toast" id="aid-toast" role="status"></div>
 </div>
 
-<script src="js/site.js?v=12" defer></script>
+<script src="js/events.js?v=1" defer></script>
+<script src="js/site.js?v=13" defer></script>
 <script src="js/did.js?v=1" defer></script>
 <script src="js/aid.js?v=9" defer></script>
 <script type="module" src="js/hero3d.js?v=10"></script>

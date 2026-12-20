@@ -11,22 +11,8 @@
   const TECH = { web3: 'Web3', ia: 'IA', q: 'Cuántica', all: 'Varias' };
 
   /* ── Content ─────────────────────────────────────── */
-  const EVENTS = [
-    { k: 'jornada', t: ['web3', 'ia', 'q'], when: 'Enero 2027', where: 'Fundación PONS · Madrid', title: 'Presentación oficial de Madrid Territorio WAIQ', desc: 'Arranque del programa: servicios, calendario 2027, pilotos y red de colaboradores.' },
-    { k: 'seminario', t: ['ia'], when: 'Ene–Feb 2027', where: 'Híbrido', title: 'Inteligencia artificial: gobierno, riesgos y PI', desc: 'El AI Act en detalle, responsabilidades y propiedad intelectual en IA generativa.' },
-    { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Marzo 2027', where: 'Híbrido', title: 'Madrid Territorio WAIQ: la convergencia que viene', desc: 'Visión tecnológica, jurídica, ética y de PI de las tres tecnologías.' },
-    { k: 'jornada', t: ['web3', 'ia', 'q'], when: 'Abril 2027', where: 'Madrid', title: 'Jornada: sector tecnológico y startups', desc: 'Innovadores, corporates, inversores y el ecosistema de propiedad intelectual.' },
-    { k: 'seminario', t: ['web3'], when: 'Junio 2027', where: 'Híbrido', title: 'Web3, identidad y gobernanza', desc: 'DAOs, identidad descentralizada DID/VC, RGPD en blockchain y MiCA.' },
-    { k: 'jornada', t: ['q', 'ia'], when: 'Junio 2027', where: 'Madrid', title: 'Jornada: sector industrial y manufacturero', desc: 'Innovación, patentes y cuántica en la industria madrileña.' },
-    { k: 'seminario', t: ['q'], when: 'Julio 2027', where: 'Híbrido', title: '¿Cómo identificar y proteger los activos WAIQ?', desc: 'Patentes cuánticas, secretos empresariales y licencias.' },
-    { k: 'seminario', summer: true, t: ['web3', 'ia', 'q'], when: 'Junio 2027', where: 'RCC at Harvard University · Cambridge (EE. UU.)', title: 'Curso de verano en Harvard: Web3, AI and Quantum Computing', desc: 'Tres días en el Real Colegio Complutense de Harvard sobre los retos técnicos, legales y éticos de la Web3, la IA y la computación cuántica, con el método del caso.', prog: ['Día 1 · Computación cuántica', 'Día 2 · Web3 e IA: ética', 'Día 3 · Ecosistemas de innovación', 'Diploma con asistencia al 80 % de las clases'] },
-    { k: 'jornada', t: ['web3', 'ia'], when: 'Julio 2027', where: 'Madrid', title: 'Jornada: servicios y consultoría', desc: 'La PI como activo de negocio para despachos, consultoras y servicios profesionales.' },
-    { k: 'seminario', t: ['web3', 'ia', 'q'], when: 'Septiembre 2027', where: 'Híbrido', title: 'Convergencia industria-academia', desc: 'Casos reales, modelos de colaboración y Horizonte Europa.' },
-    { k: 'jornada', t: ['ia', 'q'], when: 'Septiembre 2027', where: 'Madrid', title: 'Jornada: salud y biotecnología', desc: 'Protección de desarrollos biotecnológicos y tecnologías aplicadas a la salud.' },
-    { k: 'jornada', t: ['web3', 'ia', 'q'], when: 'Septiembre 2027', where: 'Híbrido', title: 'Encuentro Internacional WAIQ', desc: 'Conexión con entidades europeas e internacionales del ecosistema de PI.' },
-    { k: 'seminario', t: ['ia'], when: 'Noviembre 2027', where: 'Híbrido', title: 'Ética por diseño e IA responsable', desc: 'Auditorías, sesgo y certificación conforme al AI Act.' },
-    { k: 'piloto', t: ['web3', 'ia'], when: 'Noviembre 2027', where: 'Madrid', title: 'Presentación de los pilotos WAIQ', desc: 'Identidad DID/VC y evaluación ética del AI Act, presentadas a empresas.' }
-  ];
+  const EVENTS = window.WAIQ_EVENTS || [];
+  const LOOKS = window.WAIQ_LOOKS || {};
   const KIND = { seminario: 'Formación', jornada: 'Jornada', piloto: 'Piloto', guia: 'Guía' };
 
   const READS = [
@@ -101,21 +87,47 @@
   const inv = $('#inv');
   let invEv = null;
   const invURL = e => location.href.split('#')[0] + '#invitacion/' + e.id;
+  const invKind = e => e.summer ? 'Curso de verano' : e.k === 'jornada' ? (e.intl ? 'Encuentro anual' : e.sector ? 'Jornada sectorial' : 'Presentación') : 'Formación';
+  const invKick = e => e.summer ? 'Te invitamos al curso de verano' : e.k === 'jornada' ? (e.intl ? 'Te invitamos al encuentro internacional' : e.sector ? 'Te invitamos a la jornada de networking' : 'Te invitamos al acto de presentación') : 'Te invitamos al seminario';
+  const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
   const openInv = (e, push) => {
     invEv = e;
+    const L = LOOKS[e.look] || LOOKS.launch || { layout: 'poster', dark: true, art: '' };
     const card = $('#inv-card');
-    card.className = 'inv__card tone-' + tone(e);
-    $$('.inv__art ellipse', card).forEach(el => { const t = el.getAttribute('class').split(' ')[0].replace('o-', ''); el.classList.toggle('is-dim', !e.t.includes(t)); });
-    $('#inv-k').textContent = e.summer ? 'Te invitamos al curso de verano' : e.k === 'jornada' ? 'Te invitamos a la jornada' : 'Te invitamos al seminario';
-    $('#inv-t').textContent = e.title;
-    $('#inv-d').textContent = e.desc;
-    $('#inv-when').innerHTML = `${esc(e.when)}<small>${e.summer ? 'Fechas por confirmar · 3 días, 21 horas' : 'Día y hora por confirmar'}</small>`;
-    $('#inv-where').textContent = e.where;
-    $('#inv-tech').innerHTML = `<span class="ev__meta">${tagsOf(e)}</span>`;
-    $('#inv-prog').innerHTML = (e.prog || PROG[e.k]).map(x => `<li>${esc(x)}</li>`).join('');
+    card.className = `inv__card ivc ivc--${L.layout} lk-${e.look || 'launch'} ${L.dark ? 'is-dark' : 'is-light'}`;
+    card.innerHTML = `
+      <div class="ivc__art" aria-hidden="true">${L.art}</div>
+      <div class="ivc__stub" aria-hidden="true"><span>${esc(invKind(e))}</span><b>${esc(monOf(e.when))}</b><small>${esc(yrOf(e))}</small></div>
+      <div class="ivc__main">
+        <p class="ivc__brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span><b>MADRID TERRITORIO WAIQ</b><small>by PONS · Nodo de enlace</small></span></p>
+        <p class="ivc__kick">${esc(invKick(e))}${e.sector ? ' · ' + esc(e.sector) : ''}</p>
+        <h2 id="inv-t">${esc(e.title)}</h2>
+        <p class="ivc__intro">${esc(e.intro || e.desc)}</p>
+        <dl class="ivc__facts">
+          <div><dt>Fecha</dt><dd>${esc(e.when)}<small>${e.summer ? 'Fechas por confirmar' : 'Día y hora por confirmar'}</small></dd></div>
+          <div><dt>Lugar</dt><dd>${esc(e.where)}</dd></div>
+          <div><dt>Formato</dt><dd>${esc(e.fmt || KIND[e.k])}</dd></div>
+          <div><dt>Inscripción</dt><dd>${e.summer ? 'Preinscripción abierta' : 'Gratuita'}<small>${e.summer ? esc(e.price || '') : 'Plazas limitadas · previa inscripción'}</small></dd></div>
+        </dl>
+        <div class="ivc__cols">
+          <div><p class="ivc__h">Dirigido a</p><ul>${li(e.who)}</ul></div>
+          <div><p class="ivc__h">Te llevas</p><ul>${li(e.take)}</ul></div>
+        </div>
+        <div class="ivc__prog"><p class="ivc__h">${e.summer ? 'Programa' : 'Programa provisional'}</p>
+          <ol>${(e.prog || PROG[e.k] || []).map(x => Array.isArray(x) ? `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>` : `<li><b></b><span>${esc(x)}</span></li>`).join('')}</ol></div>
+        <div class="ev__meta ivc__tech">${tagsOf(e)}</div>
+        <div class="cofin cofin--inv" role="group" aria-label="Proyecto cofinanciado">
+          <span class="cofin__t">Proyecto cofinanciado por</span>
+          <img src="assets/logos/comunidad-madrid.webp" width="268" height="360" alt="Comunidad de Madrid">
+          <img src="assets/logos/ue-cofinanciado.webp" width="360" height="358" alt="Cofinanciado por la Unión Europea">
+          <img class="cofin__fe" src="assets/logos/fondos-europeos.webp" width="360" height="88" alt="Fondos Europeos">
+        </div>
+      </div>`;
     $('#inv-ok').textContent = '';
+    $('#inv-go').textContent = e.summer ? 'Preinscribirme' : 'Reservar mi plaza';
     if (push) history.replaceState(null, '', '#invitacion/' + e.id);
     if (inv.showModal && !inv.open) inv.showModal();
+    inv.scrollTop = 0;
   };
   const closeInv = () => { if (inv.open) inv.close(); };
   inv.addEventListener('close', () => { if (location.hash.indexOf('#invitacion/') === 0) history.replaceState(null, '', location.pathname + location.search + '#eventos'); });
