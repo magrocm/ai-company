@@ -2102,3 +2102,14 @@ a.ev-vid:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .soc__a svg { width: 20px; height: 20px; fill: currentColor; }
 .soc__a:hover { background: var(--night); color: #fff; }
 @media (max-width: 860px) { .soc { grid-template-columns: 1fr; } }
+
+/* v35 · language switch */
+.bar .lang { display: inline-flex; align-items: center; gap: 2px; margin-left: 12px; padding: 3px; border: 1px solid currentColor; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; opacity: .9; }
+.bar .lang > * { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 28px; padding: 0 6px; border-radius: 999px; color: inherit; text-decoration: none; }
+.bar .lang__on { background: rgba(140,150,170,.32); }
+.bar .lang a:hover { text-decoration: underline; }
+@media (max-width: 1360px) { .bar .lang { margin-left: 10px; } }
+@media (max-width: 760px) { .bar .lang { order: 2; } }
+@media (max-width: 600px) { .bar .lang { margin-left: auto; } .bar .menu-btn { margin-left: 8px; } }
+@media (min-width: 1361px) and (max-width: 1540px) { .bar .bar__in { gap: 18px; } .bar .nav { gap: 15px; } .bar .lang { margin-left: 0; } }
+@media (min-width: 761px) { html[lang="en"] .hero-h--new { max-width: 16ch; } }
