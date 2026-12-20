@@ -364,7 +364,9 @@
     const set = (id, v) => { const el = $(id); if (el && v && !el.value) el.value = v; };
     set('f-org', r.empresa); set('f-name', $('lNombre').value.trim()); set('f-mail', $('lEmail').value.trim());
     const tech = $('f-tech'); if (tech) { tech.value = 'ia'; tech.dispatchEvent(new Event('change', { bubbles: true })); }
-    const msg = $('f-msg'); if (msg) msg.value = `Evaluación AI Act: ${r.clas}${r.provisional ? ' (provisional)' : ''}. Gobernanza ${r.gob.nivel.toLowerCase()} (${r.gob.tot}/24).${r.sistema ? ' Sistema: ' + r.sistema + '.' : ''} Quiero revisarlo con un consultor.`;
+    const texto = `Evaluación AI Act: ${r.clas}${r.provisional ? ' (provisional)' : ''}. Gobernanza ${r.gob.nivel.toLowerCase()} (${r.gob.tot}/24).${r.sistema ? ' Sistema: ' + r.sistema + '.' : ''} Quiero revisarlo con un consultor.`;
+    if (window.WAIQ_FORM) { window.WAIQ_FORM.go('asesoramiento', '', texto, 'Asesoramiento · Evaluación ética para el AI Act', 'aid'); return; }
+    const msg = $('f-msg'); if (msg) msg.value = texto;
     const ins = $('inscripcion'); if (ins) ins.scrollIntoView({ behavior: 'auto' });
     setTimeout(() => { const n = $('f-name'); if (n) n.focus({ preventScroll: true }); }, 60);
   });

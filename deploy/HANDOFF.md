@@ -17,11 +17,19 @@ Ready-made configs in `_deploy-config/`:
 The Content-Security-Policy allows only same-origin resources. `blob:` and `data:` are needed for
 video scrubbing and generated images. If you add analytics or a form service, extend the CSP.
 
-## Registration form (needs connecting)
-The form at `#inscripcion` posts nothing until it has an endpoint. In `index.html`, set
-`data-endpoint="https://…"` on `<form id="join-form">` to a service that accepts a POST of form data
-(e.g. an internal API, Microsoft Forms/Power Automate HTTP trigger, or similar) and returns 2xx.
-Add that host to the CSP `connect-src`. Until then the form tells visitors it is not connected.
+## Registration form (one form for every signup on the page)
+Every signup button on the page (event "Inscribirme", invitation "Reservar mi plaza", summer course
+"Preinscribirme", "Inscribe tu entidad", guide "Avísame", diagnostic route, AI Act "Solicitar
+asesoramiento") opens the same form at `#inscripcion`, pre-filled with the activity or request.
+Delivery is set on `<form id="join-form">` in `index.html`:
+- `data-endpoint="https://…"` (recommended for production): a service that accepts a POST of form
+  data (an internal API, a Microsoft Power Automate HTTP trigger, or similar) and returns 2xx. Add
+  that host to the CSP `connect-src`.
+- `data-mailto="…"` (current interim setting, `escueladenegocios@pons.es`): while there is no
+  endpoint, submitting opens the visitor's mail app with the request already written to that address;
+  the visitor presses Send. The page also offers "copy the request" if no mail app opens. If the
+  endpoint fails, the form falls back to this email.
+- With neither set, the form only tells visitors it is not connected.
 The POST is `multipart/form-data` (browser `FormData`) with `Accept: application/json`. Fields:
 `tipo` (asesoramiento | curso | jornada), `nombre`*, `entidad`*, `email`*, `cargo`, `tecnologia`
 (all | web3 | ia | q), `actividad` (activity title or empty), `mensaje`, `privacidad`* (= "on"),

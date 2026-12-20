@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="css/site.css?v=18">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -47,6 +47,7 @@
       <a href="#guias">Guías</a>
       <a href="#red">Red de enlace</a>
       <a href="#agenda">Agenda</a>
+      <a class="nav__cta" href="#inscripcion">Inscríbete</a>
     </nav>
     <div class="focus" data-track role="group" aria-label="Elige tu tecnología">
       <button type="button" data-f="all" aria-pressed="true">Todas</button>
@@ -524,7 +525,7 @@
     <div class="wrap join">
       <div class="join__side reveal">
         <span class="label">Inscripción</span>
-        <h2>Solicita tu asesoramiento.</h2>
+        <h2 id="join-t">Solicita tu asesoramiento.</h2>
         <p>Apúntate a una actividad o pide asesoramiento. El equipo WAIQ te responde y confirma tu plaza.</p>
         <ol class="steps">
           <li><b>Solicita</b><span>Elige una actividad o cuéntanos tu situación.</span></li>
@@ -532,7 +533,7 @@
           <li><b>Accede a los servicios</b><span>Asesoramiento, formación y red durante todo el programa.</span></li>
         </ol>
       </div>
-      <form class="form reveal" id="join-form" method="post" action="" data-endpoint="" novalidate>
+      <form class="form reveal" id="join-form" method="post" action="" data-endpoint="" data-mailto="escueladenegocios@pons.es" novalidate>
         <p class="route-chip full" id="route-chip" hidden></p>
         <div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
         <div class="field full"><span id="lbl-kind" class="sr">Tipo de solicitud</span>
@@ -551,9 +552,14 @@
         <div class="field full"><label for="f-msg">Tu situación en una frase</label><textarea id="f-msg" name="mensaje"></textarea></div>
         <label class="check full"><input type="checkbox" name="privacidad" id="f-ok" required><span>Acepto la <a href="#privacidad" data-legal="privacidad">política de privacidad</a> y el tratamiento de mis datos para gestionar esta solicitud.</span></label>
         <small class="err full" id="e-f-ok" hidden>Necesitamos tu consentimiento para gestionar la solicitud.</small>
-        <div class="full"><button class="btn btn--solid btn--lift" type="submit">Enviar solicitud</button></div>
+        <div class="full"><button class="btn btn--solid btn--lift" type="submit">Enviar solicitud</button><p class="form__hint" id="mail-hint" hidden>Al enviar se abre tu correo con la solicitud ya escrita para <span id="mail-hint-to"></span>; solo tienes que pulsar Enviar.</p></div>
         <p class="rgpd full"><b>Información básica sobre protección de datos.</b> Responsable: PONS IP, S.A. Finalidad: gestionar tu solicitud y tu participación en el programa. Legitimación: tu consentimiento. Destinatarios: no se ceden datos a terceros, salvo a la Comunidad de Madrid para justificar la ayuda y por obligación legal. Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad. Más información en la <a href="#privacidad" data-legal="privacidad">política de privacidad</a>.</p>
         <p class="msg msg--ok" id="msg-ok" role="status">Solicitud recibida. Te escribiremos para confirmar.</p>
+        <div class="msg msg--mail" id="msg-mail" role="status">
+          <p><b>Último paso: pulsa Enviar en tu correo.</b> Hemos abierto tu programa de correo con la solicitud ya escrita para <span id="mail-to"></span>. Cuando la envíes, el equipo WAIQ te escribirá para confirmarla.</p>
+          <p>¿No se ha abierto? <a id="mail-again" href="#inscripcion">Ábrelo de nuevo</a> o <button class="linkbtn" type="button" id="mail-copy">copia la solicitud</button> y envíala a <span id="mail-to2"></span>.</p>
+          <p class="msg__note" id="mail-copied" aria-live="polite"></p>
+        </div>
         <p class="msg msg--warn" id="msg-warn" role="status">Formulario aún no conectado: esta versión de vista previa no envía datos. Tus respuestas no se han guardado.</p>
       </form>
     </div>
@@ -992,9 +998,9 @@
 </div>
 
 <script src="js/events.js?v=2" defer></script>
-<script src="js/site.js?v=16" defer></script>
+<script src="js/site.js?v=17" defer></script>
 <script src="js/did.js?v=1" defer></script>
-<script src="js/aid.js?v=9" defer></script>
+<script src="js/aid.js?v=10" defer></script>
 <script type="module" src="js/hero3d.js?v=10"></script>
 </body>
 </html>
