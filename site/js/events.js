@@ -2,55 +2,13 @@
    Each activity has its own invitation: content (intro, audience, takeaways, agenda) and its own look.
    Loaded before site.js, which renders the lists and opens the invitations. */
 window.WAIQ_EVENTS = [
-  /* ── Networking: opening, 8 sectoral days and the international meeting ── */
+  /* ── Jornadas 2027: presentation, international meeting and pilots ── */
   { k: 'jornada', t: ['web3', 'ia', 'q'], when: 'Enero 2027', where: 'Fundación PONS · Madrid y en línea', look: 'launch', fmt: 'Acto de presentación · 2 h',
     title: 'Presentación oficial de Madrid Territorio WAIQ', desc: 'Arranque del nodo de enlace: servicios, calendario 2027, pilotos y red de colaboradores.',
     intro: 'Arranca Madrid Territorio WAIQ, el nodo de enlace que conecta startups, pymes, universidades e instituciones para proteger y rentabilizar la innovación en Web3, IA y cuántica. Te contamos qué ofrecemos y cómo participar desde el primer día.',
     who: ['Empresas, startups y pymes tecnológicas', 'Universidades, centros de investigación y CSIC', 'Administraciones, asociaciones e inversores'],
     take: ['Los servicios de asesoramiento gratuitos y cómo pedirlos', 'El calendario 2027 de formación y networking', 'Contacto directo con la red de enlace'],
     prog: [['18:00', 'Bienvenida institucional'], ['18:20', 'Territorio WAIQ: objetivos, servicios y calendario'], ['18:50', 'Mesa: Madrid, potencia en tecnologías WAIQ'], ['19:30', 'Cóctel de networking']] },
-
-  { k: 'jornada', sector: 'IA', t: ['ia'], when: 'Febrero 2027', where: 'Madrid', look: 'neural', fmt: 'Jornada presencial · 4 h',
-    title: 'Jornada sectorial: Inteligencia artificial', desc: 'Empresas que ya usan IA cuentan qué funcionó, qué riesgos encontraron y cómo protegieron sus desarrollos.',
-    intro: 'La IA ya está en producción en muchas empresas madrileñas. En esta jornada, quienes la han implantado cuentan sus resultados, los riesgos que encontraron y cómo protegieron modelos, datos y resultados.',
-    who: ['Empresas que usan o desarrollan IA', 'Startups de IA en busca de clientes y socios', 'Proveedores tecnológicos y consultoras'],
-    take: ['Casos de uso reales con sus cifras', 'Cómo proteger un modelo y sus datos', 'Contactos con empresas y proveedores de IA'],
-    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: la IA en la empresa madrileña, hoy'], ['10:45', 'Casos de éxito: tres empresas, tres implantaciones'], ['11:45', 'Mesa: proteger lo que crea la IA'], ['12:45', 'Networking por mesas temáticas']] },
-
-  { k: 'jornada', sector: 'Web3', t: ['web3'], when: 'Marzo 2027', where: 'Madrid', look: 'blocks', fmt: 'Jornada presencial · 4 h',
-    title: 'Jornada sectorial: Web3', desc: 'Blockchain, tokenización e identidad digital: proyectos en marcha y el nuevo marco europeo.',
-    intro: 'Tokenización de activos, identidad digital y contratos inteligentes: proyectos madrileños en marcha y lo que cambia con MiCA y eIDAS 2.0 para quien emite, custodia o verifica.',
-    who: ['Startups blockchain, fintech y legaltech', 'Entidades financieras y emisores de certificados', 'Administraciones que exploran la identidad digital'],
-    take: ['Mapa de proyectos Web3 en Madrid', 'Claves de MiCA y eIDAS 2.0', 'Demo del piloto de identidad descentralizada'],
-    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: Web3 más allá de las criptomonedas'], ['10:45', 'Proyectos en marcha: tokenización e identidad'], ['11:45', 'Mesa: el marco europeo, MiCA y eIDAS 2.0'], ['12:30', 'Demo del piloto DID/VC y networking']] },
-
-  { k: 'jornada', sector: 'Cuántica', t: ['q'], when: 'Abril 2027', where: 'Madrid', look: 'qubit', fmt: 'Jornada presencial · 4 h',
-    title: 'Jornada sectorial: Tecnologías cuánticas', desc: 'Computación, comunicaciones y sensórica cuánticas: qué llega ya a la industria y cómo prepararse.',
-    intro: 'La cuántica deja el laboratorio: computación en la nube, comunicaciones seguras y sensores de precisión. Investigadores y empresas explican qué llega ya a la industria y cómo prepararse antes de que cambie la criptografía.',
-    who: ['Empresas industriales, energéticas y financieras', 'Grupos de investigación y centros tecnológicos', 'Responsables de ciberseguridad'],
-    take: ['Qué aplicaciones cuánticas son reales hoy', 'Hoja de ruta hacia la criptografía post-cuántica', 'Contacto con los grupos de investigación de Madrid'],
-    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: el estado real de la cuántica'], ['10:45', 'Casos: computación en la nube y sensórica'], ['11:45', 'Mesa: criptografía post-cuántica, ¿cuándo actuar?'], ['12:45', 'Networking investigación–empresa']] },
-
-  { k: 'jornada', sector: 'Ética', t: ['ia', 'web3', 'q'], when: 'Mayo 2027', where: 'Madrid', look: 'balance', fmt: 'Jornada presencial · 4 h',
-    title: 'Jornada sectorial: Ética tecnológica', desc: 'IA confiable, sesgos y responsabilidad: la ética como ventaja competitiva.',
-    intro: 'La confianza vende. Empresas, juristas y expertos en ética comparten cómo integrar principios éticos en productos de IA, Web3 y cuántica sin frenar la innovación, y cómo demostrarlo ante clientes y reguladores.',
-    who: ['Equipos de producto, datos y cumplimiento', 'Juristas y responsables de ética', 'Startups que venden a grandes empresas o a la Administración'],
-    take: ['Principios de IA confiable aplicados', 'Cómo auditar sesgos con medios propios', 'La herramienta de evaluación ética del piloto 01'],
-    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: ética por diseño, de la teoría al producto'], ['10:45', 'Casos: sesgos detectados y corregidos'], ['11:45', 'Mesa: responsabilidad y transparencia'], ['12:45', 'Taller con la herramienta de evaluación ética']] },
-
-  { k: 'jornada', sector: 'Regulación', t: ['ia', 'web3', 'q'], when: 'Junio 2027', where: 'Madrid', look: 'seal', fmt: 'Jornada presencial · 4 h',
-    title: 'Jornada sectorial: Regulación', desc: 'AI Act, MiCA, eIDAS 2.0 y protección de datos: calendario de obligaciones y cómo cumplir.',
-    intro: 'El calendario regulatorio europeo se acelera. Reguladores, abogados y empresas repasan las obligaciones del AI Act, MiCA, eIDAS 2.0 y el RGPD, y cómo convertir el cumplimiento en una ventaja.',
-    who: ['Direcciones legales y de cumplimiento', 'Startups que preparan su primera auditoría', 'Despachos y consultoras'],
-    take: ['Calendario de obligaciones 2025–2027', 'Lista de comprobación por reglamento', 'Contacto con referentes regulatorios'],
-    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: el mapa regulatorio europeo'], ['10:45', 'AI Act: lo que ya es obligatorio'], ['11:30', 'MiCA, eIDAS 2.0 y RGPD en Web3'], ['12:30', 'Mesa con reguladores y networking']] },
-
-  { k: 'jornada', sector: 'Financiación', t: ['ia', 'web3', 'q'], when: 'Julio 2027', where: 'Madrid', look: 'growth', fmt: 'Jornada presencial · 4 h',
-    title: 'Jornada sectorial: Financiación', desc: 'Inversores, ayudas públicas y fondos europeos. Con presentación de proyectos a inversores.',
-    intro: 'Cómo financiar un proyecto deep tech: capital riesgo, ayudas públicas, fondos europeos y el valor de la propiedad industrial ante un inversor. Incluye una sesión de presentación de proyectos ante inversores y aceleradoras.',
-    who: ['Startups y pymes que buscan financiación', 'Inversores, business angels y aceleradoras', 'Grupos de investigación con resultados transferibles'],
-    take: ['Mapa de ayudas y fondos para tecnologías WAIQ', 'Qué mira un inversor en tu cartera de PI', 'Reuniones con inversores tras los pitches'],
-    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: financiar la innovación deep tech'], ['10:45', 'Ayudas públicas y fondos europeos'], ['11:30', 'Pitches: proyectos ante inversores'], ['12:45', 'Reuniones uno a uno con inversores']] },
 
   { k: 'jornada', intl: true, t: ['web3', 'ia', 'q'], when: 'Septiembre 2027', where: 'Madrid · híbrido', look: 'globe', fmt: 'Encuentro anual · 1 día',
     title: 'Encuentro Internacional WAIQ-Madrid', desc: 'El encuentro anual de la red: Madrid con los hubs europeos y globales en IA, Web3 y cuántica.',
@@ -59,19 +17,35 @@ window.WAIQ_EVENTS = [
     take: ['Tendencias globales de las tres tecnologías', 'Alianzas con hubs europeos e internacionales', 'Visibilidad para tu proyecto ante la red'],
     prog: [['09:30', 'Bienvenida institucional'], ['10:00', 'Conferencia inaugural internacional'], ['11:00', 'Paneles: IA, Web3 y cuántica en el mundo'], ['13:00', 'Almuerzo de networking'], ['15:00', 'Madrid ante la red global: proyectos y alianzas'], ['17:00', 'Clausura']] },
 
-  { k: 'jornada', sector: 'Comercialización', t: ['ia', 'web3', 'q'], when: 'Octubre 2027', where: 'Madrid', look: 'market', fmt: 'Jornada presencial · 4 h',
-    title: 'Jornada sectorial: Comercialización', desc: 'Llevar la tecnología al mercado: licencias, modelos de negocio y valor de la PI.',
-    intro: 'Tener la tecnología no basta: hay que venderla. Modelos de negocio, licencias, precios y la propiedad industrial como argumento comercial, contados por empresas que ya han llegado al mercado.',
-    who: ['Startups en fase de ventas', 'Pymes que licencian o compran tecnología', 'Equipos de desarrollo de negocio'],
-    take: ['Modelos de licencia y de precio', 'Cómo usar tu PI en la negociación', 'Contactos con clientes y socios comerciales'],
-    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: de la tecnología al producto'], ['10:45', 'Licencias: modelos y errores frecuentes'], ['11:45', 'Casos: tres empresas que llegaron al mercado'], ['12:45', 'Networking comprador–proveedor']] },
 
-  { k: 'jornada', sector: 'Transferencia', t: ['ia', 'web3', 'q'], when: 'Noviembre 2027', where: 'Madrid', look: 'transfer', fmt: 'Jornada presencial · 4 h',
-    title: 'Jornada sectorial: Transferencia de tecnología', desc: 'Universidades, CSIC y empresas: cómo pasar los resultados de investigación a la industria.',
-    intro: 'Madrid tiene una de las mayores concentraciones de investigación de Europa. Universidades, CSIC y empresas comparten cómo convertir resultados en patentes, licencias y spin-offs, y cómo acordar la titularidad.',
-    who: ['Investigadores y oficinas de transferencia (OTRI)', 'Empresas que buscan tecnología', 'Emprendedores académicos y spin-offs'],
-    take: ['Modelos de acuerdo y titularidad', 'Rutas de licencia y creación de spin-offs', 'Catálogo de tecnologías disponibles'],
-    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: transferencia en Madrid, cifras y retos'], ['10:45', 'Del resultado a la patente'], ['11:45', 'Mesa: UCM, UAM, UC3M, UPM y CSIC con empresas'], ['12:45', 'Escaparate de tecnologías y networking']] },
+  /* ── Encuentros sectoriales 2027 ── */
+  { k: 'sector', sector: 'Tecnológico y startups', t: ['web3', 'ia', 'q'], when: 'Abril 2027', where: 'Madrid', look: 'growth', fmt: 'Encuentro presencial · 4 h',
+    title: 'Encuentro sectorial: sector tecnológico y startups', desc: 'Innovadores, corporates, inversores y el ecosistema de propiedad intelectual.',
+    intro: 'Startups, empresas tecnológicas, corporates e inversores frente a frente: cómo proteger la innovación desde el primer día, qué valora un inversor de tu cartera de propiedad industrial y cómo colaborar con grandes empresas sin perder el control de tu tecnología.',
+    who: ['Startups y scaleups de IA, Web3 y cuántica', 'Corporates con programas de innovación abierta', 'Inversores, aceleradoras e incubadoras'],
+    take: ['Estrategia de PI para startups: qué proteger primero', 'Claves para negociar con corporates: NDA, pruebas de concepto y licencias', 'Presentación de proyectos ante inversores'],
+    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: la PI como palanca de crecimiento de una startup'], ['10:45', 'Mesa: corporates e innovación abierta'], ['11:45', 'Presentación de proyectos ante inversores'], ['12:45', 'Networking']] },
+
+  { k: 'sector', sector: 'Industrial y manufacturero', t: ['q', 'ia'], when: 'Junio 2027', where: 'Madrid', look: 'transfer', fmt: 'Encuentro presencial · 4 h',
+    title: 'Encuentro sectorial: sector industrial y manufacturero', desc: 'Innovación, patentes y cuántica en la industria madrileña.',
+    intro: 'La industria madrileña ante la IA y la cuántica: optimización de procesos, mantenimiento predictivo, sensores de precisión y ciberseguridad post-cuántica, y cómo proteger con patentes y secretos industriales lo que se desarrolla en planta.',
+    who: ['Empresas industriales y manufactureras', 'Ingenierías y proveedores de automatización', 'Centros tecnológicos y clústeres industriales'],
+    take: ['Casos de IA y cuántica aplicados a la industria', 'Patente o secreto industrial: cómo decidir', 'Contactos con centros tecnológicos y proveedores'],
+    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: la industria se encuentra con la IA y la cuántica'], ['10:45', 'Casos de planta: optimización y mantenimiento predictivo'], ['11:45', 'Mesa: patentes, secretos industriales y vigilancia tecnológica'], ['12:45', 'Networking con centros tecnológicos y clústeres']] },
+
+  { k: 'sector', sector: 'Servicios y consultoría', t: ['web3', 'ia'], when: 'Julio 2027', where: 'Madrid', look: 'market', fmt: 'Encuentro presencial · 4 h',
+    title: 'Encuentro sectorial: servicios y consultoría', desc: 'La PI como activo de negocio para despachos, consultoras y servicios profesionales.',
+    intro: 'Despachos, consultoras y empresas de servicios profesionales ante la IA generativa y la Web3: nuevos servicios para sus clientes, riesgos de confidencialidad y de quién es lo que generan las herramientas de IA.',
+    who: ['Despachos de abogados y asesorías', 'Consultoras y empresas de servicios profesionales', 'Responsables de innovación y gestión del conocimiento'],
+    take: ['Uso seguro de la IA generativa con información de clientes', 'La PI como servicio y como activo de negocio', 'Nuevas oportunidades de asesoramiento en Web3 e IA'],
+    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: los servicios profesionales en la era de la IA'], ['10:45', 'Confidencialidad, datos y propiedad de los resultados de la IA'], ['11:45', 'Mesa: nuevos servicios en Web3 e IA'], ['12:45', 'Networking']] },
+
+  { k: 'sector', sector: 'Salud y biotecnología', t: ['ia', 'q'], when: 'Septiembre 2027', where: 'Madrid', look: 'balance', fmt: 'Encuentro presencial · 4 h',
+    title: 'Encuentro sectorial: salud y biotecnología', desc: 'Protección de desarrollos biotecnológicos y tecnologías aplicadas a la salud.',
+    intro: 'IA para el diagnóstico, simulación cuántica de moléculas y datos de salud: cómo proteger los desarrollos biotecnológicos y médicos, y qué exigen el AI Act y la normativa de productos sanitarios.',
+    who: ['Empresas biotecnológicas y de tecnología sanitaria', 'Hospitales e institutos de investigación sanitaria', 'Startups de salud digital'],
+    take: ['Estrategia de patentes en biotecnología y salud', 'IA de alto riesgo en sanidad: obligaciones del AI Act', 'Contactos con hospitales, investigadores e inversores del sector'],
+    prog: [['09:30', 'Acreditación y café'], ['10:00', 'Ponencia: IA y cuántica en salud y biotecnología'], ['10:45', 'Patentar en biotecnología: plazos, datos y ensayos'], ['11:45', 'Mesa: IA sanitaria, AI Act y productos sanitarios'], ['12:45', 'Networking']] },
 
   /* ── Formación: seminars and the summer course in Harvard ── */
   { k: 'seminario', t: ['ia'], when: 'Ene–Feb 2027', where: 'Híbrido · Madrid y en línea', look: 'circuit', fmt: '2 sesiones de 3 h · híbrido',
@@ -124,7 +98,12 @@ window.WAIQ_EVENTS = [
     take: ['Protocolo de auditoría de sesgo', 'Lista de comprobación de explicabilidad', 'Itinerario hacia ISO/IEC 42001 y el AI Act'],
     prog: [['10:00', 'IA confiable en la práctica'], ['10:45', 'Detectar y medir sesgos: herramientas y métricas'], ['11:45', 'Explicabilidad y supervisión humana'], ['12:30', 'Certificación: ISO/IEC 42001 y AI Act'], ['13:15', 'Taller con la herramienta de evaluación ética (piloto 01)']] },
 
-  { k: 'piloto', t: ['web3', 'ia'], when: 'Noviembre 2027', where: 'Madrid', title: 'Presentación de los pilotos WAIQ', desc: 'Evaluación ética del AI Act e identidad DID/VC, presentadas a empresas.' }
+  { k: 'jornada', pilots: true, t: ['web3', 'ia'], when: 'Noviembre 2027', where: 'Madrid', look: 'neural', fmt: 'Jornada de presentación · 3 h',
+    title: 'Presentación de los pilotos WAIQ', desc: 'Evaluación ética para el AI Act e identidad descentralizada DID/VC, presentadas a empresas.',
+    intro: 'Presentamos los resultados de los dos pilotos del programa: la herramienta de evaluación ética para el AI Act y el sistema de identidad descentralizada W3C DID + Verifiable Credentials, con demostraciones en directo y las organizaciones que los han validado.',
+    who: ['Empresas que usan IA o emiten certificados', 'Administraciones públicas', 'Universidades, centros y desarrolladores'],
+    take: ['Acceso libre a las dos herramientas', 'Demostración en directo de cada piloto', 'Presentación de la guía 1: IA ética y evaluación de riesgos'],
+    prog: [['10:00', 'Bienvenida'], ['10:15', 'Piloto 01: evaluación ética para el AI Act'], ['11:00', 'Piloto 02: identidad descentralizada DID/VC'], ['11:45', 'Las organizaciones piloto cuentan su experiencia'], ['12:30', 'Presentación de la guía 1 y networking']] }
 ];
 
 /* Invitation looks: palette, layout and artwork. Every activity has its own. */

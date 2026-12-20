@@ -13,7 +13,7 @@
   /* ── Content ─────────────────────────────────────── */
   const EVENTS = window.WAIQ_EVENTS || [];
   const LOOKS = window.WAIQ_LOOKS || {};
-  const KIND = { seminario: 'Formación', jornada: 'Jornada', piloto: 'Piloto', guia: 'Guía' };
+  const KIND = { seminario: 'Formación', jornada: 'Jornada', sector: 'Encuentro sectorial', piloto: 'Piloto', guia: 'Guía' };
 
   const READS = [
     { t: ['q'], cat: 'Computación cuántica', date: 'Diciembre 2026', title: 'La cuántica ya importa: por qué tu empresa no puede esperar', excerpt: 'No hace falta tener un ordenador cuántico para que la cuántica afecte a tu negocio. Seguridad, patentes y talento: lo que conviene saber hoy.', body: ['La computación cuántica trabaja con cúbits, que pueden combinar estados y entrelazarse entre sí. Para ciertos problemas, como simular moléculas y materiales, optimizar rutas o carteras, o factorizar números muy grandes, promete resultados que ningún ordenador clásico alcanzaría en un tiempo razonable.', 'Su primer impacto en las empresas no llegará por la potencia de cálculo, sino por la seguridad. Buena parte del cifrado actual, como RSA o la criptografía de curva elíptica, se apoya en problemas que un ordenador cuántico suficientemente grande podría resolver. Por eso preocupa la estrategia de «almacenar ahora, descifrar después»: datos robados hoy pueden quedar expuestos dentro de unos años.', 'La respuesta ya existe. En agosto de 2024 el NIST de Estados Unidos publicó los primeros estándares de criptografía post-cuántica (FIPS 203, 204 y 205), y la Unión Europea ha acordado una hoja de ruta para que los Estados miembros empiecen la transición y protejan las infraestructuras críticas hacia 2030.', 'También es una carrera de propiedad intelectual. Las solicitudes de patentes en tecnologías cuánticas crecen cada año y Europa compite con Estados Unidos y China. Proteger el hardware, el software y el conocimiento, con patentes o como secreto empresarial, decidirá quién podrá explotar comercialmente estas tecnologías.', 'Qué hacer ahora: identificar qué datos y sistemas dependen de criptografía vulnerable, preguntar a tus proveedores por su plan post-cuántico, vigilar las patentes de tu sector y formar a tu equipo. WAIQ te acompaña con vigilancia tecnológica, asesoramiento en propiedad intelectual y el seminario sobre activos cuánticos.'] },
@@ -70,12 +70,25 @@
       ${acts(i, 'crs__act')}
     </article>`;
   }).join('');
-  /* Jornadas: event tickets */
-  $('#days-list').innerHTML = EVENTS.map((e, i) => {
+  /* Jornadas: big feature cards along the year */
+  const LBL = e => e.intl ? 'Encuentro internacional' : e.pilots ? 'Jornada de pilotos' : 'Acto de presentación';
+  $('#jor-list').innerHTML = EVENTS.map((e, i) => {
     if (e.k !== 'jornada') return '';
-    return `<article class="evc tkt tone-${tone(e)}" id="ev-${e.id}" data-k="jornada" data-t="${e.t.join(' ')}">
-      <div class="tkt__stub"><span>Jornada</span><b>${esc(monOf(e.when))}</b><small>${esc(yrOf(e))}</small></div>
-      <div class="tkt__main"><p class="tkt__k">${esc(e.where)}</p><h4>${esc(e.title)}</h4><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}</div>${acts(i, 'tkt__act')}</div>
+    return `<article class="evc jor lk-${e.look}" id="ev-${e.id}" data-k="jornada" data-t="${e.t.join(' ')}">
+      <div class="jor__art" aria-hidden="true">${(LOOKS[e.look] || {}).art || ''}</div>
+      <p class="jor__when"><b>${esc(e.when.replace(/\s*\d{4}$/, ''))}</b> ${esc(yrOf(e))}</p>
+      <p class="jor__k">${esc(LBL(e))}</p>
+      <h4>${esc(e.title)}</h4><p class="jor__d">${esc(e.desc)}</p>
+      <p class="jor__where">${esc(e.where)}</p>
+      ${acts(i, 'jor__act')}
+    </article>`;
+  }).join('');
+  /* Encuentros sectoriales: event tickets */
+  $('#days-list').innerHTML = EVENTS.map((e, i) => {
+    if (e.k !== 'sector') return '';
+    return `<article class="evc tkt tone-${tone(e)}" id="ev-${e.id}" data-k="sector" data-t="${e.t.join(' ')}">
+      <div class="tkt__stub"><span>Sector</span><b>${esc(monOf(e.when))}</b><small>${esc(yrOf(e))}</small></div>
+      <div class="tkt__main"><p class="tkt__k">${esc(e.sector)} · ${esc(e.where)}</p><h4>${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(e.title.replace('Encuentro sectorial: ', '')))}</h4><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}</div>${acts(i, 'tkt__act')}</div>
     </article>`;
   }).join('');
 
@@ -87,8 +100,8 @@
   const inv = $('#inv');
   let invEv = null;
   const invURL = e => location.href.split('#')[0] + '#invitacion/' + e.id;
-  const invKind = e => e.summer ? 'Curso de verano' : e.k === 'jornada' ? (e.intl ? 'Encuentro anual' : e.sector ? 'Jornada sectorial' : 'Presentación') : 'Formación';
-  const invKick = e => e.summer ? 'Te invitamos al curso de verano' : e.k === 'jornada' ? (e.intl ? 'Te invitamos al encuentro internacional' : e.sector ? 'Te invitamos a la jornada de networking' : 'Te invitamos al acto de presentación') : 'Te invitamos al seminario';
+  const invKind = e => e.summer ? 'Curso de verano' : e.k === 'sector' ? 'Encuentro sectorial' : e.k === 'jornada' ? (e.intl ? 'Encuentro anual' : e.pilots ? 'Jornada' : 'Presentación') : 'Formación';
+  const invKick = e => e.summer ? 'Te invitamos al curso de verano' : e.k === 'sector' ? 'Te invitamos al encuentro sectorial' : e.k === 'jornada' ? (e.intl ? 'Te invitamos al encuentro internacional' : e.pilots ? 'Te invitamos a la presentación de los pilotos' : 'Te invitamos al acto de presentación') : 'Te invitamos al seminario';
   const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
   const openInv = (e, push) => {
     invEv = e;
@@ -160,7 +173,8 @@
       $(out).textContent = `${n} ${n === 1 ? one : many}${f !== 'all' ? ' de ' + TECH[f] : ''}`;
     };
     count('#train-list', '#train-empty', '#train-count', 'seminario', 'seminarios');
-    count('#days-list', '#days-empty', '#days-count', 'jornada', 'jornadas');
+    count('#days-list', '#days-empty', '#days-count', 'encuentro', 'encuentros');
+    count('#jor-list', '#jor-empty', '#jor-count', 'jornada', 'jornadas');
   };
 
   /* ── Articles ────────────────────────────────────── */
@@ -210,7 +224,7 @@
   const actSel = $('#f-act');
   const fillActs = () => {
     const tipo = form.tipo.value;
-    const want = tipo === 'curso' ? ['seminario'] : tipo === 'jornada' ? ['jornada'] : ['seminario', 'jornada'];
+    const want = tipo === 'curso' ? ['seminario'] : tipo === 'jornada' ? ['jornada', 'sector'] : ['seminario', 'jornada', 'sector'];
     const keep = actSel.value;
     actSel.innerHTML = '<option value="">Ninguna en concreto</option>' + EVENTS.filter(e => want.includes(e.k))
       .map(e => `<option value="${esc(e.title)}">${esc(e.title)} · ${esc(e.when)}</option>`).join('');
@@ -231,10 +245,10 @@
   evBox.addEventListener('click', e => {
     const b = e.target.closest('[data-signup]'); if (!b) return;
     const ev = EVENTS[+b.dataset.signup];
-    goForm(ev.k === 'jornada' ? 'jornada' : 'curso', ev.title);
+    goForm(ev.k === 'seminario' ? 'curso' : 'jornada', ev.title);
   });
   $$('[data-notify]').forEach(b => b.addEventListener('click', () => goForm('curso', '', 'Quiero recibir la guía «' + b.dataset.notify + '» cuando se publique.')));
-  $('#inv-go').addEventListener('click', () => { const e = invEv; closeInv(); if (e) goForm(e.k === 'jornada' ? 'jornada' : 'curso', e.title); });
+  $('#inv-go').addEventListener('click', () => { const e = invEv; closeInv(); if (e) goForm(e.k === 'seminario' ? 'curso' : 'jornada', e.title); });
   fromHash();
 
   function showErr(el, on) {
