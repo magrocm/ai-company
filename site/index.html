@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=27">
+<link rel="stylesheet" href="css/site.css?v=29">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -149,8 +149,14 @@
       <div class="sec__head reveal">
         <span class="label">Tres tecnologías</span>
         <h2>Qué puedes proteger y qué te exige la ley, tecnología a tecnología.</h2>
-        <p>Elige una tecnología arriba y toda la página se ajusta a ella: servicios, agenda, artículos y formulario.</p>
+        <p>Elige una tecnología para destacarla y ver qué puedes proteger, qué te exige la ley y qué actividades tienes en Networking.</p>
       </div>
+      <div class="yrs-bar yrs-bar--tech"><span>Tecnología</span><div class="focus" data-track role="group" aria-label="Elige tecnología">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button type="button" data-f="web3" aria-pressed="false">Web3</button>
+        <button type="button" data-f="ia" aria-pressed="false">IA</button>
+        <button type="button" data-f="q" aria-pressed="false">Cuántica</button>
+      </div></div>
       <div class="ledger">
         <article class="tech reveal c-web3" data-t="web3" id="tec-web3">
           <div><h3><i></i>Web3 e identidad</h3><p class="tech__sub">Blockchain · Identidad · Gobernanza</p></div>
@@ -627,7 +633,7 @@
           </button>
           <button class="eco__n" type="button" data-agent="emp" style="--x:79.7%;--y:25.1%;--ag:#7B61F0" aria-haspopup="dialog">
             <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
-            <b>Empresas y startups</b><small>2 entidades · Ver</small>
+            <b>Empresas y startups</b><small>1 entidad · Ver</small>
           </button>
           <button class="eco__n" type="button" data-agent="adm" style="--x:87.0%;--y:58.9%;--ag:#D9344F" aria-haspopup="dialog">
             <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6"/></svg></span>
@@ -647,7 +653,7 @@
           </button>
           <button class="eco__n" type="button" data-agent="aso" style="--x:20.3%;--y:25.1%;--ag:#B8892A" aria-haspopup="dialog">
             <span class="eco__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></span>
-            <b>Asociaciones y fundaciones</b><small>7 entidades · Ver</small>
+            <b>Asociaciones y fundaciones</b><small>8 entidades · Ver</small>
           </button>
         </div>
         <div class="eco__foot"><p>Pulsa un agente del mapa para ver las entidades que ya forman parte de la red.</p><button class="btn btn--solid" type="button" data-join="">Inscribe tu entidad en la red</button></div>
@@ -833,8 +839,8 @@
       <button class="agd__x" type="button" data-close aria-label="Cerrar">✕</button>
     </header>
     <p class="agd__role">Deep tech, IA, Web3, cuántica y otros sectores tecnológicos. Integran tecnologías, participan en los pilotos y presentan proyectos en jornadas y en el curso de verano.</p>
-    <p class="agd__h">2 entidades en la red</p>
-    <ul class="agd__logos"><li class="lc lc--featured"><a href="https://www.ponsip.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/pons-ip.svg" alt="Logotipo de PONS IP" loading="lazy"></span><span class="lc__t"><span class="lc__badge">Promotor de Territorio WAIQ</span><b>PONS IP</b><small>Consultora global de propiedad industrial e intelectual: protege, gestiona y defiende marcas, patentes y desarrollos tecnológicos en más de 180 países.</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><div><span class="lc__logo has-img"><img src="assets/partners/asti.png" alt="Logotipo de ASTI Talent &amp; Tech Foundation" loading="lazy"></span><span class="lc__t"><b>ASTI Talent &amp; Tech Foundation</b><small>Fundación ASTI: talento y tecnología, robótica e industria 4.0</small></span></div></li><li class="lc lc--join"><button type="button" data-join="Empresas tecnológicas y startups"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a empresas de cualquier sector tecnológico.</small></span></button></li></ul>
+    <p class="agd__h">1 entidad en la red</p>
+    <ul class="agd__logos"><li class="lc lc--featured"><a href="https://www.ponsip.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/pons-ip.svg" alt="Logotipo de PONS IP" loading="lazy"></span><span class="lc__t"><span class="lc__badge">Promotor de Territorio WAIQ</span><b>PONS IP</b><small>Consultora global de propiedad industrial e intelectual: protege, gestiona y defiende marcas, patentes y desarrollos tecnológicos en más de 180 países.</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Empresas tecnológicas y startups"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a empresas de cualquier sector tecnológico.</small></span></button></li></ul>
   </div>
 </dialog>
 <dialog class="agd" id="agd-adm" aria-labelledby="agd-adm-t" style="--ag:#D9344F">
@@ -893,8 +899,8 @@
       <button class="agd__x" type="button" data-close aria-label="Cerrar">✕</button>
     </header>
     <p class="agd__role">Amplifican el alcance entre empresas y profesionales: canal de difusión de guías, seminarios y jornadas en el tejido empresarial madrileño.</p>
-    <p class="agd__h">7 entidades en la red</p>
-    <ul class="agd__logos"><li class="lc"><a href="https://www.fundacionpons.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-pons.png" alt="Logotipo de Fundación PONS" loading="lazy"></span><span class="lc__t"><b>Fundación PONS</b><small>Sede de Territorio WAIQ</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.coiim.es" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/coiim.svg" alt="Logotipo de Colegio Oficial de Ingenieros Industriales de Madrid" loading="lazy"></span><span class="lc__t"><b>Colegio Oficial de Ingenieros Industriales de Madrid</b><small>Colegio profesional</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundaciontelefonica.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-telefonica.svg" alt="Logotipo de Fundación Telefónica" loading="lazy"></span><span class="lc__t"><b>Fundación Telefónica</b><small>Fundación</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundacionbankinter.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-bankinter.png" alt="Logotipo de Fundación Bankinter" loading="lazy"></span><span class="lc__t"><b>Fundación Bankinter</b><small>Fundación de la Innovación Bankinter</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.camaramadrid.es" target="_blank" rel="noopener"><span class="lc__logo"><span class="lc__wm"><i>CC</i><span>Cámara de Comercio de Madrid</span></span></span><span class="lc__t"><b>Cámara de Comercio de Madrid</b><small>Institución</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://madridforoempresarial.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#102D8B"><img src="assets/partners/madrid-foro.png" alt="Logotipo de Madrid Foro Empresarial" loading="lazy"></span><span class="lc__t"><b>Madrid Foro Empresarial</b><small>Asociación empresarial</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.digitales.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#26254C"><img src="assets/partners/digitales.png" alt="Logotipo de DigitalES" loading="lazy"></span><span class="lc__t"><b>DigitalES</b><small>Asociación Española para la Digitalización · DigitalES Quantum</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Asociaciones, instituciones y fundaciones"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a colegios profesionales, asociaciones y fundaciones.</small></span></button></li></ul>
+    <p class="agd__h">8 entidades en la red</p>
+    <ul class="agd__logos"><li class="lc"><a href="https://www.fundacionpons.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-pons.png" alt="Logotipo de Fundación PONS" loading="lazy"></span><span class="lc__t"><b>Fundación PONS</b><small>Sede de Territorio WAIQ</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.coiim.es" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/coiim.svg" alt="Logotipo de Colegio Oficial de Ingenieros Industriales de Madrid" loading="lazy"></span><span class="lc__t"><b>Colegio Oficial de Ingenieros Industriales de Madrid</b><small>Colegio profesional</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundaciontelefonica.com" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-telefonica.svg" alt="Logotipo de Fundación Telefónica" loading="lazy"></span><span class="lc__t"><b>Fundación Telefónica</b><small>Fundación</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.fundacionbankinter.org" target="_blank" rel="noopener"><span class="lc__logo has-img"><img src="assets/partners/fundacion-bankinter.png" alt="Logotipo de Fundación Bankinter" loading="lazy"></span><span class="lc__t"><b>Fundación Bankinter</b><small>Fundación de la Innovación Bankinter</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><div><span class="lc__logo has-img"><img src="assets/partners/asti.png" alt="Logotipo de ASTI Talent &amp; Tech Foundation" loading="lazy"></span><span class="lc__t"><b>ASTI Talent &amp; Tech Foundation</b><small>Fundación ASTI: talento y tecnología, robótica e industria 4.0</small></span></div></li><li class="lc"><a href="https://www.camaramadrid.es" target="_blank" rel="noopener"><span class="lc__logo"><span class="lc__wm"><i>CC</i><span>Cámara de Comercio de Madrid</span></span></span><span class="lc__t"><b>Cámara de Comercio de Madrid</b><small>Institución</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://madridforoempresarial.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#102D8B"><img src="assets/partners/madrid-foro.png" alt="Logotipo de Madrid Foro Empresarial" loading="lazy"></span><span class="lc__t"><b>Madrid Foro Empresarial</b><small>Asociación empresarial</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc"><a href="https://www.digitales.es" target="_blank" rel="noopener"><span class="lc__logo has-img lc__logo--fill" style="background:#26254C"><img src="assets/partners/digitales.png" alt="Logotipo de DigitalES" loading="lazy"></span><span class="lc__t"><b>DigitalES</b><small>Asociación Española para la Digitalización · DigitalES Quantum</small></span><span class="lc__go">Visitar web ↗</span></a></li><li class="lc lc--join"><button type="button" data-join="Asociaciones, instituciones y fundaciones"><span class="lc__plus" aria-hidden="true">+</span><span class="lc__t"><b>Tu entidad</b><small>Abierta a colegios profesionales, asociaciones y fundaciones.</small></span></button></li></ul>
   </div>
 </dialog>
 <div class="aid" id="aid" data-webhook="" data-formato="json" data-campana="territorio-waiq" hidden role="dialog" aria-modal="true" aria-labelledby="aid-title">
