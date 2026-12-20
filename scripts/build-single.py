@@ -24,12 +24,15 @@ pairs = [x.strip().split(' as ') for x in m.group(1).split(',')]
 three = three[:m.start()] + 'return {' + ','.join(f'{p[1]}:{p[0]}' if len(p) == 2 else f'{p[0]}:{p[0]}' for p in pairs) + '};'
 hero = rd('js/hero3d.js').replace("import * as THREE from '../vendor/three.module.min.js';", '')
 gl = '(function(){"use strict";\nconst THREE=(function(){\n' + three + '\n})();\n' + hero + '\n})();'
-js = rd('js/site.js')
-assert '</script' not in js + gl
-h = h.replace('<script src="js/site.js" defer></script>', '<script>\n' + js + '\n</script>')
-aid = rd('js/aid.js'); assert '</script' not in aid
-h = h.replace('<script src="js/aid.js" defer></script>', '<script>\n' + aid + '\n</script>')
+assert '</script' not in gl
+for name in ('events', 'site', 'did', 'aid'):  # same order as the page; events.js must run before site.js
+    js = rd(f'js/{name}.js'); assert '</script' not in js
+    tag = f'<script src="js/{name}.js" defer></script>'
+    assert tag in h, tag
+    h = h.replace(tag, '<script>\n' + js + '\n</script>')
 h = h.replace('<script type="module" src="js/hero3d.js"></script>', '<script>\n' + gl + '\n</script>')
-assert 'src="js/' not in h and 'assets/fonts' not in h
+for n in set(re.findall(r'"assets/logos/([\w-]+)\.webp"', h)):  # logos used inside the scripts (invitations)
+    h = h.replace(f'"assets/logos/{n}.webp"', '"' + b64(f'assets/logos/{n}.webp', 'image/webp') + '"')
+assert 'src="js/' not in h and 'assets/fonts' not in h and 'assets/logos' not in h
 open(out, 'w', encoding='utf-8').write(h)
 print(out, len(h) // 1024, 'KB')

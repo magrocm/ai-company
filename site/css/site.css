@@ -1636,3 +1636,15 @@ html.aid-open, html.aid-open body { overflow: hidden; }
 .lc--join > button { cursor: pointer; border: 2px dashed color-mix(in oklab, var(--ag) 45%, var(--line)); background: color-mix(in oklab, var(--ag) 4%, #fff); grid-template-rows: 120px auto; }
 .lc--join > button:hover { border-color: var(--ag); }
 .lc__plus { display: grid; place-items: center; font: 300 54px/1 var(--f-display); color: var(--ag); }
+/* Join form: delivery by email while the endpoint is pending, and the menu link to the form */
+.msg--mail { background: #E8F0FE; color: #0F2E66; }
+.msg--mail p { margin: 0; }
+.msg--mail p + p { margin-top: 8px; font-size: 14.5px; }
+.msg--mail a, .linkbtn { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.msg__note:empty { display: none; }
+.form__hint { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+.form__hint[hidden] { display: none; }
+#join-form { scroll-margin-top: 8px; }
+.nav .nav__cta { display: none; }
+@media (max-width: 1360px) { .nav.is-open .nav__cta { display: block; font-weight: 700; color: var(--cta); } }

@@ -159,9 +159,9 @@
     const e = EVENTS.find(x => x.id === m[1]); if (e) openInv(e, false);
   };
   window.addEventListener('hashchange', fromHash);
-  evBox.addEventListener('click', e => {
+  document.addEventListener('click', e => {
     const b = e.target.closest('[data-inv]'); if (!b) return;
-    openInv(EVENTS[+b.dataset.inv], true);
+    const ev = EVENTS[+b.dataset.inv]; if (ev) openInv(ev, true);
   });
 
   const applyAgenda = () => {
@@ -219,9 +219,18 @@
   try { saved = localStorage.getItem('waiq-focus') || 'all'; } catch (e) {}
   setFocus(saved);
 
-  /* ── Form ────────────────────────────────────────── */
+  /* ── Form ────────────────────────────────────────
+     Every "Inscribirme / Reservar / Inscribe tu entidad / Avísame" button on the page lands here,
+     pre-filled. Delivery: POST to data-endpoint when IT sets one; otherwise a ready-written email to
+     data-mailto opens in the visitor's mail app (nothing is lost while the endpoint is pending). */
   const form = $('#join-form');
   const actSel = $('#f-act');
+  const chip = $('#route-chip');
+  const KIND_UI = {
+    asesoramiento: ['Solicita tu asesoramiento.', 'Enviar solicitud', 'Solicitud de asesoramiento'],
+    curso: ['Inscríbete en la formación.', 'Enviar inscripción', 'Inscripción en formación'],
+    jornada: ['Reserva tu plaza.', 'Enviar inscripción', 'Inscripción en jornada']
+  };
   const fillActs = () => {
     const tipo = form.tipo.value;
     const want = tipo === 'curso' ? ['seminario'] : tipo === 'jornada' ? ['jornada', 'sector'] : ['seminario', 'jornada', 'sector'];
@@ -229,28 +238,56 @@
     actSel.innerHTML = '<option value="">Ninguna en concreto</option>' + EVENTS.filter(e => want.includes(e.k))
       .map(e => `<option value="${esc(e.title)}">${esc(e.title)} · ${esc(e.when)}</option>`).join('');
     if ([...actSel.options].some(o => o.value === keep)) actSel.value = keep;
+    const ui = KIND_UI[tipo] || KIND_UI.asesoramiento;
+    const h = $('#join-t'); if (h) h.textContent = ui[0];
+    form.querySelector('button[type="submit"]').textContent = ui[1];
   };
-  $$('input[name="tipo"]', form).forEach(r => r.addEventListener('change', fillActs));
+  const setChip = (text, kind) => {
+    chip.textContent = text || ''; chip.hidden = !text;
+    if (kind) chip.dataset.kind = kind; else delete chip.dataset.kind;
+  };
+  const userChange = () => { if (chip.dataset.kind === 'act') setChip(''); };
+  $$('input[name="tipo"]', form).forEach(r => r.addEventListener('change', () => { fillActs(); userChange(); }));
+  actSel.addEventListener('change', userChange);
   fillActs();
 
-  const goForm = (tipo, act, msg) => {
+  /* Scroll to the form itself: on phones the intro sits above it and hid the fields. */
+  const goForm = (tipo, act, msg, chipText, chipKind) => {
     const r = form.querySelector(`input[name="tipo"][value="${tipo}"]`); if (r) r.checked = true;
     fillActs();
-    if (act) actSel.value = act;
+    actSel.value = act || '';
     if (msg != null) $('#f-msg').value = msg;
+    setChip(chipText, chipKind);
+    $('#msg-ok').classList.remove('is-on'); $('#msg-warn').classList.remove('is-on'); $('#msg-mail').classList.remove('is-on');
     syncTracks();
-    $('#inscripcion').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    const target = matchMedia('(max-width: 900px)').matches ? form : $('#inscripcion');
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduce ? 0 : 700);
   };
-  evBox.addEventListener('click', e => {
-    const b = e.target.closest('[data-signup]'); if (!b) return;
-    const ev = EVENTS[+b.dataset.signup];
-    goForm(ev.k === 'seminario' ? 'curso' : 'jornada', ev.title);
+  const signupEvent = ev => {
+    if (!ev) return;
+    goForm(ev.k === 'seminario' ? 'curso' : 'jornada', ev.title, null, `${ev.summer ? 'Preinscripción' : 'Inscripción'} · ${ev.title} · ${ev.when}`, 'act');
+    $('#f-tech').value = ev.t.length === 1 ? ev.t[0] : 'all';
+  };
+  window.WAIQ_FORM = { go: goForm };
+  /* One delegated listener, so buttons added or moved later (red de enlace, agenda…) keep working. */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-signup],[data-join],[data-notify]');
+    const d = t && t.closest('dialog'); if (d && d.open) d.close();  /* e.g. "Inscribe tu entidad" inside a red de enlace dialog */
+    const s = e.target.closest('[data-signup]');
+    if (s) { e.preventDefault(); signupEvent(EVENTS[+s.dataset.signup]); return; }
+    const j = e.target.closest('[data-join]');
+    if (j) {
+      e.preventDefault();
+      const cat = j.dataset.join;
+      goForm('asesoramiento', '', 'Quiero que mi entidad forme parte de la red de enlace Territorio WAIQ' + (cat ? ', en la categoría «' + cat + '»' : '') + '.\nEntidad: ',
+        'Alta en la red de enlace' + (cat ? ' · ' + cat : ''), 'join');
+      return;
+    }
+    const n = e.target.closest('[data-notify]');
+    if (n) { e.preventDefault(); goForm('curso', '', 'Quiero recibir la guía «' + n.dataset.notify + '» cuando se publique.', 'Aviso de publicación · ' + n.dataset.notify, 'notify'); }
   });
-  $$('[data-join]').forEach(b => b.addEventListener('click', () => { const d = b.closest('dialog'); if (d) d.close(); }));
-  $$('[data-join]').forEach(b => b.addEventListener('click', () => goForm('asesoramiento', '', 'Quiero que mi entidad forme parte de la red de enlace Territorio WAIQ' + (b.dataset.join ? ', en la categoría «' + b.dataset.join + '»' : '') + '.\nEntidad: ')));
-  $$('[data-notify]').forEach(b => b.addEventListener('click', () => goForm('curso', '', 'Quiero recibir la guía «' + b.dataset.notify + '» cuando se publique.')));
-  $('#inv-go').addEventListener('click', () => { const e = invEv; closeInv(); if (e) goForm(e.k === 'seminario' ? 'curso' : 'jornada', e.title); });
+  $('#inv-go').addEventListener('click', () => { const e = invEv; closeInv(); signupEvent(e); });
   fromHash();
 
   function showErr(el, on) {
@@ -261,24 +298,74 @@
   }
   ['f-name', 'f-org', 'f-mail', 'f-ok'].forEach(id => { const el = $('#' + id); el.addEventListener(id === 'f-ok' ? 'change' : 'input', () => { if (el.getAttribute('aria-invalid') === 'true') showErr(el, false); }); });
 
+  /* The request as plain text: used for the email and for "copy" when no mail app opens. */
+  const mailTo = (form.dataset.mailto || '').trim();
+  const composeMail = () => {
+    const v = id => $('#' + id).value.trim();
+    const tipo = form.tipo.value, ui = KIND_UI[tipo] || KIND_UI.asesoramiento;
+    const actTxt = actSel.value ? actSel.selectedOptions[0].textContent : '';
+    const msg = v('f-msg').slice(0, 1200);
+    const origin = !chip.hidden && chip.dataset.kind !== 'act' ? chip.textContent : '';
+    const lines = [
+      ui[2] + ' · Madrid Territorio WAIQ', '',
+      'Tipo: ' + { asesoramiento: 'Asesoramiento', curso: 'Formación', jornada: 'Jornada' }[tipo],
+      actTxt ? 'Actividad: ' + actTxt : null,
+      origin ? 'Origen: ' + origin : null,
+      'Nombre y apellidos: ' + v('f-name'),
+      'Empresa o entidad: ' + v('f-org'),
+      'Correo electrónico: ' + v('f-mail'),
+      v('f-role') ? 'Cargo: ' + v('f-role') : null,
+      'Tecnología: ' + $('#f-tech').selectedOptions[0].textContent,
+      msg ? '\nMensaje:\n' + msg : null,
+      '', 'Acepto la política de privacidad y el tratamiento de mis datos para gestionar esta solicitud.',
+      'Enviado desde ' + location.href.split('#')[0]
+    ];
+    const subject = `WAIQ · ${ui[2]} · ${actSel.value || v('f-org')}`;
+    const body = lines.filter(x => x !== null).join('\n');
+    return { subject, body, href: `mailto:${mailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}` };
+  };
+  const mailBox = $('#msg-mail');
+  if (mailTo) {
+    $('#mail-to').textContent = mailTo; $('#mail-to2').textContent = mailTo;
+    $('#mail-hint').hidden = false; $('#mail-hint-to').textContent = mailTo;
+  }
+  $('#mail-copy').addEventListener('click', async () => {
+    const m = composeMail(), out = $('#mail-copied');
+    const text = `Para: ${mailTo}\nAsunto: ${m.subject}\n\n${m.body}`;
+    try { await navigator.clipboard.writeText(text); out.textContent = 'Copiada. Pégala en un correo a ' + mailTo + '.'; }
+    catch (err) { out.textContent = 'No se ha podido copiar automáticamente. Escribe a ' + mailTo + ' con estos datos.'; }
+  });
+  const openMail = href => { const a = document.createElement('a'); a.href = href; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); };
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    $('#msg-ok').classList.remove('is-on'); $('#msg-warn').classList.remove('is-on');
+    $('#msg-ok').classList.remove('is-on'); $('#msg-warn').classList.remove('is-on'); mailBox.classList.remove('is-on');
     const bad = [['f-name', el => el.value.trim()], ['f-org', el => el.value.trim()], ['f-mail', el => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())], ['f-ok', el => el.checked]]
       .filter(([id, ok]) => { const el = $('#' + id), good = ok(el); showErr(el, !good); return !good; });
     if (bad.length) { $('#' + bad[0][0]).focus(); return; }
     if ($('#f-web').value) { $('#msg-ok').classList.add('is-on'); form.reset(); return; }
-    const endpoint = form.dataset.endpoint;
-    if (!endpoint) { $('#msg-warn').classList.add('is-on'); return; }
+    const endpoint = (form.dataset.endpoint || '').trim();
+    const viaMail = () => {
+      const m = composeMail();
+      $('#mail-again').href = m.href; $('#mail-copied').textContent = '';
+      mailBox.classList.add('is-on');
+      openMail(m.href);
+      mailBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    };
+    if (!endpoint) {
+      if (mailTo) return viaMail();
+      $('#msg-warn').classList.add('is-on'); return;
+    }
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     try {
       const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(res.status);
-      $('#msg-ok').classList.add('is-on'); form.reset(); fillActs(); syncTracks();
+      $('#msg-ok').classList.add('is-on'); form.reset(); setChip(''); fillActs(); syncTracks();
+      $('#msg-ok').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
     } catch (err) {
-      $('#msg-warn').textContent = 'No se ha podido enviar. Inténtalo de nuevo en unos minutos.';
-      $('#msg-warn').classList.add('is-on');
+      if (mailTo) viaMail();
+      else { $('#msg-warn').textContent = 'No se ha podido enviar. Inténtalo de nuevo en unos minutos.'; $('#msg-warn').classList.add('is-on'); }
     } finally { btn.disabled = false; }
   });
 
@@ -325,11 +412,8 @@
   $('#r-go').addEventListener('click', e => {
     if (!route) return;
     e.preventDefault();
-    goForm(route.tipo, route.act, route.msg);
+    goForm(route.tipo, route.act, route.msg, `Ruta del diagnóstico · Perfil ${route.prof} · ${TECH[route.tech]}`, 'route');
     $('#f-tech').value = route.tech;
-    const chip = $('#route-chip');
-    chip.textContent = `Ruta del diagnóstico · Perfil ${route.prof} · ${TECH[route.tech]}`;
-    chip.hidden = false;
   });
 
   /* ── Legal texts (provisional, pending legal review) ── */
@@ -366,7 +450,7 @@
     </article>
     <ol class="news__list">${rest.map(n => `<li class="spot reveal"><p class="news__meta">${esc(n.when)}</p><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p><a href="${n.href}">${esc(n.cta)} <span aria-hidden="true">→</span></a></li>`).join('')}</ol>`;
 
-  $('#news-go').addEventListener('click', () => goForm('jornada', lead.act));
+  $('#news-go').addEventListener('click', () => { const ev = EVENTS.find(e => e.title === lead.act); if (ev) signupEvent(ev); else goForm('jornada', lead.act); });
 
   /* ── Red de enlace: each agent opens its own panel with the member entities ── */
   const openAgent = (k, push) => {
