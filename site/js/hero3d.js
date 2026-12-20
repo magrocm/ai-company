@@ -86,16 +86,16 @@ function start() {
 
   const uniforms = {
     uTime: { value: 0 }, uSplit: { value: 0 }, uPx: { value: 1 }, uSize: { value: small ? 34 : 30 },
-    uFocus: { value: new THREE.Vector4(1, 1, 1, 1) }, uFormScale: { value: 1 },
+    uFocus: { value: new THREE.Vector4(1, 1, 1, 1) }, uFormScale: { value: 1 }, uCoreA: { value: 1 },
     uOff: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] },
-    uCol: { value: [new THREE.Color('#3FB8DE'), new THREE.Color('#8F7BFF'), new THREE.Color('#F0435A'), new THREE.Color('#4C8EDB')] }
+    uCol: { value: [new THREE.Color('#3D63FF'), new THREE.Color('#FF3B4F'), new THREE.Color('#38D3E0'), new THREE.Color('#FFE3C2')] }
   };
 
   const mat = new THREE.ShaderMaterial({
     uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: /* glsl */`
       attribute vec3 aForm; attribute vec3 aJit; attribute float aRing; attribute float aT; attribute float aSeed;
-      uniform float uTime, uSplit, uPx, uSize, uFormScale; uniform vec4 uFocus; uniform vec3 uOff[3]; uniform vec3 uCol[4];
+      uniform float uTime, uSplit, uPx, uSize, uFormScale, uCoreA; uniform vec4 uFocus; uniform vec3 uOff[3]; uniform vec3 uCol[4];
       varying vec3 vCol; varying float vA;
       const float TILT = 1.2050;            // acos(10/28): circle seen front-on = the logo's ellipse
       vec3 rotZ(vec3 p, float a){ float c=cos(a), s=sin(a); return vec3(c*p.x-s*p.y, s*p.x+c*p.y, p.z); }
@@ -107,7 +107,7 @@ function start() {
           float spd = 0.05 + float(r) * 0.012;
           float a = 6.28318 * aT + uTime * spd;
           orbit = vec3(cos(a), sin(a) * cos(TILT), sin(a) * sin(TILT));
-          orbit = rotZ(orbit, r == 0 ? 0.0 : (r == 1 ? -1.0472 : 1.0472));
+          orbit = rotZ(orbit, r == 2 ? 0.0 : (r == 1 ? -1.0472 : 1.0472));
           orbit += aJit * 0.010;
           float head = fract(aT + uTime * (0.09 + 0.02 * float(r)) * -1.0 + float(r) * 0.33);
           float d = min(head, 1.0 - head);
@@ -126,7 +126,7 @@ function start() {
         vec4 mv = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mv;
         float f = r == 0 ? uFocus.x : (r == 1 ? uFocus.y : (r == 2 ? uFocus.z : uFocus.w));
-        float coreFade = r == 3 ? (1.0 - s) : 1.0;
+        float coreFade = r == 3 ? (1.0 - s) * uCoreA : 1.0;
         float halo = length(aJit) > 4.0 ? 0.35 : 1.0;
         vA = (0.4 + 0.25 * s + glow * mix(1.0, 0.45, s)) * f * coreFade * halo * (0.55 + 0.45 * aSeed);
         vCol = mix(uCol[r], vec3(1.0), clamp(glow * 0.45, 0.0, 0.7));
@@ -266,6 +266,23 @@ function start() {
     });
   }
 
+  // ── Hero: the orbits are centred on the Madrid point of the map ──
+  const pinEl = document.querySelector('.hm-pin__dot'), mapEl = document.querySelector('.hero-map svg');
+  const anchor = new THREE.Vector3(), edge = new THREE.Vector3();
+  function toPlane(px, py, out) {           // canvas pixel → point on the z = 0 plane
+    out.set(px / canvas.clientWidth * 2 - 1, 1 - py / canvas.clientHeight * 2, 0.5).unproject(camera);
+    out.sub(camera.position).normalize();
+    return out.multiplyScalar(-camera.position.z / out.z).add(camera.position);
+  }
+  function pinAnchor() {                    // returns the ring scale, or 0 when the map is not laid out
+    if (!pinEl || !mapEl) return 0;
+    const cr = canvas.getBoundingClientRect(), pr = pinEl.getBoundingClientRect(), mr = mapEl.getBoundingClientRect();
+    if (!pr.width || !mr.width) return 0;
+    const px = pr.left + pr.width / 2 - cr.left, py = pr.top + pr.height / 2 - cr.top;
+    toPlane(px, py, anchor); toPlane(px + mr.width * (portrait ? 0.46 : 0.56), py, edge);
+    return anchor.distanceTo(edge);
+  }
+
   // ── Scroll timeline ──
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   function frame(now) {
@@ -280,20 +297,29 @@ function start() {
 
     ptr.sx += (ptr.x - ptr.sx) * Math.min(1, dt * 3); ptr.sy += (ptr.y - ptr.sy) * Math.min(1, dt * 3);
     const free = (1 - Math.max(split, front));
-    group.rotation.y = free * (Math.sin(time * 0.18) * 0.55 + 0.35) + ptr.sx * 0.25 * (1 - front);
-    group.rotation.x = free * (-0.42 + Math.sin(time * 0.13) * 0.12) + ptr.sy * 0.2 * (1 - front);
-    group.rotation.z = free * Math.sin(time * 0.07) * 0.15;
-
     const heroOff = 1 - ss(0.12, 0.34, p);
     const endLift = ss(0.7, 0.86, p);
-    if (portrait) { group.position.set(0, 1.45 * heroOff + 0.75 * endLift + 0.7 * split, 0); group.scale.setScalar(0.86 + 0.18 * endLift); }
-    else { group.position.set(1.25 * heroOff, 0.28 * endLift, 0); group.scale.setScalar(1.08 + 0.1 * endLift - 0.1 * split); }
+    const calm = 1 - heroOff;                // at the top the orbits face the viewer, as in the logo
+    group.rotation.y = free * calm * (Math.sin(time * 0.18) * 0.55 + 0.35) + heroOff * Math.sin(time * 0.18) * 0.08 + ptr.sx * 0.25 * (1 - front);
+    group.rotation.x = free * calm * (-0.42 + Math.sin(time * 0.13) * 0.12) + heroOff * Math.sin(time * 0.13) * 0.05 + ptr.sy * 0.2 * (1 - front);
+    group.rotation.z = free * calm * Math.sin(time * 0.07) * 0.15;
 
     const cy = (portrait ? 0.35 : 0.6) * (1 - front);
     camera.position.x = ptr.sx * 0.6 * (1 - front * 0.85);
     camera.position.y = cy - ptr.sy * 0.4 * (1 - front * 0.85);
     camera.position.z = baseZ * (1 - 0.06 * split + 0.04 * (1 - ss(0, 0.16, p)));
     camera.lookAt(0, cy * 0.2, 0);
+    camera.updateMatrixWorld();
+
+    if (portrait) { group.position.set(0, 0.75 * endLift + 0.7 * split, 0); group.scale.setScalar(0.86 + 0.18 * endLift); }
+    else { group.position.set(0, 0.28 * endLift, 0); group.scale.setScalar(1.08 + 0.1 * endLift - 0.1 * split); }
+    const sc = heroOff > 0 ? pinAnchor() : 0;
+    if (sc) {
+      group.position.lerp(anchor, heroOff);
+      const k = group.scale.x + (sc - group.scale.x) * heroOff;
+      group.scale.set(k, k, k * (1 - 0.88 * heroOff));   // flat orbits over the map, no perspective swelling
+    }
+    uniforms.uCoreA.value = 1 - 0.9 * heroOff;             // the map's own Madrid point is the centre
     near.position.y = p * 2.2;
     tUni.uFade.value = 1 - 0.55 * front;
     renderer.render(scene, camera);
