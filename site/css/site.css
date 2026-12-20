@@ -1690,3 +1690,10 @@ html.aid-open, html.aid-open body { overflow: hidden; }
 .gd__act { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 960px) { .gd { grid-template-columns: 1fr; } .gd__visual { position: static; } .gd__book { width: min(70%, 280px); } }
 @media (max-width: 600px) { .gd__kpis { grid-template-columns: 1fr; } .gd__kpis li { grid-template-columns: 56px 1fr; align-items: center; } .gd__cols { grid-template-columns: 1fr; } .gd__act .btn { flex: 1 1 100%; } }
+.lc__logo--fill { padding: 0; background: #0E1A3A; }
+.lc__logo--fill img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+.lc__logo--photo { background: linear-gradient(160deg, color-mix(in oklab, var(--ag) 30%, #fff), #F1F3F7); }
+.lc__logo--photo img { width: 96px; height: 96px; max-width: none; max-height: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px #fff, 0 10px 24px -10px rgba(7,10,16,.5); }
+.lc--person > a { grid-template-rows: 140px auto auto; }
+.lc__go--in { display: inline-flex; align-items: center; gap: 6px; color: #0A66C2; }
+.lc__go--in svg { width: 16px; height: 16px; fill: currentColor; }
