@@ -2119,3 +2119,10 @@ a.ev-vid:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .hm-leg span::before { content: ""; width: 30px; height: 2px; border-radius: 2px; background: var(--lc); box-shadow: 0 0 8px var(--lc); }
 .hm-leg__ia { --lc: var(--ia-hi); } .hm-leg__w3 { --lc: var(--web3-hi); } .hm-leg__q { --lc: var(--q-hi); }
 @media (max-width: 760px) { .hm-leg { display: none; } }
+/* v37 · PONS IP, liaison entity, with a visible link */
+.cofin__ent { display: flex; flex-direction: column; gap: 1px; padding-left: 14px; margin-left: 2px; border-left: 1px solid rgba(11,15,23,.14); line-height: 1.25; color: #0B0F17; }
+.cofin__ent b { font-size: 12.5px; font-weight: 700; }
+.cofin__ent small { font-size: 11.5px; color: #5B6474; }
+.cofin__ent a { margin-top: 3px; font-size: 12px; font-weight: 600; color: #2563EB; text-decoration: none; }
+.cofin__ent a:hover { text-decoration: underline; }
+@media (max-width: 600px) { .cofin__ent { padding-left: 10px; } .cofin__ent b { font-size: 11px; } .cofin__ent small { font-size: 10px; } .cofin__ent a { font-size: 11px; } }
