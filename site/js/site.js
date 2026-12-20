@@ -54,7 +54,13 @@
   const monOf = w => w.replace(/\s*\d{4}$/, '').split('–').map(x => x.trim().slice(0, 3).toUpperCase()).join('–');
   const yrOf = e => (e.when.match(/\d{4}/) || [''])[0];
   const tagsOf = e => e.t.length === 3 ? `<span class="t c-all">Web3 · IA · Cuántica</span>` : e.t.map(t => `<span class="t c-${t}">${TECH[t]}</span>`).join('');
-  const acts = (i, cls) => `<div class="${cls}"><button class="btn btn--solid btn--sm" type="button" data-inv="${i}">Ver invitación</button><button class="btn btn--line btn--sm" type="button" data-signup="${i}">Inscribirme</button></div>`;
+  const acts = (i, cls, extra = '') => `<div class="${cls}"><button class="btn btn--solid btn--sm" type="button" data-inv="${i}">Ver invitación</button><button class="btn btn--line btn--sm" type="button" data-signup="${i}">Inscribirme</button>${extra}</div>`;
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  /* Each jornada and encuentro shows its video once it has been held (add `video: 'https://…'` to the event) */
+  const vidOf = e => e.video ? `<a class="ev-vid" href="${esc(e.video)}" target="_blank" rel="noopener">${PLAY}<span>Ver el vídeo</span></a>` : `<p class="ev-vid is-soon">${PLAY}<span>Vídeo disponible después del acto</span></p>`;
+  /* Seminars: attendance certificate (add `cert: 'certificados/…pdf'` to the event once issued) */
+  const certOf = (e, i) => e.cert ? `<a class="btn btn--line btn--sm crs__cert" href="${esc(e.cert)}" download>${DL}Descargar certificado</a>` : `<button class="btn btn--line btn--sm crs__cert" type="button" data-cert="${i}">${DL}Descargar certificado</button>`;
+  const DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>';
   $$('.sum[data-y]').forEach(a => {
     const i = EVENTS.findIndex(e => e.summer && yrOf(e) === a.dataset.y);
     $$('[data-inv]', a).forEach(b => { b.dataset.inv = i; });
@@ -69,7 +75,7 @@
       <span class="crs__n" aria-hidden="true">${String(nTrain[yrOf(e)]).padStart(2, '0')}</span>
       <p class="crs__when"><b>${esc(e.when.replace(/\s*\d{4}$/, ''))}</b><span>${esc(yrOf(e))}</span></p>
       <div class="crs__body"><p class="crs__k">Seminario · ${esc(e.where)}</p><h4>${esc(e.title)}</h4><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}</div></div>
-      ${acts(i, 'crs__act')}
+      ${acts(i, 'crs__act', certOf(e, i))}
     </article>`;
   }).join('');
   /* Jornadas: big feature cards along the year */
@@ -82,6 +88,7 @@
       <p class="jor__k">${esc(LBL(e))}</p>
       <h4>${esc(e.title)}</h4><p class="jor__d">${esc(e.desc)}</p>
       <p class="jor__where">${esc(e.where)}</p>
+      ${vidOf(e)}
       ${acts(i, 'jor__act')}
     </article>`;
   }).join('');
@@ -92,7 +99,7 @@
     const ph = SECTOR_PHOTO[e.sector];
     return `<article class="evc sct tone-${tone(e)}" id="ev-${e.id}" data-k="sector" data-t="${e.t.join(' ')}" data-y="${yrOf(e)}">
       <div class="sct__ph">${ph ? `<img src="assets/sectors/${ph}.jpg" alt="" loading="lazy" width="800" height="500">` : ''}<span class="sct__date"><b>${esc(monOf(e.when))}</b>${esc(yrOf(e))}</span><h4 class="sct__name">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(e.title.replace('Encuentro sectorial: ', '')))}</h4></div>
-      <div class="sct__main"><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}<span class="sct__where">${esc(e.where)}</span></div>${acts(i, 'sct__act')}</div>
+      <div class="sct__main"><p>${esc(e.desc)}</p><div class="ev__meta">${tagsOf(e)}<span class="sct__where">${esc(e.where)}</span></div>${vidOf(e)}${acts(i, 'sct__act')}</div>
     </article>`;
   }).join('');
 
@@ -428,6 +435,14 @@
     privacidad: ['Política de privacidad', ['Responsable: PONS IP, S.A., Glorieta de Rubén Darío 4, 28010 Madrid.', 'Finalidad: gestionar tu solicitud de asesoramiento, formación o participación en jornadas, y comunicarte información sobre el programa Madrid Territorio WAIQ.', 'Legitimación: tu consentimiento, que puedes retirar en cualquier momento.', 'Destinatarios: no se ceden datos a terceros, salvo a la Comunidad de Madrid y a los organismos que gestionan los fondos FEDER, a efectos de justificación de la ayuda, y cuando exista una obligación legal.', 'Conservación: mientras dure el programa y, después, durante los plazos legales de justificación de la ayuda.', 'Derechos: puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad dirigiéndote al responsable, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).', 'El diagnóstico de esta web se calcula en tu navegador: tus respuestas no se envían ni se guardan.']],
     cookies: ['Cookies', ['Esta web no utiliza cookies de seguimiento, analítica ni publicidad.', 'Solo guarda en tu navegador la tecnología que eliges (Web3, IA o cuántica) para mostrarte la página adaptada en tu próxima visita. Puedes borrarla desde la configuración de tu navegador.']],
   };
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-cert]'); if (!c) return;
+    const ev = EVENTS[+c.dataset.cert]; if (!ev) return;
+    $('#dlg-m').textContent = 'Formación · Certificado de asistencia';
+    $('#dlg-t').textContent = ev.title;
+    $('#dlg-b').innerHTML = ['El certificado de asistencia se podrá descargar aquí cuando termine el seminario (' + ev.when + ').', 'Lo reciben las personas inscritas que asistan a la sesión completa, presencial o en línea. Si no lo encuentras, escríbenos a fundacion@pons.es.'].map(p => `<p>${esc(p)}</p>`).join('');
+    if (dlg.showModal) dlg.showModal();
+  });
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-legal]'); if (!a) return;
     e.preventDefault();
