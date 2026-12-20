@@ -1973,3 +1973,16 @@ html.aid-open, html.aid-open body { overflow: hidden; }
   .foot { padding-bottom: 84px; }
 }
 .beat--hero .hero-sub { display: block; -webkit-line-clamp: unset; overflow: visible; }
+
+/* v32 · contenidos restaurados */
+.hero-link { display: inline-flex; gap: 6px; margin-top: 10px; font-size: 14.5px; font-weight: 600; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 2px; }
+.hero-link:hover { border-color: #fff; }
+.beat--hero .kicker--node { margin-bottom: 14px; }
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 40px; }
+.why__i { display: grid; gap: 6px; padding: 20px 22px; border-radius: 16px; background: var(--paper, #F3F4F6); border-left: 3px solid #2563EB; }
+.why__i:nth-child(2) { border-left-color: #A190FF; } .why__i:nth-child(3) { border-left-color: #FF6275; }
+.why__i b { font: 700 17px/1.3 var(--f-display); }
+.why__i span { font-size: 15px; color: var(--ink-soft, #3B4250); }
+.tech__one { margin-top: 6px; font-size: 15px; color: var(--ink-soft, #3B4250); max-width: 34em; }
+@media (max-width: 860px) { .why { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .hero-link { font-size: 13.5px; margin-top: 8px; } .beat--hero .kicker--node { margin-bottom: 8px; } }
