@@ -2161,3 +2161,6 @@ a.ev-vid:hover span { text-decoration: underline; text-underline-offset: .2em; }
   .stage .beat--hero .cofin--pro > img:not(.cofin__cam):not(.cofin__fe) { height: 42px; }
   .stage .beat--hero .cofin--pro > img.cofin__fe { height: 21px; }
 }
+/* v39 · one line: «Entidad de Enlace de Innovación Tecnológica» (the logo is the link) */
+.cofin__ent b { font-size: 13px; white-space: nowrap; }
+@media (max-width: 600px) { .beat--hero .cofin__ent b { font-size: clamp(10.5px, 3.2vw, 12.5px); white-space: nowrap; } .beat--hero .cofin__ent b::after { content: none; } }
