@@ -206,6 +206,7 @@
     root.dataset.focus = f;
     $$('.focus button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
     $$('.tech').forEach(t => t.classList.toggle('is-sel', t.dataset.t === f));
+    $$('.line__list[data-t]').forEach(l => { l.hidden = l.dataset.t !== f; });
     applyAgenda(); applyReads(); syncTracks();
     if (!opts.keepForm) $('#f-tech').value = f;
     try { localStorage.setItem('waiq-focus', f); } catch (e) {}

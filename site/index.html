@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=29">
+<link rel="stylesheet" href="css/site.css?v=30">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -193,6 +193,12 @@
         <h2>Asesoramiento para diseñar tu estrategia de protección.</h2>
         <p>Para empresas, startups e investigadores que trabajan con Web3, inteligencia artificial o computación cuántica. Un equipo de PONS IP te asesora para desarrollar la estrategia adecuada para proteger tus activos, cumplir la regulación y rentabilizarlos.</p>
       </div>
+      <div class="yrs-bar yrs-bar--tech"><span>Tecnología</span><div class="focus" data-track role="group" aria-label="Elige tecnología">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button type="button" data-f="web3" aria-pressed="false">Web3</button>
+        <button type="button" data-f="ia" aria-pressed="false">IA</button>
+        <button type="button" data-f="q" aria-pressed="false">Cuántica</button>
+      </div></div>
       <aside class="free reveal" aria-label="Servicio gratuito">
         <span class="free__tag">0 €</span>
         <div class="free__t"><b>Servicio gratuito para ti</b><span>Las consultas, las mentorías, los informes, la formación y las jornadas no tienen coste para las empresas, startups e investigadores participantes: el programa está cofinanciado por la Comunidad de Madrid y la Unión Europea.</span></div>
@@ -203,31 +209,40 @@
           <span class="line__k">01 · CONSULTAS</span>
           <h3>Plataforma de asesoramiento</h3>
           <p>Resolvemos tus consultas y dudas sobre patentes, secretos empresariales, marcas, contratos y regulación de Web3, IA y cuántica.</p>
-          <ul class="line__list">
+          <ul class="line__list" data-t="all">
             <li>¿Puedo patentar esto o mejor lo protejo como secreto?</li>
             <li>¿Puedo publicar mi resultado sin perder la patente?</li>
             <li>¿Me afecta el Reglamento de IA o MiCA?</li>
           </ul>
+          <ul class="line__list" data-t="web3" hidden><li>¿Puedo patentar un protocolo o un contrato inteligente?</li><li>¿Cómo protejo mi marca y mis activos digitales?</li><li>¿Me afecta MiCA o eIDAS 2.0?</li></ul>
+          <ul class="line__list" data-t="ia" hidden><li>¿Es patentable mi modelo o solo el sistema?</li><li>¿De quién es lo que genera la IA?</li><li>¿Qué nivel de riesgo tengo en el Reglamento de IA?</li></ul>
+          <ul class="line__list" data-t="q" hidden><li>¿Puedo patentar mi algoritmo o mi hardware cuántico?</li><li>¿Publico el resultado o presento antes la patente?</li><li>¿Qué criptografía post-cuántica debo adoptar?</li></ul>
         </article>
         <article class="line reveal">
           <span class="line__k">02 · MENTORÍAS</span>
           <h3>Mentorías</h3>
           <p>Un mentor experto asignado que te acompaña paso a paso en el diseño de tu estrategia de protección, financiación y valorización.</p>
-          <ul class="line__list">
+          <ul class="line__list" data-t="all">
             <li>Estrategia de patentes y secretos</li>
             <li>Cumplimiento normativo y ética</li>
             <li>Licencias, socios e inversión</li>
           </ul>
+          <ul class="line__list" data-t="web3" hidden><li>Estrategia de PI para protocolos y aplicaciones</li><li>Identidad digital, RGPD y eIDAS 2.0</li><li>Tokenización, licencias e inversión</li></ul>
+          <ul class="line__list" data-t="ia" hidden><li>Patentes y secretos sobre modelos y datos</li><li>Hoja de ruta del Reglamento de IA y ética</li><li>Licencias de datos y modelos, inversión</li></ul>
+          <ul class="line__list" data-t="q" hidden><li>Familias de patentes en hardware y algoritmos</li><li>Control de exportación y doble uso</li><li>Transferencia universidad-empresa e inversión</li></ul>
         </article>
         <article class="line reveal">
           <span class="line__k">03 · INFORMES</span>
           <h3>Informes</h3>
           <p>Documentos a medida para decidir con datos sobre tu tecnología y tu mercado.</p>
-          <ul class="line__list">
+          <ul class="line__list" data-t="all">
             <li>Diagnóstico de activos y patentabilidad</li>
             <li>Vigilancia tecnológica y libertad de operación</li>
             <li>Valorización y posibilidades de financiación</li>
           </ul>
+          <ul class="line__list" data-t="web3" hidden><li>Diagnóstico de activos en blockchain</li><li>Vigilancia de patentes Web3 y registros distribuidos</li><li>Valorización de plataformas y activos digitales</li></ul>
+          <ul class="line__list" data-t="ia" hidden><li>Patentabilidad de sistemas de IA</li><li>Vigilancia y libertad de operación en IA</li><li>Valorización de modelos y conjuntos de datos</li></ul>
+          <ul class="line__list" data-t="q" hidden><li>Patentabilidad en tecnologías cuánticas</li><li>Vigilancia tecnológica cuántica</li><li>Valorización y financiación: EIC, CDTI, ESA</li></ul>
         </article>
       </div>
       <div class="also reveal">
@@ -1177,7 +1192,7 @@
 </div>
 
 <script src="js/events.js?v=4" defer></script>
-<script src="js/site.js?v=19" defer></script>
+<script src="js/site.js?v=20" defer></script>
 <script src="js/did.js?v=1" defer></script>
 <script src="js/aid.js?v=10" defer></script>
 <script type="module" src="js/hero3d.js?v=10"></script>
